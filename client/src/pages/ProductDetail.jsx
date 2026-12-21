@@ -1,0 +1,144 @@
+import { lazy, useRef } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight, Briefcase } from 'lucide-react';
+import Seo from '../components/layout/Seo';
+import SceneCanvas from '../components/three/SceneCanvas';
+import SectionLabel from '../components/ui/SectionLabel';
+import MagneticButton from '../components/ui/MagneticButton';
+import RoastMeter from '../components/ui/RoastMeter';
+import DemoBadge from '../components/ui/DemoBadge';
+import Reveal from '../animations/Reveal';
+import SplitReveal from '../animations/SplitReveal';
+import { useApi } from '../hooks/useApi';
+import { useIsMobile } from '../hooks/useMediaQuery';
+import { publicService } from '../services/publicService';
+import { SITE_URL } from '../config/site';
+
+const ProductScene = lazy(() => import('../components/three/scenes/ProductScene'));
+
+export default function ProductDetail() {
+  const { slug } = useParams();
+  const { data, loading, error } = useApi(() => publicService.product(slug), [slug]);
+  const mobile = useIsMobile();
+  const drag = useRef(0);
+  const dragState = useRef(null);
+
+  if (loading) return <div className="min-h-[100svh] bg-deep pt-[calc(var(--nav-h)+3rem)]"><div className="container-x"><div className="skeleton h-[70vh] rounded-[2rem]" /></div></div>;
+  if (error || !data?.product) {
+    return (
+      <section className="flex min-h-[80svh] flex-col items-center justify-center bg-deep px-6 text-center text-cream">
+        <Seo title="Coffee not found" noindex />
+        <h1 className="heading-md">Coffee not found</h1>
+        <p className="mt-4 text-cream/70">{error?.status === 404 ? 'This product may have been renamed or removed.' : error?.message}</p>
+        <MagneticButton to="/coffee" className="mt-8" icon={ArrowUpRight}>See all coffee</MagneticButton>
+      </section>
+    );
+  }
+
+  const { product: p, related } = data;
+  const details = [
+    ['Brand', p.brand],
+    ['Origin', p.origin],
+    ['Coffee type', p.coffeeType],
+    ['Packaging', p.packaging],
+  ].filter(([, v]) => v);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    brand: { '@type': 'Brand', name: p.brand || 'Cafe Milano' },
+    description: p.description,
+    url: `${SITE_URL}/coffee/${p.slug}`,
+  };
+
+  return (
+    <>
+      <Seo title={p.name} description={(p.description || p.tagline || '').slice(0, 155)} type="product" />
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      <section className="relative bg-deep pt-[var(--nav-h)] text-cream">
+        <div className="container-x pt-6">
+          <Link to="/coffee" className="label-tech inline-flex min-h-11 items-center gap-2 text-cream/60 hover:text-cream">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All coffee
+          </Link>
+        </div>
+        <div className="container-x grid grid-cols-1 gap-10 pb-20 pt-6 lg:grid-cols-12 lg:pb-28">
+          <div
+            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-espresso lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
+            onPointerDown={(e) => (dragState.current = { x: e.clientX, start: drag.current })}
+            onPointerMove={(e) => dragState.current && (drag.current = dragState.current.start + (e.clientX - dragState.current.x) * 0.012)}
+            onPointerUp={() => (dragState.current = null)}
+            onPointerLeave={() => (dragState.current = null)}
+            data-cursor-label="Drag"
+          >
+            <SceneCanvas eager className="absolute inset-0" camera={{ position: [0, 0.2, 6], fov: 35 }} label={`3D packaging for ${p.name}`}>
+              <ProductScene product={p} mobile={mobile} dragRef={drag} />
+            </SceneCanvas>
+            <div className="grain pointer-events-none absolute inset-0" />
+            <div className="absolute left-6 top-6 flex gap-2">{p.isDemo && <DemoBadge />}</div>
+            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">Drag to rotate</p>
+          </div>
+
+          <div className="lg:col-span-5 lg:pt-10">
+            <SectionLabel>{p.coffeeType || 'Coffee'}</SectionLabel>
+            <h1 className="mt-5 font-display text-[clamp(2.6rem,5.5vw,5.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
+              <SplitReveal trigger="none" delay={0.4} text={p.name} />
+            </h1>
+            {p.tagline && <p className="mt-5 font-accent text-2xl italic text-gold">{p.tagline}</p>}
+            <Reveal delay={0.5}>
+              <p className="mt-6 leading-relaxed text-cream/75">{p.description}</p>
+            </Reveal>
+            <div className="mt-10">
+              <p className="label-tech text-cream/50">Roast level</p>
+              <div className="mt-3 text-cream"><RoastMeter level={p.roastLevel} tone="light" /></div>
+            </div>
+            {p.tastingNotes?.length > 0 && (
+              <div className="mt-8">
+                <p className="label-tech text-cream/50">Tasting notes</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {p.tastingNotes.map((n) => (
+                    <li key={n} className="chip border-cream/20 text-cream">{n}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-cream/10 pt-8">
+              {details.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="label-tech text-cream/50">{k}</dt>
+                  <dd className="mt-1.5">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-10 flex flex-col gap-3 xs:flex-row">
+              <MagneticButton to={`/contact?category=wholesale&product=${encodeURIComponent(p.name)}`} icon={Briefcase}>Business enquiry</MagneticButton>
+              <MagneticButton to="/contact?category=retail" variant="ghost" icon={ArrowUpRight} className="text-cream">Stock this coffee</MagneticButton>
+            </div>
+            <p className="mt-6 text-sm text-cream/50">Online ordering is coming in the future. For now, contact us for supply and availability.</p>
+          </div>
+        </div>
+      </section>
+
+      {related?.length > 0 && (
+        <section className="bg-cream py-20 text-espresso md:py-28" aria-labelledby="related-title">
+          <div className="container-x">
+            <h2 id="related-title" className="heading-md">More coffee</h2>
+            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {related.map((r, i) => (
+                <Reveal key={r._id} delay={i * 0.08}>
+                  <Link to={`/coffee/${r.slug}`} className="group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-espresso p-8 text-cream" data-cursor-label="Explore">
+                    <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full opacity-40 blur-2xl transition-transform duration-700 group-hover:scale-150" style={{ backgroundColor: r.accentColor }} aria-hidden="true" />
+                    <span className="label-tech relative text-cream/50">{r.roastLevel} roast</span>
+                    <span className="relative">
+                      <span className="block font-display text-3xl font-bold uppercase leading-tight">{r.name}</span>
+                      <span className="label-tech mt-4 inline-flex items-center gap-2 text-gold">Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" /></span>
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

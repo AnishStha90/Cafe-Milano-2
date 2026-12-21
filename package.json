@@ -1,0 +1,17 @@
+{
+  "name": "cafe-milano",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cafe Milano — immersive 3D coffee brand website (MERN: MongoDB, Express, React + Vite, Node).",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c red,yellow \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "NODE_ENV=production npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "create-admin": "npm run create-admin --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

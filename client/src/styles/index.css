@@ -1,0 +1,164 @@
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import 'tailwindcss';
+
+@theme {
+  /* Brand colours (from the Cafe Milano logo) */
+  --color-red: #e71917;
+  --color-red-deep: #b9100e;
+  --color-green: #159c32;
+  --color-brown: #713a20;
+  /* Supporting */
+  --color-espresso: #21140f;
+  --color-deep: #120c09;
+  --color-cream: #f6efe4;
+  --color-caramel: #b87943;
+  --color-gold: #c99a5a;
+  --color-ink: #1a110c;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 23.4375rem; /* 375px */
+  --breakpoint-3xl: 100rem; /* 1600px */
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --nav-h: 4.5rem;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: var(--nav-h);
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    @apply bg-deep font-sans text-cream;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-red); color: #fff; }
+  img, video, canvas { display: block; max-width: 100%; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button { cursor: pointer; }
+  @media (pointer: fine) {
+    .has-custom-cursor, .has-custom-cursor a, .has-custom-cursor button { cursor: none; }
+    .has-custom-cursor input, .has-custom-cursor textarea, .has-custom-cursor select { cursor: text; }
+  }
+}
+
+@layer components {
+  .container-x { padding-inline: var(--gutter); margin-inline: auto; max-width: 120rem; }
+
+  .label-tech {
+    @apply font-display text-[0.68rem] font-medium tracking-[0.22em] uppercase;
+  }
+  .heading-xl {
+    @apply font-display font-bold uppercase leading-[0.88] tracking-[-0.03em];
+    font-size: clamp(2.6rem, 9.2vw, 10.5rem);
+  }
+  .heading-lg {
+    @apply font-display font-bold uppercase leading-[0.92] tracking-[-0.025em];
+    font-size: clamp(2.2rem, 6.4vw, 7rem);
+  }
+  .heading-md {
+    @apply font-display font-bold uppercase leading-[0.95] tracking-[-0.02em];
+    font-size: clamp(1.75rem, 3.6vw, 3.75rem);
+  }
+  .accent-italic { @apply font-accent italic font-medium normal-case tracking-normal; }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+  .text-outline-cream { color: transparent; -webkit-text-stroke: 1px rgba(246, 239, 228, 0.55); }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+
+  .vignette { background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(10, 6, 4, 0.85) 100%); }
+
+  .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+
+  .field-input {
+    @apply w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-base transition-colors outline-none;
+    border-color: color-mix(in oklab, currentColor 28%, transparent);
+  }
+  .field-input:focus { border-color: var(--color-red); }
+  .field-input[aria-invalid='true'] { border-color: var(--color-red); }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wide;
+  }
+}
+
+@layer utilities {
+  .clip-reveal { clip-path: inset(0 0 100% 0); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.animate-marquee { animation: marquee var(--marquee-duration, 30s) linear infinite; }
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+.animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

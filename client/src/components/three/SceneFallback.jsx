@@ -1,0 +1,11 @@
+/** Static, attractive fallback shown when WebGL is unavailable. */
+export default function SceneFallback({ image = '/media/fallback/hero-still.webp', alt = '', tone = 'dark' }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <img src={image} alt={alt} className="h-full w-full object-cover opacity-90" loading="lazy" />
+      <div
+        className={`absolute inset-0 ${tone === 'dark' ? 'bg-[radial-gradient(60%_60%_at_60%_45%,rgba(184,121,67,.25),transparent_70%)]' : ''}`}
+      />
+    </div>
+  );
+}

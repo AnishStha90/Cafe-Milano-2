@@ -1,0 +1,11 @@
+{
+  "name": "Cafe Milano",
+  "short_name": "Cafe Milano",
+  "icons": [
+    { "src": "/brand/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#120C09",
+  "background_color": "#120C09",
+  "display": "standalone"
+}
