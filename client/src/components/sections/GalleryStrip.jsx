@@ -35,7 +35,7 @@ export default function GalleryStrip() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-espresso py-24 text-cream md:py-32" aria-labelledby="gallery-title">
+    <section data-cm-block="gallery-section" ref={root} className="relative overflow-hidden bg-espresso py-24 text-cream md:py-32" aria-labelledby="gallery-title">
       <div className="container-x flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <SectionLabel index="07"><Txt v={c?.label} w="7ch" /></SectionLabel>
@@ -61,7 +61,7 @@ export default function GalleryStrip() {
       )}
       <div className="mt-14 space-y-4 md:space-y-6">
         {rows.map((row, r) => (
-          <div key={r} data-strip className={`flex w-max gap-4 md:gap-6 ${r ? '-ml-[20vw]' : 'ml-[var(--gutter)]'}`}>
+          <div key={r} data-strip data-cm-source="gallery" className={`flex w-max gap-4 md:gap-6 ${r ? '-ml-[20vw]' : 'ml-[var(--gutter)]'}`}>
             {[...row, ...row].map((item, i) => {
               const idx = list.indexOf(item);
               return (

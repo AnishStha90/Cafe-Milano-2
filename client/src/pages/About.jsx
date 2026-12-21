@@ -20,11 +20,11 @@ export default function About() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="01" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={story ? story.intro : undefined} withIntro image={c?.heroImage} />
+      <PageHero block="about" label={c?.heroLabel} index="01" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={story ? story.intro : undefined} withIntro image={c?.heroImage} />
       <Manifesto />
       <BrandStory />
 
-      <section className="bg-deep py-24 text-cream md:py-32" aria-labelledby="values-title">
+      <section data-cm-block="about" className="bg-deep py-24 text-cream md:py-32" aria-labelledby="values-title">
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionLabel index="02"><Txt v={c?.valuesLabel} w="12ch" /></SectionLabel>

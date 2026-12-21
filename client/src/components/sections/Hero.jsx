@@ -67,7 +67,7 @@ export default function Hero() {
   };
 
   return (
-    <section ref={root} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-deep" aria-labelledby="hero-title">
+    <section data-cm-block="home" ref={root} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-deep" aria-labelledby="hero-title">
       <SceneCanvas
         eager
         className="absolute inset-0"

@@ -9,10 +9,10 @@ import { assetUrl } from '../../services/api';
  * Text props come from the database; `undefined` means "not loaded" and renders a skeleton.
  * Pass `withIntro` when the page has an intro paragraph so a skeleton is reserved for it.
  */
-export default function PageHero({ label, index, title, outline, accent, intro, withIntro = false, children, tone = 'dark', image }) {
+export default function PageHero({ label, index, title, outline, accent, intro, withIntro = false, children, tone = 'dark', image, block }) {
   const dark = tone === 'dark';
   return (
-    <section className={`relative overflow-hidden pt-[calc(var(--nav-h)+4rem)] pb-16 md:pt-[calc(var(--nav-h)+6rem)] md:pb-24 ${dark ? 'bg-deep text-cream' : 'bg-cream text-espresso'}`}>
+    <section data-cm-block={block} className={`relative overflow-hidden pt-[calc(var(--nav-h)+4rem)] pb-16 md:pt-[calc(var(--nav-h)+6rem)] md:pb-24 ${dark ? 'bg-deep text-cream' : 'bg-cream text-espresso'}`}>
       {image && (
         <div aria-hidden="true" className="absolute inset-0">
           <img src={assetUrl(image)} alt="" className="h-full w-full object-cover opacity-35" />

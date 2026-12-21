@@ -119,7 +119,7 @@ export default function ExperienceCenter() {
   return (
     <div ref={root}>
       <Seo title={ec?.seoTitle} description={ec?.seoDescription} />
-      <section data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-deep text-cream" aria-labelledby="ec-page-title">
+      <section data-cm-block="experience-center" data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-deep text-cream" aria-labelledby="ec-page-title">
         <SceneCanvas
           eager
           className="absolute inset-0"
@@ -155,7 +155,7 @@ export default function ExperienceCenter() {
         duration={24}
       />
 
-      <section className="bg-cream py-24 text-espresso md:py-32" aria-labelledby="ec-intro">
+      <section data-cm-block="experience-center" className="bg-cream py-24 text-espresso md:py-32" aria-labelledby="ec-intro">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel tone="dark" index="01"><Txt v={ec?.visionLabel} w="9ch" /></SectionLabel>
@@ -179,7 +179,7 @@ export default function ExperienceCenter() {
         </div>
       </section>
 
-      <section className="bg-deep py-24 text-cream md:py-32" aria-labelledby="ec-experiences">
+      <section data-cm-block="experience-center" className="bg-deep py-24 text-cream md:py-32" aria-labelledby="ec-experiences">
         <div className="container-x">
           <SectionLabel index="02"><Txt v={ec?.plannedLabel} w="14ch" /></SectionLabel>
           <h2 id="ec-experiences" className="heading-md mt-5 max-w-[18ch]">
@@ -204,7 +204,7 @@ export default function ExperienceCenter() {
         </div>
       </section>
 
-      <section id="notify" className="relative overflow-hidden bg-deep pb-28 text-cream" aria-labelledby="notify-title">
+      <section data-cm-block="experience-center" id="notify" className="relative overflow-hidden bg-deep pb-28 text-cream" aria-labelledby="notify-title">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="03"><Txt v={ec?.launchLabel} w="9ch" /></SectionLabel>

@@ -44,7 +44,7 @@ export default function ExperienceTeaser() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-deep text-cream" aria-labelledby="ec-title">
+    <section data-cm-block="experience-teaser" ref={root} className="relative overflow-hidden bg-deep text-cream" aria-labelledby="ec-title">
       <Marquee
         items={c?.marquee}
         className="border-b border-cream/10 bg-red py-4 text-white"

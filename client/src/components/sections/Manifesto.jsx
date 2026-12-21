@@ -39,7 +39,7 @@ export default function Manifesto() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-cream pt-24 text-espresso md:pt-32" aria-label="About Cafe Milano">
+    <section data-cm-block="manifesto" ref={root} className="relative overflow-hidden bg-cream pt-24 text-espresso md:pt-32" aria-label="About Cafe Milano">
       {/* Oversized background word */}
       <p aria-hidden="true" className="pointer-events-none absolute -left-4 top-10 select-none font-display text-[26vw] font-bold uppercase leading-none tracking-tighter text-espresso/[0.035]">
         Milano

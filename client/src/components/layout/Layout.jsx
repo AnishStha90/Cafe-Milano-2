@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useOutlet } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Navbar from '../navigation/Navbar';
@@ -7,6 +7,9 @@ import Preloader from './Preloader';
 import CustomCursor from './CustomCursor';
 import { useLenis } from '../../animations/SmoothScroll';
 import { ScrollTrigger } from '../../animations/gsap';
+import { EDIT_MODE } from '../../utils/editMode';
+// Loaded only inside the admin's live preview.
+const EditBridge = lazy(() => import('../admin/EditBridge'));
 
 const ease = [0.76, 0, 0.24, 1];
 
@@ -68,6 +71,7 @@ export default function Layout() {
         </motion.div>
       </AnimatePresence>
       <RouteEffects />
+      {EDIT_MODE && <Suspense fallback={null}><EditBridge /></Suspense>}
     </>
   );
 }
