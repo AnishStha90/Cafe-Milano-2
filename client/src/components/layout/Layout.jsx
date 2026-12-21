@@ -25,6 +25,31 @@ export default function Layout() {
   const lenis = useLenis();
   const reduced = useReducedMotion();
 
+  // Content, images and skeletons change the page height after scroll animations are set
+  // up. Re-measure ScrollTrigger when the page height settles, so pinned sections (the
+  // brand story) start and end at the right scroll position on every screen size.
+  useEffect(() => {
+    const main = document.getElementById('main');
+    if (!main || typeof ResizeObserver === 'undefined') return undefined;
+    let last = main.offsetHeight;
+    let timer;
+    const ro = new ResizeObserver(() => {
+      const h = main.offsetHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        last = main.offsetHeight;
+      }, 200);
+    });
+    ro.observe(main);
+    return () => {
+      clearTimeout(timer);
+      ro.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-red focus:px-5 focus:py-3 focus:text-white">
