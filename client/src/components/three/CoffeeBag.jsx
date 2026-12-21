@@ -33,9 +33,10 @@ function drawLabel(ctx, w, h, { name, roast, accent, logo, demo }) {
   const pw = w * 0.84;
   ctx.fillRect(px, h * 0.06, pw, h * 0.52);
   if (logo) {
-    const lw = pw * 0.92;
-    const lh = lw / BRAND.logoRatio;
-    ctx.drawImage(logo, px + (pw - lw) / 2, h * 0.08, lw, lh);
+    // Fit the logo in the space above the product name, keeping its proportions.
+    const lh = Math.min(h * 0.205, (pw * 0.92) / BRAND.logoRatio);
+    const lw = lh * BRAND.logoRatio;
+    ctx.drawImage(logo, px + (pw - lw) / 2, h * 0.085, lw, lh);
   }
   ctx.fillStyle = '#21140f';
   ctx.textAlign = 'center';

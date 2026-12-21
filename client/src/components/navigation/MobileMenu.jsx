@@ -65,7 +65,7 @@ export default function MobileMenu({ open, onClose }) {
           {/* Own top bar so the close button is always visible and inside the focus trap. */}
           <div className="container-x relative z-10 flex h-[var(--nav-h)] w-full shrink-0 items-center justify-between">
             <Link to="/" onClick={onClose} aria-label="Cafe Milano home">
-              <Logo eager className="h-9 md:h-11" />
+              <Logo eager className="h-12 md:h-14" />
             </Link>
             <button
               type="button"

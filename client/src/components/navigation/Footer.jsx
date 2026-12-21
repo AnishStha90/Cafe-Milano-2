@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="container-x relative grid grid-cols-1 gap-14 pb-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Logo className="h-14 md:h-16" />
+          <Logo className="h-20 md:h-24" />
           <p className="mt-8 max-w-md font-editorial text-2xl leading-snug text-espresso/85 md:text-3xl">
             <Txt v={site?.footerStatement} w="10ch" /> <span className="accent-italic text-gold"><Txt v={site?.footerAccent} w="12ch" /></span>
           </p>

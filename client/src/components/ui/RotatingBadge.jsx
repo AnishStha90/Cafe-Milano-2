@@ -11,7 +11,7 @@ export default function RotatingBadge({ text = '100% Nepalese Coffee • Cafe Mi
           <textPath href="#badge-circle">{text.toUpperCase()}</textPath>
         </text>
       </svg>
-      <img src="/brand/favicon-180.png" alt="" className="absolute left-1/2 top-1/2 h-[38%] w-[38%] -translate-x-1/2 -translate-y-1/2" />
+      <img src="/brand/mark-512.webp" alt="" className="absolute left-1/2 top-1/2 h-[38%] w-[38%] -translate-x-1/2 -translate-y-1/2" />
     </div>
   );
 }

@@ -3,10 +3,18 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.example.c
 export const BRAND = {
   name: 'Cafe Milano',
   tagline: '100% Nepalese Coffee',
+  // Logo uploaded Dec 2026 (brand-assets/cafe-milano-logo-original.png), white background removed.
   logo: '/brand/logo-600.webp',
   logoPng: '/brand/logo-600.png',
-  logoLarge: '/brand/logo.webp',
-  logoRatio: 1935 / 520,
+  logoLarge: '/brand/logo-1200.webp',
+  // Dark-theme versions: same artwork with a thin cream outline so it reads on dark brown.
+  logoDark: '/brand/logo-600-dark.webp',
+  logoDarkPng: '/brand/logo-600-dark.png',
+  logoDarkLarge: '/brand/logo-1200-dark.webp',
+  // The logo split into its parts (same canvas size) for the header hover animation.
+  logoLayers: ['c', 'mountains', 'bean', 'word'],
+  logoRatio: 1127 / 701,
+  mark: '/brand/mark-512.webp',
 };
 
 // Routes are part of the code; their menu labels are edited in admin (Navigation & footer).

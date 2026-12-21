@@ -40,7 +40,7 @@ export default function Login() {
       <div className="grain pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(184,121,67,.25),transparent_65%)]" />
       <form onSubmit={onSubmit} noValidate className="relative w-full max-w-md rounded-[2rem] border border-cream/10 bg-espresso/80 p-8 backdrop-blur-xl sm:p-10">
-        <Logo eager className="h-12" />
+        <Logo eager tone="dark" className="h-20" />
         <h1 className="mt-10 flex items-center gap-3 font-display text-3xl font-bold uppercase tracking-tight">
           <Lock className="h-6 w-6 text-red" aria-hidden="true" /> Admin sign in
         </h1>
