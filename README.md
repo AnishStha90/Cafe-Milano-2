@@ -78,6 +78,16 @@ Admin (session required): `/api/admin/overview`, `/products`, `/gallery`, `/enqu
 
 Security: bcrypt (12 rounds), JWT in an httpOnly `SameSite=Strict` cookie, login lockout after 5 failures, rate limits on forms and login, honeypot + timing spam guard, helmet headers (CSP in production), strict CORS allow-list, validated and length-limited input, centralised error handler, upload type/size limits. No secrets reach the frontend.
 
+## Troubleshooting: the site only shows grey placeholders
+
+The site shows skeletons when it can't load content from the API. Check in this order:
+
+1. Open `http://localhost:<client port>/api/health` (for example `http://localhost:5174/api/health`). It should show `"app":"cafe-milano"` and `"db":"connected"`.
+   - **Page not found, or JSON without `"app":"cafe-milano"`:** the dev proxy is reaching a different app. Another project is probably using port 5000. Set `PORT=5050` (any free port) in `server/.env`, then restart **both** the API and the client. The Vite proxy reads that port automatically (look for `[vite] proxying /api ... to` in the client terminal).
+   - **`"db":"disconnected"`:** start MongoDB and check `MONGODB_URI` in `server/.env`. The API reconnects on its own.
+   - **Nothing loads:** the API isn't running. Run `npm run dev` from the project root, or `npm run dev --prefix server`.
+2. If you set `VITE_API_URL` in `client/.env`, remove it for local development. Then restart the client.
+
 ## Editing website content
 
 All website copy (navigation, footer, every home section, page heroes, SEO titles and descriptions, contact details, form labels shown to visitors, 404 page) lives in MongoDB and is edited under **Admin › Website content**. Nothing needs a code change.

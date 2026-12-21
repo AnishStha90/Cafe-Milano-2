@@ -20,8 +20,10 @@ export function ContentProvider({ children }) {
       publicService
         .content()
         .then((content) => alive && setState({ content: content || {}, status: 'ready' }))
-        .catch(() => {
+        .catch((err) => {
           if (!alive) return;
+          // Helps local setup: shows why the site is showing skeletons.
+          console.warn('[Cafe Milano] Could not load website content:', err?.response?.status || err?.code || '', err?.response?.data?.message || err?.message || '', '— check that the API is running and /api/health answers.');
           setState((s) => (s.content ? s : { content: null, status: 'error' }));
           timer = setTimeout(load, RETRY_MS);
         });
