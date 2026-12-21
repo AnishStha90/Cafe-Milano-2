@@ -135,9 +135,9 @@ export default function ExperienceScene({ progressRef, mobile, still }) {
 
   return (
     <>
-      <color attach="background" args={['#1a0f0a']} />
-      <fog attach="fog" args={['#1a0f0a', 8, 20]} />
-      <ambientLight intensity={0.25} color="#ffd9b0" />
+      <color attach="background" args={['#33201a']} />
+      <fog attach="fog" args={['#33201a', 8, 20]} />
+      <ambientLight intensity={0.55} color="#ffd9b0" />
       <hemisphereLight args={['#ffe0c0', '#2a160c', 0.35]} />
       <spotLight position={[0, 5, 4]} angle={0.7} penumbra={1} intensity={40} color="#ffdcb5" />
 
