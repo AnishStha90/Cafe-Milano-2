@@ -72,7 +72,7 @@ export default function ProductShowcase({ headline = true, limit }) {
           <div data-cm-source="products" className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
             {/* 3D stage */}
             <div
-              className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-[#f1e4d3] sm:h-[520px] lg:col-span-7 lg:h-[640px]"
+              className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-stage sm:h-[520px] lg:col-span-7 lg:h-[640px]"
               onPointerDown={onDown}
               onPointerMove={onMove}
               onPointerUp={onUp}
@@ -119,7 +119,7 @@ export default function ProductShowcase({ headline = true, limit }) {
                     aria-selected={i === index}
                     onClick={() => setIndex(i)}
                     className={`group flex min-h-12 shrink-0 items-center gap-4 rounded-full border px-5 py-3 text-left transition-all duration-500 ease-out-expo lg:rounded-2xl lg:py-4 ${
-                      i === index ? 'border-espresso bg-espresso text-cream' : 'border-espresso/15 hover:border-espresso/50'
+                      i === index ? 'border-espresso bg-roast text-milk' : 'border-espresso/15 hover:border-espresso/50'
                     }`}
                   >
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: p.accentColor }} aria-hidden="true" />

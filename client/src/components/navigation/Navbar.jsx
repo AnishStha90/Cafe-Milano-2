@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import ThemeSwitch from '../ui/ThemeSwitch';
 import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
 import { NAV_LINKS } from '../../config/site';
@@ -92,6 +93,7 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
+            <ThemeSwitch className="hidden sm:inline-flex" />
             <Link
               to="/contact"
               className="group hidden items-center gap-2 rounded-full bg-red px-5 py-2.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep md:inline-flex"

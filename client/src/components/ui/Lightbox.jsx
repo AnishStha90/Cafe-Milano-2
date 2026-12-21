@@ -48,10 +48,10 @@ export default function Lightbox({ items, index, onClose, onChange }) {
           }}
         >
           <div className="container-x flex h-[var(--nav-h)] shrink-0 items-center justify-between">
-            <p className="label-tech text-cream/60">
+            <p className="label-tech text-milk/60">
               {pad2(index + 1)} / {pad2(items.length)} · {item.category}
             </p>
-            <button ref={closeRef} type="button" onClick={onClose} aria-label="Close preview" className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream hover:border-red hover:text-red">
+            <button ref={closeRef} type="button" onClick={onClose} aria-label="Close preview" className="flex h-12 w-12 items-center justify-center rounded-full border border-milk/20 text-milk hover:border-red hover:text-red">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -70,19 +70,19 @@ export default function Lightbox({ items, index, onClose, onChange }) {
             </AnimatePresence>
             {items.length > 1 && (
               <>
-                <button type="button" onClick={() => onChange((index - 1 + items.length) % items.length)} aria-label="Previous image" className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-deep/60 text-cream hover:text-red md:left-8">
+                <button type="button" onClick={() => onChange((index - 1 + items.length) % items.length)} aria-label="Previous image" className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-deep/60 text-milk hover:text-red md:left-8">
                   <ChevronLeft className="h-6 w-6" />
                 </button>
-                <button type="button" onClick={() => onChange((index + 1) % items.length)} aria-label="Next image" className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-deep/60 text-cream hover:text-red md:right-8">
+                <button type="button" onClick={() => onChange((index + 1) % items.length)} aria-label="Next image" className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-deep/60 text-milk hover:text-red md:right-8">
                   <ChevronRight className="h-6 w-6" />
                 </button>
               </>
             )}
           </div>
           <div className="container-x flex shrink-0 flex-wrap items-center gap-3 py-6 safe-bottom">
-            <h2 className="font-display text-xl font-bold uppercase text-cream md:text-2xl">{item.title}</h2>
+            <h2 className="font-display text-xl font-bold uppercase text-milk md:text-2xl">{item.title}</h2>
             {item.isDemo && <DemoBadge />}
-            {item.caption && <p className="w-full text-sm text-cream/60">{item.caption}</p>}
+            {item.caption && <p className="w-full text-sm text-milk/60">{item.caption}</p>}
           </div>
         </motion.div>
       )}

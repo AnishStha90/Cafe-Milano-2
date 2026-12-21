@@ -1,3 +1,4 @@
+import { usePalette } from './palette';
 import { Environment, Lightformer } from '@react-three/drei';
 
 /**
@@ -5,9 +6,10 @@ import { Environment, Lightformer } from '@react-three/drei';
  * environment built from light-formers (no HDR download required).
  */
 export default function StudioLights({ accent = '#e71917', intensity = 1, shadows = true }) {
+  const pal = usePalette();
   return (
     <>
-      <ambientLight intensity={0.7 * intensity} color="#f6efe4" />
+      <ambientLight intensity={pal.ambient * intensity} color="#f6efe4" />
       <spotLight
         position={[4, 6, 5]}
         angle={0.5}

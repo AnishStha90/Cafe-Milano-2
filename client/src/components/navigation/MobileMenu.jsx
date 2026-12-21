@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { X } from 'lucide-react';
+import ThemeSwitch from '../ui/ThemeSwitch';
 import Logo from '../ui/Logo';
 import { AnimatePresence, motion } from 'motion/react';
 import { NAV_LINKS } from '../../config/site';
@@ -106,6 +107,9 @@ export default function MobileMenu({ open, onClose }) {
             >
               <BeanDot />
               <span className="label-tech"><Txt v={site?.tagline} w="14ch" /></span>
+            </motion.div>
+            <motion.div className="mt-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.55 }}>
+              <ThemeSwitch labels />
             </motion.div>
           </nav>
         </motion.div>

@@ -135,7 +135,7 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
               </legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {categories.map((cat) => (
-                  <label key={cat.value} className={`chip min-h-11 cursor-pointer px-4 transition-colors duration-300 ${values.category === cat.value ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 hover:border-espresso/60'}`}>
+                  <label key={cat.value} className={`chip min-h-11 cursor-pointer px-4 transition-colors duration-300 ${values.category === cat.value ? 'border-espresso bg-roast text-milk' : 'border-espresso/20 hover:border-espresso/60'}`}>
                     <input type="radio" name="category" value={cat.value} checked={values.category === cat.value} onChange={set('category')} className="sr-only" />
                     {values.category === cat.value && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
                     {cat.label}

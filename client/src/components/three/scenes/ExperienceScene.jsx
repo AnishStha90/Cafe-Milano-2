@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { usePalette } from '../palette';
 import CoffeeCup from '../CoffeeCup';
 import EspressoStation from '../EspressoStation';
 import Grinder from '../Grinder';
@@ -24,7 +25,7 @@ function canvasTexture(w, h, draw, repeat) {
   return t;
 }
 
-function useMaterials() {
+function useMaterials(pal) {
   return useMemo(() => {
     const planks = canvasTexture(512, 512, (ctx, w, h) => {
       for (let i = 0; i < 8; i++) {
@@ -42,7 +43,7 @@ function useMaterials() {
       }
     }, [3, 6]);
     const plaster = canvasTexture(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#e6d3bd';
+      ctx.fillStyle = pal.plaster;
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < 2400; i++) {
         ctx.fillStyle = `rgba(${Math.random() > 0.5 ? '255,230,200' : '0,0,0'},${Math.random() * 0.05})`;
@@ -69,7 +70,7 @@ function useMaterials() {
     });
     return {
       floor: new THREE.MeshStandardMaterial({ map: planks, roughness: 0.55, color: '#9a7a66' }),
-      wall: new THREE.MeshStandardMaterial({ map: plaster, roughness: 0.95, color: '#f6eadc' }),
+      wall: new THREE.MeshStandardMaterial({ map: plaster, roughness: 0.95, color: pal.wall }),
       counterFront: new THREE.MeshStandardMaterial({ map: slats, roughness: 0.6 }),
       counterTop: new THREE.MeshPhysicalMaterial({ color: '#efe6d8', roughness: 0.25, clearcoat: 0.6 }),
       shelf: new THREE.MeshStandardMaterial({ color: '#4a2a1a', roughness: 0.6 }),
@@ -79,7 +80,7 @@ function useMaterials() {
       sign: new THREE.MeshBasicMaterial({ map: sign, transparent: true, toneMapped: false }),
       green: new THREE.MeshStandardMaterial({ color: '#1f5a2c', roughness: 0.7 }),
     };
-  }, []);
+  }, [pal]);
 }
 
 function Pendant({ position, m }) {
@@ -108,7 +109,8 @@ const BAG_COLORS = ['#E71917', '#159C32', '#B87943', '#713A20', '#C99A5A', '#211
  * Not the final design — clearly labelled as a concept in the UI.
  */
 export default function ExperienceScene({ progressRef, mobile, still }) {
-  const m = useMaterials();
+  const pal = usePalette();
+  const m = useMaterials(pal);
   const { camera, pointer, size } = useThree();
   const portrait = size.width < size.height;
   const look = useRef(new THREE.Vector3(0, 1.1, -1));
@@ -135,10 +137,10 @@ export default function ExperienceScene({ progressRef, mobile, still }) {
 
   return (
     <>
-      <color attach="background" args={['#f6ecdf']} />
-      <fog attach="fog" args={['#f6ecdf', 8, 20]} />
-      <ambientLight intensity={0.9} color="#fff1e0" />
-      <hemisphereLight args={['#fff4e6', '#b89a80', 0.6]} />
+      <color attach="background" args={[pal.experienceBg]} />
+      <fog attach="fog" args={[pal.experienceBg, 8, 20]} />
+      <ambientLight intensity={pal.ecAmbient[0]} color={pal.ecAmbient[1]} />
+      <hemisphereLight args={pal.ecHemi} />
       <spotLight position={[0, 5, 4]} angle={0.7} penumbra={1} intensity={40} color="#ffdcb5" />
 
       {/* Room */}

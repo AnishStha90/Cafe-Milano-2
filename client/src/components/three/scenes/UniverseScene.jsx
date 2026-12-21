@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { usePalette } from '../palette';
 import CoffeeBean from '../CoffeeBean';
 import CoffeeCup from '../CoffeeCup';
 import CoffeeBag from '../CoffeeBag';
@@ -128,6 +129,7 @@ function AromaSpiral({ count = 220 }) {
  * `active` is the focused station; `scrollRef` adds a subtle orbit drift.
  */
 export default function UniverseScene({ active, onSelect, scrollRef, mobile }) {
+  const pal = usePalette();
   const { camera, pointer } = useThree();
   const look = useRef(new THREE.Vector3());
   const flow = useRef(1);
@@ -160,14 +162,14 @@ export default function UniverseScene({ active, onSelect, scrollRef, mobile }) {
 
   return (
     <>
-      <color attach="background" args={['#fffaf3']} />
-      <fog attach="fog" args={['#fffaf3', 10, 28]} />
+      <color attach="background" args={[pal.universeBg]} />
+      <fog attach="fog" args={[pal.universeBg, ...pal.universeFog]} />
       <StudioLights shadows={false} />
-      <hemisphereLight args={['#fff4e6', '#d9bfa3', 0.75]} />
+      <hemisphereLight args={pal.hemi} />
       <pointLight ref={key} position={[0, 3.2, 7]} intensity={45} distance={12} color="#ffdcb8" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.05, 0]} receiveShadow>
         <circleGeometry args={[14, 64]} />
-        <meshStandardMaterial color="#efe2d0" roughness={0.9} />
+        <meshStandardMaterial color={pal.floor} roughness={0.9} />
       </mesh>
       <Station index={0} active={active === 0} onSelect={onSelect}>
         <BeanHeap />

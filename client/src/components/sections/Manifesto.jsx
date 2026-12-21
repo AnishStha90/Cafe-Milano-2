@@ -61,7 +61,7 @@ export default function Manifesto() {
             <SkLines lines={5} className="mt-8 font-display text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[1.08]" />
           )}
           <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center gap-6">
-            <Link to="/about" className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-espresso px-7 font-display text-[0.78rem] font-medium uppercase tracking-[0.16em] text-cream transition-colors hover:bg-red">
+            <Link to="/about" className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-roast px-7 font-display text-[0.78rem] font-medium uppercase tracking-[0.16em] text-milk transition-colors hover:bg-red">
               <Txt v={c?.ctaLabel} w="8ch" /> <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
             </Link>
             <span className="flex items-center gap-3 text-sm text-espresso/60">
@@ -89,7 +89,7 @@ export default function Manifesto() {
             <div data-float-b className="absolute -right-[10%] -top-8 h-28 w-28 sm:h-32 sm:w-32 md:h-36 md:w-36">
               {c?.badgeText ? <RotatingBadge text={c.badgeText} /> : <RotatingBadge text=" " />}
             </div>
-            <Reveal variant="right" delay={0.3} className="absolute -right-[6%] bottom-[12%] max-w-[13rem] rounded-2xl bg-white/90 p-4 shadow-xl backdrop-blur">
+            <Reveal variant="right" delay={0.3} className="absolute -right-[6%] bottom-[12%] max-w-[13rem] rounded-2xl bg-card/90 p-4 shadow-xl backdrop-blur">
               <p className="label-tech text-red"><Txt v={c?.tagKicker} w="8ch" /></p>
               <p className="mt-1.5 font-display text-sm font-bold uppercase leading-tight"><Txt v={c?.tagTitle} w="12rem" /></p>
             </Reveal>
@@ -105,9 +105,9 @@ export default function Manifesto() {
             const image = svc?.image ? assetUrl(svc.image) : null;
             return (
             <Reveal key={i} delay={i * 0.1}>
-              <article className="group relative flex min-h-[17rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/50 p-8 transition-colors duration-500 hover:text-espresso md:p-10">
+              <article className="group relative flex min-h-[17rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-card/50 p-8 transition-colors duration-500 hover:text-espresso md:p-10">
                 {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out-expo group-hover:scale-100 group-hover:opacity-100" />}
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/30 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-deep via-deep/70 to-deep/30 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                 <span className="relative flex items-start justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-red text-white transition-transform duration-500 group-hover:-rotate-12">
                     <Icon className="h-5 w-5" aria-hidden="true" />

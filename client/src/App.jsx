@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SmoothScroll } from './animations/SmoothScroll';
 import { ContentProvider } from './context/ContentContext';
 import { IntroProvider } from './context/IntroContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/layout/Layout';
 import PageLoader from './components/layout/PageLoader';
 
@@ -20,6 +21,7 @@ const AdminApp = lazy(() => import('./pages/admin/AdminApp'));
 export default function App() {
   return (
     <BrowserRouter>
+      <ThemeProvider>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/admin/*" element={<AdminApp />} />
@@ -45,6 +47,7 @@ export default function App() {
           </Route>
         </Routes>
       </Suspense>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

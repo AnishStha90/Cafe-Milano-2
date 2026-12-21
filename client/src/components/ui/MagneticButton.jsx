@@ -4,9 +4,9 @@ import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery';
 
 const styles = {
   primary: 'bg-red text-white hover:bg-red-deep',
-  light: 'bg-cream text-espresso hover:bg-white',
+  light: 'bg-cream text-espresso hover:bg-card',
   ghost: 'border border-current/30 text-current hover:border-current',
-  dark: 'bg-espresso text-cream hover:bg-deep',
+  dark: 'bg-roast text-milk hover:bg-deep',
 };
 
 /**
