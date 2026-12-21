@@ -41,6 +41,8 @@ app.use(
   cors({
     origin(origin, cb) {
       if (!origin || env.clientOrigins.includes(origin)) return cb(null, true);
+      // In development any localhost port is fine (Vite moves to 5174+ when 5173 is busy).
+      if (!env.isProd && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) return cb(null, true);
       return cb(new Error('Origin not allowed by CORS'));
     },
     credentials: true,
