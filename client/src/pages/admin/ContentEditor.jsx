@@ -4,6 +4,7 @@ import { useApi } from '../../hooks/useApi';
 import { adminService } from '../../services/adminService';
 import { getApiError } from '../../services/api';
 import { Btn, Card, Field, Notice, PageTitle, inputCls } from '../../components/admin/ui';
+import ImageUpload from '../../components/admin/ImageUpload';
 
 // Where each block appears on the public site (for the "View on site" link).
 const PREVIEW = {
@@ -33,6 +34,7 @@ function RowTools({ i, count, onMove, onRemove, canRemove, label }) {
 }
 
 function TextInput({ type, value, onChange, id }) {
+  if (type === 'image') return <ImageUpload value={value} onChange={onChange} />;
   return type === 'textarea' ? (
     <textarea id={id} rows={3} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={`${inputCls} resize-y`} />
   ) : (
@@ -80,7 +82,7 @@ function ItemsField({ field, value = [], onChange, error }) {
             </div>
             <div className="grid grid-cols-1 gap-3">
               {field.fields.map((sf) => (
-                <Field key={sf.name} label={sf.label}>
+                <Field key={sf.name} label={sf.label} as={sf.type === 'image' ? 'div' : undefined}>
                   <TextInput type={sf.type} value={row?.[sf.name]} onChange={(nv) => onChange(value.map((x, j) => (j === i ? { ...x, [sf.name]: nv } : x)))} />
                 </Field>
               ))}
@@ -140,7 +142,7 @@ function BlockForm({ block, item, onSaved }) {
           if (f.type === 'list') return <ListField key={f.name} field={f} value={draft[f.name]} onChange={set(f.name)} error={error} />;
           if (f.type === 'items') return <ItemsField key={f.name} field={f} value={draft[f.name]} onChange={set(f.name)} error={error} />;
           return (
-            <Field key={f.name} label={f.label} error={error}>
+            <Field key={f.name} label={f.label} error={error} as={f.type === 'image' ? 'div' : undefined}>
               <TextInput type={f.type} value={draft[f.name]} onChange={set(f.name)} />
             </Field>
           );

@@ -53,7 +53,7 @@ function Tile({ item, index, onOpen }) {
           <span className="label-tech text-gold">{item.category}</span>
           <span className="mt-1 font-display text-xl font-bold uppercase text-cream">{item.title}</span>
         </span>
-        {item.isDemo && <DemoBadge className="absolute left-4 top-4">Demo render</DemoBadge>}
+        {item.isDemo && <DemoBadge className="absolute left-4 top-4">Placeholder</DemoBadge>}
       </button>
     </motion.li>
   );
@@ -69,7 +69,7 @@ export default function Gallery() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro />
+      <PageHero label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
       <section className="bg-deep pb-28 text-cream" aria-label="Gallery images">
         <div className="container-x">
           <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-deep/80 px-[var(--gutter)] py-4 backdrop-blur-xl">

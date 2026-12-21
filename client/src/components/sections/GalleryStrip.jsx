@@ -12,7 +12,7 @@ import { assetUrl } from '../../services/api';
 import { useContent } from '../../context/ContentContext';
 import { SkBlock, Txt } from '../ui/Skeleton';
 
-const thumb = (src) => (src?.startsWith('/media/gallery/') ? src.replace('.webp', '-sm.webp') : assetUrl(src));
+const thumb = (src) => (/^\/media\/(gallery|photos)\//.test(src || '') ? src.replace('.webp', '-sm.webp') : assetUrl(src));
 
 /** Home gallery preview: two image strips drifting in opposite directions on scroll. */
 export default function GalleryStrip() {

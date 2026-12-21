@@ -24,6 +24,8 @@ async function seed() {
     const res = await Product.updateOne({ slug }, { $setOnInsert: { ...p, slug } }, { upsert: true });
     created += res.upsertedCount;
   }
+  // Earlier versions seeded 3D renders; swap those demo items for the photo placeholders.
+  await GalleryItem.deleteMany({ isDemo: true, image: /^\/media\/gallery\// });
   for (const item of demoGallery) {
     // eslint-disable-next-line no-await-in-loop
     const res = await GalleryItem.updateOne({ image: item.image }, { $setOnInsert: item }, { upsert: true });

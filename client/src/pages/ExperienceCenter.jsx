@@ -166,9 +166,15 @@ export default function ExperienceCenter() {
             {(!ec || ec.disclaimer) && <p className="mt-6 rounded-2xl border border-espresso/10 p-4 text-sm text-espresso/60">{ec ? ec.disclaimer : <SkLines lines={2} />}</p>}
           </div>
           <div className="grid grid-cols-6 gap-4 lg:col-span-7">
-            <MaskImage src="/media/experience/ec-02.webp" alt="Concept render: espresso bar and grinder on a stone counter" className="col-span-4 aspect-[4/3] rounded-[1.5rem]" />
-            <MaskImage src="/media/experience/ec-03.webp" alt="Concept render: round tasting table with cups under pendant lights" className="col-span-2 mt-20 aspect-[3/4] rounded-[1.5rem]" direction="left" />
-            <MaskImage src="/media/gallery/gallery-06.webp" alt="Concept render: wide view of the planned interior" className="col-span-6 aspect-[21/9] rounded-[1.5rem]" />
+            {(ec ? ec.visionImages || [] : [{}, {}, {}]).map(({ image, alt }, i) => (
+              <MaskImage
+                key={i}
+                src={image}
+                alt={alt || ''}
+                className={['col-span-4 aspect-[4/3]', 'col-span-2 mt-20 aspect-[3/4]', 'col-span-6 aspect-[21/9]'][i % 3] + ' rounded-[1.5rem]'}
+                direction={i === 1 ? 'left' : 'up'}
+              />
+            ))}
           </div>
         </div>
       </section>

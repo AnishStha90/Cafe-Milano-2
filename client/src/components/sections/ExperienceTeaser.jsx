@@ -88,12 +88,8 @@ export default function ExperienceTeaser() {
       </div>
 
       <div className="container-x grid grid-cols-1 gap-4 py-16 sm:grid-cols-3 md:py-24">
-        {[
-          ['/media/experience/ec-02.webp', 'Concept render of an espresso bar with brass details'],
-          ['/media/experience/ec-03.webp', 'Concept render of a tasting table under pendant lights'],
-          ['/media/story/story-03.webp', 'Rendered coffee cups ready for tasting'],
-        ].map(([src, alt], i) => (
-          <MaskImage key={src} src={src} alt={alt} className={`aspect-[4/5] rounded-[1.5rem] ${i === 1 ? 'sm:translate-y-12' : ''}`} direction={i % 2 ? 'left' : 'up'} />
+        {(c ? c.images || [] : [{}, {}, {}]).map(({ image, alt }, i) => (
+          <MaskImage key={i} src={image} alt={alt || ''} className={`aspect-[4/5] rounded-[1.5rem] ${i === 1 ? 'sm:translate-y-12' : ''}`} direction={i % 2 ? 'left' : 'up'} />
         ))}
       </div>
     </section>

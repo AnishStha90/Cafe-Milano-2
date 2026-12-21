@@ -19,7 +19,7 @@ export default function OurCoffee() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="02" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro />
+      <PageHero label={c?.heroLabel} index="02" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
       <ProductShowcase headline={false} />
 
       <section className="bg-cream pb-24 text-espresso md:pb-32" aria-labelledby="all-coffee">

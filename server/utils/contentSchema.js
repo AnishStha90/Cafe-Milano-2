@@ -7,6 +7,7 @@
 
 const t = (name, label, def, extra = {}) => ({ name, label, type: 'text', default: def, ...extra });
 const ta = (name, label, def, extra = {}) => ({ name, label, type: 'textarea', default: def, ...extra });
+const img = (name, label, def, extra = {}) => ({ name, label, type: 'image', default: def, ...extra });
 const list = (name, label, def, extra = {}) => ({ name, label, type: 'list', default: def, ...extra });
 const items = (name, label, fields, def, extra = {}) => ({ name, label, type: 'items', fields, default: def, ...extra });
 const seo = (title, description) => [t('seoTitle', 'SEO page title', title), ta('seoDescription', 'SEO meta description', description, { max: 300 })];
@@ -71,12 +72,16 @@ export const CONTENT_SCHEMA = [
       t('ctaLabel', 'Button', 'Our story'),
       t('tagline', 'Line next to the button', 'Importing · Products · Distribution'),
       t('badgeText', 'Rotating badge text', '100% Nepalese Coffee • Cafe Milano • '),
+      img('mainImage', 'Main image', '/media/photos/beans-sack.webp'),
+      t('mainImageAlt', 'Main image description (alt text)', 'Roasted coffee beans spilling from a burlap sack'),
+      img('inlayImage', 'Small overlapping image', '/media/photos/latte-art-top-sm.webp'),
+      t('inlayImageAlt', 'Small image description (alt text)', 'Latte art in a cup seen from above'),
       t('tagKicker', 'Floating tag label', 'Coming soon'),
       t('tagTitle', 'Floating tag title', 'Cafe Milano Coffee Experience Center'),
-      items('services', 'Service cards', [t('title', 'Title', ''), ta('body', 'Text', '')], [
-        { title: 'Coffee importing', body: 'Bringing coffee to Nepal with care at every step.' },
-        { title: 'Coffee products', body: 'Coffee for cafés, homes and everything in between.' },
-        { title: 'Distribution & partners', body: 'Working with retailers, hospitality and wholesale partners.' },
+      items('services', 'Service cards', [t('title', 'Title', ''), ta('body', 'Text', ''), img('image', 'Hover image', '')], [
+        { title: 'Coffee importing', body: 'Bringing coffee to Nepal with care at every step.', image: '/media/photos/beans-scattered-sm.webp' },
+        { title: 'Coffee products', body: 'Coffee for cafés, homes and everything in between.', image: '/media/photos/black-coffee-cup-sm.webp' },
+        { title: 'Distribution & partners', body: 'Working with retailers, hospitality and wholesale partners.', image: '/media/photos/cafe-interior-sm.webp' },
       ], { maxItems: 3 }),
       list('marquee', 'Scrolling words', ['Selection', 'Preparation', 'Aroma', 'Brewing', 'Experience'], { maxItems: 8 }),
     ],
@@ -140,11 +145,11 @@ export const CONTENT_SCHEMA = [
       t('headingLine2', 'Heading line 2 (outlined)', 'connects'),
       t('headingAccent', 'Heading line 3 (gold)', 'the world.'),
       ta('intro', 'Introduction', 'Cafe Milano brings coffee to Nepal with care, from the bean to the cup. We import, supply and share coffee with the people and businesses who love it as much as we do.'),
-      items('chapters', 'Chapters', [t('title', 'Title', ''), ta('body', 'Text', '')], [
-        { title: 'The bean', body: 'Every cup starts with a choice. We look for coffee with character and handle it with respect.' },
-        { title: 'The craft', body: 'Roast, grind and brew. Each step shapes the flavour, so each step deserves attention.' },
-        { title: 'The connection', body: 'Coffee brings people together. We work with cafés, retailers and hospitality partners across Nepal.' },
-        { title: 'The experience', body: 'Our upcoming Coffee Experience Center will be a place to taste, learn and discover coffee culture.' },
+      items('chapters', 'Chapters', [t('title', 'Title', ''), ta('body', 'Text', ''), img('image', 'Background image', '')], [
+        { title: 'The bean', body: 'Every cup starts with a choice. We look for coffee with character and handle it with respect.', image: '/media/photos/beans-texture.webp' },
+        { title: 'The craft', body: 'Roast, grind and brew. Each step shapes the flavour, so each step deserves attention.', image: '/media/photos/espresso-prep.webp' },
+        { title: 'The connection', body: 'Coffee brings people together. We work with cafés, retailers and hospitality partners across Nepal.', image: '/media/photos/sharing-coffee.webp' },
+        { title: 'The experience', body: 'Our upcoming Coffee Experience Center will be a place to taste, learn and discover coffee culture.', image: '/media/photos/cafe-seating.webp' },
       ], { maxItems: 4 }),
       t('closing', 'Closing line', '…and it begins with a single cup.'),
       t('swipeHint', 'Swipe hint (mobile)', 'Swipe to continue →'),
@@ -164,6 +169,11 @@ export const CONTENT_SCHEMA = [
       t('cta', 'Button', 'Be the first to know'),
       t('overlayWord', 'Large overlay word', 'Soon'),
       t('note', 'Small note', 'Concept visualisation only. Final design and opening date to be announced.'),
+      items('images', 'Images below the 3D scene', [img('image', 'Image', ''), t('alt', 'Description (alt text)', '')], [
+        { image: '/media/photos/cafe-interior.webp', alt: 'A bright café interior with wooden tables' },
+        { image: '/media/photos/tasting-cups.webp', alt: 'Cups of coffee arranged for a tasting' },
+        { image: '/media/photos/crema-cup.webp', alt: 'A cup of black coffee with crema' },
+      ], { maxItems: 3 }),
     ],
   },
   {
@@ -215,6 +225,7 @@ export const CONTENT_SCHEMA = [
       t('heroTitle', 'Hero title', 'Our world'),
       t('heroAccent', 'Hero title highlight', 'is coffee.'),
       t('heroOutline', 'Background outline word', 'About'),
+      img('heroImage', 'Hero background image', '/media/photos/pour-over.webp'),
       t('valuesLabel', 'Values label', 'What drives us'),
       t('valuesHeading', 'Values heading', 'Quality, care'),
       t('valuesAccent', 'Values heading highlight', 'and connection.'),
@@ -222,6 +233,10 @@ export const CONTENT_SCHEMA = [
         'We believe coffee is more than a drink. It is a ritual, a conversation and a reason to come together. That belief shapes how we choose, handle and share every coffee we offer.',
         'As we grow, our upcoming Coffee Experience Center will open a new chapter: a place to taste, learn and celebrate coffee culture.',
       ], { maxItems: 4, itemType: 'textarea' }),
+      items('valuesImages', 'Values images', [img('image', 'Image', ''), t('alt', 'Description (alt text)', '')], [
+        { image: '/media/photos/portafilters.webp', alt: 'Espresso portafilters with ground and whole coffee' },
+        { image: '/media/photos/lattes-table.webp', alt: 'Cups of latte on a wooden table among plants' },
+      ], { maxItems: 2 }),
       list('marquee', 'Scrolling words', ['Carefully selected', 'Quality-focused', 'Coffee expertise', 'Made for Nepal'], { maxItems: 8 }),
     ],
   },
@@ -235,6 +250,7 @@ export const CONTENT_SCHEMA = [
       t('heroTitle', 'Hero title', 'Meet your next'),
       t('heroAccent', 'Hero title highlight', 'favourite coffee.'),
       t('heroOutline', 'Background outline word', 'Coffee'),
+      img('heroImage', 'Hero background image', '/media/photos/beans-texture.webp'),
       ta('heroIntro', 'Hero intro', 'Explore our coffee in 3D. Rotate the packaging, compare roast levels and tasting notes, and get in touch for wholesale supply.'),
       t('listHeading', 'List heading', 'All coffee'),
       ta('ecommerceNote', 'Note on product pages', 'Online ordering is coming in the future. For now, contact us for supply and availability.'),
@@ -261,6 +277,11 @@ export const CONTENT_SCHEMA = [
       t('visionHeading', 'Vision heading', 'A home for'),
       t('visionAccent', 'Vision heading highlight', 'coffee culture.'),
       ta('intro', 'Introduction', 'A space dedicated to coffee culture is on its way. The Cafe Milano Coffee Experience Center is being planned as a place to taste, learn and explore coffee.'),
+      items('visionImages', 'Vision images (mood, not the final space)', [img('image', 'Image', ''), t('alt', 'Description (alt text)', '')], [
+        { image: '/media/photos/coffee-bar.webp', alt: 'A café counter with an espresso machine and pendant lights' },
+        { image: '/media/photos/garden-cafe.webp', alt: 'A café full of plants and warm light' },
+        { image: '/media/photos/cafe-sign.webp', alt: 'An illuminated café sign above a bar' },
+      ], { maxItems: 3 }),
       ta('disclaimer', 'Disclaimer', 'Experiences shown are planned concepts and subject to confirmation. No opening date has been announced.'),
       t('plannedLabel', 'Planned experiences label', 'Planned experiences'),
       t('plannedHeading', 'Planned experiences heading', 'What you could'),
@@ -292,6 +313,7 @@ export const CONTENT_SCHEMA = [
       t('heroTitle', 'Hero title', 'A closer look'),
       t('heroAccent', 'Hero title highlight', 'at coffee.'),
       t('heroOutline', 'Background outline word', 'Gallery'),
+      img('heroImage', 'Hero background image', '/media/photos/coffee-bar.webp'),
       ta('heroIntro', 'Hero intro', 'Coffee, products, brewing and the people and places behind Cafe Milano.'),
       t('allLabel', 'Filter: all', 'All'),
       t('emptyText', 'Empty category text', 'No images in this category yet.'),
@@ -307,6 +329,7 @@ export const CONTENT_SCHEMA = [
       t('heroTitle', 'Hero title', "Let's talk"),
       t('heroAccent', 'Hero title highlight', 'coffee.'),
       t('heroOutline', 'Background outline word', 'Hello'),
+      img('heroImage', 'Hero background image', '/media/photos/coffee-on-saucer.webp'),
       ta('heroIntro', 'Hero intro', 'Wholesale, distribution, retail, hospitality or a simple question. Send us a message and our team will get back to you.'),
       t('formHeading', 'Form heading', 'Send an enquiry'),
       t('detailsHeading', 'Details heading', 'Contact details'),
@@ -333,6 +356,12 @@ export const schemaFor = (key) => CONTENT_SCHEMA.find((b) => b.key === key);
 
 const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : v === null || v === undefined ? '' : String(v).slice(0, max));
 
+// Images: a site path (/media/..., /uploads/...) or an https URL. Anything else is dropped.
+function cleanImage(v) {
+  const s = str(v, 500).trim();
+  return /^(\/(media|uploads|brand)\/[\w./-]+|https:\/\/[^\s"'<>]+)$/.test(s) ? s : '';
+}
+
 // Older saves stored some item lists as plain strings (e.g. experience
 // categories). Map such a string to the matching default entry, or to an
 // item with that string as its first field.
@@ -358,7 +387,9 @@ function cleanContent(key, input) {
   const data = {};
   for (const f of block.fields) {
     const v = input?.[f.name];
-    if (f.type === 'text' || f.type === 'textarea') {
+    if (f.type === 'image') {
+      data[f.name] = cleanImage(v);
+    } else if (f.type === 'text' || f.type === 'textarea') {
       data[f.name] = str(v, f.max || LIMITS[f.type]).trim();
     } else if (f.type === 'list') {
       const arr = Array.isArray(v) ? v : [];
@@ -368,7 +399,15 @@ function cleanContent(key, input) {
       data[f.name] = arr
         .slice(0, f.maxItems || LIMITS.maxItems)
         .map((r) => toRow(r, f))
-        .map((row) => Object.fromEntries(f.fields.map((sf) => [sf.name, str(row?.[sf.name], sf.type === 'textarea' ? LIMITS.textarea : LIMITS.text).trim()])));
+        .map((row, i) =>
+          Object.fromEntries(
+            f.fields.map((sf) => {
+              // A sub-field added after this row was saved takes the default for that position.
+              const raw = row && row[sf.name] !== undefined ? row[sf.name] : f.default?.[i]?.[sf.name];
+              return [sf.name, sf.type === 'image' ? cleanImage(raw) : str(raw, sf.type === 'textarea' ? LIMITS.textarea : LIMITS.text).trim()];
+            })
+          )
+        );
     }
     const count = Array.isArray(data[f.name]) ? data[f.name].length : null;
     if (count !== null && f.minItems && count < f.minItems) errors[f.name] = `Needs ${f.minItems} entries`;

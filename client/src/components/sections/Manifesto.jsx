@@ -9,14 +9,11 @@ import RotatingBadge from '../ui/RotatingBadge';
 import Marquee from '../ui/Marquee';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
 import { useContent } from '../../context/ContentContext';
+import { assetUrl } from '../../services/api';
 import { SkLines, Txt } from '../ui/Skeleton';
 
-// Icons and images are design assets; all copy comes from the database (admin › Content › Home: who we are).
-const SERVICE_ASSETS = [
-  { icon: Ship, image: '/media/gallery/gallery-01-sm.webp' },
-  { icon: Package, image: '/media/gallery/gallery-04-sm.webp' },
-  { icon: Handshake, image: '/media/gallery/gallery-02-sm.webp' },
-];
+// Icons are design assets; copy and images come from the database (admin › Website content › Home: who we are).
+const SERVICE_ICONS = [Ship, Package, Handshake];
 
 const clean = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
@@ -25,7 +22,7 @@ export default function Manifesto() {
   const reduced = useReducedMotion();
   const c = useContent('manifesto');
   const highlights = new Set((c?.highlightWords || []).map(clean));
-  const services = c ? c.services || [] : SERVICE_ASSETS.map(() => null);
+  const services = c ? c.services || [] : [null, null, null];
 
   useGSAP(
     () => {
@@ -78,12 +75,12 @@ export default function Manifesto() {
         <div className="relative lg:col-span-6">
           <div className="relative mx-auto aspect-[4/5] w-[82%] max-w-[520px] sm:w-[70%] lg:ml-auto lg:mr-[6%] lg:w-[78%]">
             <div className="absolute inset-0 overflow-hidden rounded-[2rem] shadow-[0_50px_120px_-40px_rgba(33,20,15,0.6)]">
-              <MaskImage src="/media/story/story-01.webp" alt="Rendered roasted coffee bean floating in warm light" className="h-full w-full" loading="eager" />
+              <MaskImage src={c?.mainImage} alt={c?.mainImageAlt || ''} className="h-full w-full" loading="eager" />
             </div>
             <div data-float-a className="absolute -bottom-8 -left-[8%] w-[48%] sm:-left-[18%] sm:w-[52%]">
               <MaskImage
-                src="/media/gallery/gallery-07-sm.webp"
-                alt="Rendered cup of coffee seen from above"
+                src={c?.inlayImage}
+                alt={c?.inlayImageAlt || ''}
                 className="aspect-square rounded-[1.5rem] border-[6px] border-cream shadow-[0_30px_80px_-30px_rgba(33,20,15,0.6)]"
                 parallax={0}
                 direction="left"
@@ -104,11 +101,12 @@ export default function Manifesto() {
       <div className="container-x relative mt-24 md:mt-32">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {services.map((svc, i) => {
-            const { icon: Icon, image } = SERVICE_ASSETS[i % SERVICE_ASSETS.length];
+            const Icon = SERVICE_ICONS[i % SERVICE_ICONS.length];
+            const image = svc?.image ? assetUrl(svc.image) : null;
             return (
             <Reveal key={i} delay={i * 0.1}>
               <article className="group relative flex min-h-[17rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/50 p-8 transition-colors duration-500 hover:text-cream md:p-10">
-                <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out-expo group-hover:scale-100 group-hover:opacity-100" />
+                {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out-expo group-hover:scale-100 group-hover:opacity-100" />}
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/30 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                 <span className="relative flex items-start justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-red text-white transition-transform duration-500 group-hover:-rotate-12">

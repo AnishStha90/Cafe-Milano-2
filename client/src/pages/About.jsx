@@ -20,7 +20,7 @@ export default function About() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="01" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={story ? story.intro : undefined} withIntro image="/media/story/story-01.webp" />
+      <PageHero label={c?.heroLabel} index="01" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={story ? story.intro : undefined} withIntro image={c?.heroImage} />
       <Manifesto />
       <BrandStory />
 
@@ -44,8 +44,9 @@ export default function About() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-            <MaskImage src="/media/story/story-02.webp" alt="Rendered coffee grinder surrounded by roasted beans" className="aspect-[3/4] rounded-[1.5rem]" />
-            <MaskImage src="/media/gallery/gallery-07.webp" alt="Rendered cup of coffee seen from above" className="mt-16 aspect-[3/4] rounded-[1.5rem]" direction="left" />
+            {(c ? c.valuesImages || [] : [{}, {}]).map(({ image, alt }, i) => (
+              <MaskImage key={i} src={image} alt={alt || ''} className={`aspect-[3/4] rounded-[1.5rem] ${i % 2 ? 'mt-16' : ''}`} direction={i % 2 ? 'left' : 'up'} />
+            ))}
           </div>
         </div>
       </section>
