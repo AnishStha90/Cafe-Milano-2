@@ -180,24 +180,24 @@ export default function ExperienceCenter() {
         </div>
       </section>
 
-      <section data-cm-block="experience-center" className="bg-deep py-24 text-cream md:py-32" aria-labelledby="ec-experiences">
-        <div className="container-x">
-          <SectionLabel index="02"><Txt v={ec?.plannedLabel} w="14ch" /></SectionLabel>
+      <section data-cm-block="experience-center" className="bg-cream pb-24 text-espresso md:pb-32" aria-labelledby="ec-experiences">
+        <div className="container-x border-t border-espresso/10 pt-16 md:pt-24">
+          <SectionLabel index="02" tone="dark"><Txt v={ec?.plannedLabel} w="14ch" /></SectionLabel>
           <h2 id="ec-experiences" className="heading-md mt-5 max-w-[18ch]">
-            <SplitReveal text={[ec?.plannedHeading, { text: ec?.plannedAccent, className: 'text-gold' }]} />
+            <SplitReveal text={[ec?.plannedHeading, { text: ec?.plannedAccent, className: 'text-red' }]} />
           </h2>
-          <p className="mt-4 max-w-lg text-cream/60">{ec ? ec.plannedNote : <SkLines lines={1} />}</p>
-          <ul className="mt-14 divide-y divide-cream/10 border-y border-cream/10">
+          <p className="mt-4 max-w-lg text-espresso/60">{ec ? ec.plannedNote : <SkLines lines={1} />}</p>
+          <ul className="mt-14 divide-y divide-espresso/10 border-y border-espresso/10">
             {experiences.map((x, i) => {
               const Icon = ICONS[i % ICONS.length];
               return (
-                <Reveal as="li" key={i} delay={i * 0.05} className="group grid grid-cols-1 items-center gap-4 py-8 transition-colors hover:bg-cream/[0.03] md:grid-cols-12 md:py-10">
+                <Reveal as="li" key={i} delay={i * 0.05} className="group grid grid-cols-1 items-center gap-4 py-8 transition-colors hover:bg-espresso/[0.03] md:grid-cols-12 md:py-10">
                   <span className="label-tech text-red md:col-span-1">{pad2(i + 1)}</span>
                   <span className="flex items-center gap-4 md:col-span-6">
-                    <Icon className="h-7 w-7 text-gold transition-transform duration-500 group-hover:rotate-12" aria-hidden="true" />
+                    <Icon className="h-7 w-7 text-red transition-transform duration-500 group-hover:rotate-12" aria-hidden="true" />
                     <span className="font-display text-3xl font-bold uppercase tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-2 md:text-5xl"><Txt v={x?.title} w="10ch" /></span>
                   </span>
-                  {x ? x.body && <span className="text-cream/65 md:col-span-5">{x.body}</span> : <span className="md:col-span-5"><SkLines lines={2} /></span>}
+                  {x ? x.body && <span className="text-espresso/65 md:col-span-5">{x.body}</span> : <span className="md:col-span-5"><SkLines lines={2} /></span>}
                 </Reveal>
               );
             })}

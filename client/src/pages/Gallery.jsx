@@ -70,9 +70,9 @@ export default function Gallery() {
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
       <PageHero block="gallery-page" label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
-      <section data-cm-block="gallery-page" className="bg-deep pb-28 text-cream" aria-label="Gallery images">
+      <section data-cm-block="gallery-page" className="bg-cream pb-28 text-espresso" aria-label="Gallery images">
         <div className="container-x">
-          <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-deep/80 px-[var(--gutter)] py-4 backdrop-blur-xl">
+          <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-cream/85 px-[var(--gutter)] py-4 backdrop-blur-xl">
             {['All', ...GALLERY_CATEGORIES].map((cat) => (
               <button
                 key={cat}
@@ -80,7 +80,7 @@ export default function Gallery() {
                 role="tab"
                 aria-selected={filter === cat}
                 onClick={() => setFilter(cat)}
-                className={`relative min-h-11 shrink-0 rounded-full px-5 font-display text-xs font-medium uppercase tracking-[0.14em] transition-colors ${filter === cat ? 'text-white' : 'text-cream/60 hover:text-cream'}`}
+                className={`relative min-h-11 shrink-0 rounded-full px-5 font-display text-xs font-medium uppercase tracking-[0.14em] transition-colors ${filter === cat ? 'text-white' : 'text-espresso/60 hover:text-espresso'}`}
               >
                 {filter === cat && <motion.span layoutId="gallery-filter" className="absolute inset-0 rounded-full bg-red" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                 <span className="relative">{cat === 'All' ? c?.allLabel || 'All' : cat}</span>
@@ -93,7 +93,7 @@ export default function Gallery() {
               {[0, 1, 2, 3, 4, 5].map((i) => <SkBlock key={i} className={`${i % 2 ? 'aspect-square' : 'aspect-[3/4]'} rounded-[1.5rem]`} />)}
             </div>
           )}
-          {!loading && !error && list.length === 0 && <p className="mt-10 text-cream/60">{c?.emptyText}</p>}
+          {!loading && !error && list.length === 0 && <p className="mt-10 text-espresso/60">{c?.emptyText}</p>}
           <motion.ul layout data-cm-source="gallery" className="mt-8 columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3">
             <AnimatePresence>
               {list.map((item, i) => (

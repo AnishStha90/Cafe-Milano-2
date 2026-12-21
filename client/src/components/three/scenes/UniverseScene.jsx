@@ -160,8 +160,8 @@ export default function UniverseScene({ active, onSelect, scrollRef, mobile }) {
 
   return (
     <>
-      <color attach="background" args={['#160e0a']} />
-      <fog attach="fog" args={['#160e0a', 6, 16]} />
+      <color attach="background" args={['#2f1e15']} />
+      <fog attach="fog" args={['#2f1e15', 6, 16]} />
       <StudioLights shadows={false} />
       <hemisphereLight args={['#ffe2c2', '#1c120d', 0.6]} />
       <pointLight ref={key} position={[0, 3.2, 7]} intensity={45} distance={12} color="#ffdcb8" />

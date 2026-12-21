@@ -15,8 +15,8 @@ export default function PageHero({ label, index, title, outline, accent, intro, 
     <section data-cm-block={block} className={`relative overflow-hidden pt-[calc(var(--nav-h)+4rem)] pb-16 md:pt-[calc(var(--nav-h)+6rem)] md:pb-24 ${dark ? 'bg-deep text-cream' : 'bg-cream text-espresso'}`}>
       {image && (
         <div aria-hidden="true" className="absolute inset-0">
-          <img src={assetUrl(image)} alt="" className="h-full w-full object-cover opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-b from-deep/60 via-deep/70 to-deep" />
+          <img src={assetUrl(image)} alt="" className="h-full w-full object-cover opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-deep/60 via-deep/45 to-deep/95" />
         </div>
       )}
       <div className="grain pointer-events-none absolute inset-0" />

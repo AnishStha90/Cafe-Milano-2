@@ -50,7 +50,7 @@ export default function CoffeeUniverse() {
   useEffect(() => preloadWhenIdle(loadUniverseScene), []);
 
   return (
-    <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#160e0a] md:min-h-[760px]" aria-labelledby="universe-title">
+    <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#2f1e15] md:min-h-[760px]" aria-labelledby="universe-title">
       <SceneCanvas
         className="absolute inset-0"
         camera={{ position: [0, 1.2, 10.6], fov: 38 }}
@@ -60,8 +60,8 @@ export default function CoffeeUniverse() {
       >
         <UniverseScene active={active} onSelect={setActive} scrollRef={scroll} mobile={mobile} />
       </SceneCanvas>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#160e0a] via-[#160e0a]/70 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#160e0a] via-[#160e0a]/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#2f1e15] via-[#2f1e15]/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#2f1e15] via-[#2f1e15]/60 to-transparent" />
 
       <div className="container-x pointer-events-none relative z-10 flex w-full min-w-0 flex-col gap-4 pt-20 md:flex-row md:items-start md:justify-between md:pt-28">
         <div>

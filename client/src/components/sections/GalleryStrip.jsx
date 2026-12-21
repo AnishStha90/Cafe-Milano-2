@@ -35,15 +35,15 @@ export default function GalleryStrip() {
   );
 
   return (
-    <section data-cm-block="gallery-section" ref={root} className="relative overflow-hidden bg-espresso py-24 text-cream md:py-32" aria-labelledby="gallery-title">
+    <section data-cm-block="gallery-section" ref={root} className="relative overflow-hidden bg-cream py-24 text-espresso md:py-32" aria-labelledby="gallery-title">
       <div className="container-x flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <SectionLabel index="07"><Txt v={c?.label} w="7ch" /></SectionLabel>
+          <SectionLabel index="07" tone="dark"><Txt v={c?.label} w="7ch" /></SectionLabel>
           <h2 id="gallery-title" className="heading-lg mt-5">
-            <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-gold' }]} />
+            <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-red' }]} />
           </h2>
         </div>
-        <MagneticButton to="/gallery" variant="ghost" icon={ArrowUpRight} className="self-start text-cream md:self-auto">
+        <MagneticButton to="/gallery" variant="ghost" icon={ArrowUpRight} className="self-start text-espresso md:self-auto">
           <Txt v={c?.cta} w="12ch" />
         </MagneticButton>
       </div>
