@@ -15,18 +15,42 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const lastY = useRef(0);
+  const anchorY = useRef(0);
+  const hiddenRef = useRef(false);
   const { pathname } = useLocation();
   const lenis = useLenis();
   const site = useContent('site');
 
+  // Hide on scroll down, show on scroll up. Only flip after a clear move (HIDE_AFTER px)
+  // from the last turning point: smooth scrolling produces many tiny per-frame steps,
+  // and comparing each frame to the previous one made the header blink.
   useEffect(() => {
+    const HIDE_AFTER = 28;
+    const setHide = (v) => {
+      if (hiddenRef.current !== v) {
+        hiddenRef.current = v;
+        setHidden(v);
+      }
+    };
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
-      setHidden(y > 300 && y > lastY.current + 4);
-      if (y < lastY.current - 4) setHidden(false);
-      lastY.current = y;
+      if (y < 300) {
+        setHide(false);
+        anchorY.current = y;
+        return;
+      }
+      if (hiddenRef.current) {
+        if (y > anchorY.current) anchorY.current = y; // still going down
+        else if (anchorY.current - y > HIDE_AFTER) {
+          setHide(false);
+          anchorY.current = y;
+        }
+      } else if (y < anchorY.current) anchorY.current = y; // still going up
+      else if (y - anchorY.current > HIDE_AFTER) {
+        setHide(true);
+        anchorY.current = y;
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
