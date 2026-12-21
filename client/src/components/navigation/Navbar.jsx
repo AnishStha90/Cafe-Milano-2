@@ -50,7 +50,7 @@ export default function Navbar() {
       >
         <nav aria-label="Main" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="relative z-[60] shrink-0" aria-label="Cafe Milano home">
-            <Logo eager className="h-9 md:h-11" />
+            <Logo eager animated className="h-12 md:h-14" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex" onPointerLeave={() => setHovered(null)}>
@@ -93,7 +93,9 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <ThemeSwitch className="hidden sm:inline-flex" />
+            <span className="hidden sm:block">
+              <ThemeSwitch />
+            </span>
             <Link
               to="/contact"
               className="group hidden items-center gap-2 rounded-full bg-red px-5 py-2.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep md:inline-flex"

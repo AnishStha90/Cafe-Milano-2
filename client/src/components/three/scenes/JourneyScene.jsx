@@ -49,7 +49,7 @@ export default function JourneyScene({ progressRef, mobile }) {
   const flow = useRef(0);
   const fill = useRef(0);
   const look = useRef(new THREE.Vector3());
-  const logoTex = useTexture(BRAND.logoPng);
+  const logoTex = useTexture(pal.dark ? BRAND.logoDarkPng : BRAND.logoPng);
   logoTex.colorSpace = THREE.SRGBColorSpace;
 
   const N = mobile ? 36 : 64;
@@ -156,10 +156,10 @@ export default function JourneyScene({ progressRef, mobile }) {
     const reveal = range(S, 4.45, 4.95);
     logo.current.visible = reveal > 0.01;
     logo.current.material.opacity = reveal;
-    logo.current.position.set(0, (portrait ? 2.05 : 1.6) + (1 - reveal) * 0.4, -0.8);
+    logo.current.position.set(0, (portrait ? 2.1 : 1.75) + (1 - reveal) * 0.4, -0.8);
   });
 
-  const logoW = portrait ? 3.4 : 4.2;
+  const logoW = portrait ? 2.5 : 2.9;
 
   return (
     <>
@@ -180,7 +180,7 @@ export default function JourneyScene({ progressRef, mobile }) {
       <CoffeeCup ref={cup} fillRef={fill} steam />
       <mesh ref={logo}>
         <planeGeometry args={[logoW, logoW / BRAND.logoRatio]} />
-        <meshBasicMaterial map={logoTex} transparent opacity={0} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial map={logoTex} transparent opacity={0} depthWrite={false} toneMapped={false} fog={false} />
       </mesh>
       <Particles count={mobile ? 120 : 280} spread={[14, 10, 8]} size={0.05} opacity={0.5} />
     </>

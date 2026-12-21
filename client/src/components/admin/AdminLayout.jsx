@@ -40,7 +40,7 @@ export default function AdminLayout() {
     <div className="min-h-[100svh] bg-[#f3ece1] text-espresso lg:grid lg:grid-cols-[260px_1fr]">
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col gap-8 bg-espresso p-5 text-cream transition-transform lg:static lg:w-auto lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between">
-          <Link to="/admin" aria-label="Admin home"><Logo className="h-9" /></Link>
+          <Link to="/admin" aria-label="Admin home"><Logo tone="dark" className="h-14" /></Link>
           <button type="button" className="flex h-10 w-10 items-center justify-center lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
         </div>
         {nav}

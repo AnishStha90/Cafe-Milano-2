@@ -50,7 +50,7 @@ export default function Preloader() {
       <div data-pl-bottom className="absolute inset-x-0 bottom-0 h-1/2 bg-paper" />
       <div data-pl-content className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-8">
         <div data-pl-logo>
-          <Logo eager className="h-16 sm:h-24 md:h-28" />
+          <Logo eager className="h-28 sm:h-36 md:h-44" />
         </div>
         <div className="flex w-full max-w-xs items-center gap-4">
           <span className="relative h-px flex-1 overflow-hidden bg-espresso/15">
