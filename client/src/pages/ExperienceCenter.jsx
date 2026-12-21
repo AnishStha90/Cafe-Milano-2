@@ -15,13 +15,13 @@ import { useContent } from '../context/ContentContext';
 import { useIsMobile, useReducedMotion } from '../hooks/useMediaQuery';
 import { useSubmit, isEmail } from '../hooks/useSubmit';
 import { publicService } from '../services/publicService';
-import { EXPERIENCE_CATEGORIES } from '../config/site';
+import { Sk, SkBlock, SkLines, Txt } from '../components/ui/Skeleton';
 import { pad2 } from '../utils/format';
 
 const ExperienceScene = lazy(() => import('../components/three/scenes/ExperienceScene'));
 const ICONS = [FlaskConical, Coffee, GraduationCap, Settings2, Users];
 
-function LaunchForm({ categories }) {
+function LaunchForm({ categories, ec }) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [interests, setInterests] = useState([]);
@@ -44,7 +44,7 @@ function LaunchForm({ categories }) {
     return (
       <div role="status" className="rounded-[2rem] border border-green/40 bg-green/10 p-8 md:p-12">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green text-white"><Check className="h-8 w-8" aria-hidden="true" /></span>
-        <h3 className="mt-6 font-display text-3xl font-bold uppercase">You&apos;re on the list</h3>
+        <h3 className="mt-6 font-display text-3xl font-bold uppercase">{ec.launchSuccess}</h3>
         <p className="mt-3 text-cream/75">{message}</p>
       </div>
     );
@@ -82,9 +82,9 @@ function LaunchForm({ categories }) {
       </fieldset>
       {status === 'error' && !errors.email && <p className="mt-4 text-sm text-red" role="alert">{message}</p>}
       <button type="submit" disabled={loading} className="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-red px-8 font-display text-sm font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-red-deep disabled:opacity-70 sm:w-auto">
-        {loading && <Spinner />} Be the first to know
+        {loading && <Spinner />} {ec.launchCta}
       </button>
-      <p className="mt-4 text-xs text-cream/50">We&apos;ll only use your email to share Experience Center news. Unsubscribe any time.</p>
+      <p className="mt-4 text-xs text-cream/50">{ec.launchPrivacy}</p>
     </form>
   );
 }
@@ -95,7 +95,8 @@ export default function ExperienceCenter() {
   const progress = useRef(0);
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
-  const categories = ec.categories?.length ? ec.categories : EXPERIENCE_CATEGORIES.map((c) => c.title);
+  const experiences = ec ? ec.categories || [] : [null, null, null, null, null];
+  const categories = experiences.filter(Boolean).map((x) => x.title).filter(Boolean);
 
   useGSAP(
     () => {
@@ -112,12 +113,12 @@ export default function ExperienceCenter() {
       }
       return () => st.kill();
     },
-    { scope: root, dependencies: [reduced] }
+    { scope: root, dependencies: [reduced, Boolean(ec)] }
   );
 
   return (
     <div ref={root}>
-      <Seo title="Coffee Experience Center — Coming Soon" description="The Cafe Milano Coffee Experience Center is coming soon: a planned space for coffee tasting, brewing demonstrations and coffee education in Nepal. Join the launch list." />
+      <Seo title={ec?.seoTitle} description={ec?.seoDescription} />
       <section data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-deep text-cream" aria-labelledby="ec-page-title">
         <SceneCanvas
           eager
@@ -130,24 +131,24 @@ export default function ExperienceCenter() {
         </SceneCanvas>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep via-deep/30 to-deep/60" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-10 pt-[calc(var(--nav-h)+2rem)] md:pb-16">
-          <SectionLabel index="03">Cafe Milano Coffee Experience Center</SectionLabel>
+          <SectionLabel index="03"><Txt v={ec?.label} w="22ch" /></SectionLabel>
           <h1 id="ec-page-title" className="heading-lg mt-5 max-w-[15ch]">
-            <SplitReveal trigger="none" delay={0.5} text={['The next chapter of coffee', { text: 'begins here.', className: 'text-red' }]} />
+            <SplitReveal trigger="none" delay={0.5} text={[ec?.heroTitle, { text: ec?.heroAccent, className: 'text-red' }]} />
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-red px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-white">
-              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-white" aria-hidden="true" /> {ec.status || 'Coming soon'}
+              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-white" aria-hidden="true" /> <Txt v={ec?.status} w="8ch" />
             </span>
-            <span className="label-tech text-cream/60">Concept visualisation · Opening date to be announced</span>
+            <span className="label-tech text-cream/60"><Txt v={ec?.heroNote} w="20rem" /></span>
           </div>
         </div>
         <p data-soon aria-hidden="true" className="pointer-events-none absolute -bottom-[3vw] left-0 z-0 flex whitespace-nowrap font-display text-[24vw] font-bold uppercase leading-none tracking-tighter text-cream/[0.06]">
-          {'Coming soon'.split('').map((c, i) => <span key={i} className="inline-block">{c === ' ' ? '\u00A0' : c}</span>)}
+          {(ec?.status || '').split('').map((c, i) => <span key={i} className="inline-block">{c === ' ' ? '\u00A0' : c}</span>)}
         </p>
       </section>
 
       <Marquee
-        items={['Taste', 'Learn', 'Brew', 'Discover', 'Coming soon']}
+        items={ec?.marquee}
         className="bg-red py-5 text-white"
         itemClassName="font-display text-3xl font-bold uppercase md:text-5xl"
         separator="✦"
@@ -157,12 +158,12 @@ export default function ExperienceCenter() {
       <section className="bg-cream py-24 text-espresso md:py-32" aria-labelledby="ec-intro">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel tone="dark" index="01">The vision</SectionLabel>
+            <SectionLabel tone="dark" index="01"><Txt v={ec?.visionLabel} w="9ch" /></SectionLabel>
             <h2 id="ec-intro" className="heading-md mt-5">
-              <SplitReveal text={['A home for', { text: 'coffee culture.', className: 'text-red' }]} />
+              <SplitReveal text={[ec?.visionHeading, { text: ec?.visionAccent, className: 'text-red' }]} />
             </h2>
-            <p className="mt-6 text-lg text-espresso/75">{ec.intro}</p>
-            <p className="mt-6 rounded-2xl border border-espresso/10 p-4 text-sm text-espresso/60">{ec.disclaimer}</p>
+            <p className="mt-6 text-lg text-espresso/75">{ec ? ec.intro : <SkLines lines={3} />}</p>
+            {(!ec || ec.disclaimer) && <p className="mt-6 rounded-2xl border border-espresso/10 p-4 text-sm text-espresso/60">{ec ? ec.disclaimer : <SkLines lines={2} />}</p>}
           </div>
           <div className="grid grid-cols-6 gap-4 lg:col-span-7">
             <MaskImage src="/media/experience/ec-02.webp" alt="Concept render: espresso bar and grinder on a stone counter" className="col-span-4 aspect-[4/3] rounded-[1.5rem]" />
@@ -174,23 +175,22 @@ export default function ExperienceCenter() {
 
       <section className="bg-deep py-24 text-cream md:py-32" aria-labelledby="ec-experiences">
         <div className="container-x">
-          <SectionLabel index="02">Planned experiences</SectionLabel>
+          <SectionLabel index="02"><Txt v={ec?.plannedLabel} w="14ch" /></SectionLabel>
           <h2 id="ec-experiences" className="heading-md mt-5 max-w-[18ch]">
-            <SplitReveal text={['What you could', { text: 'experience', className: 'text-gold' }]} />
+            <SplitReveal text={[ec?.plannedHeading, { text: ec?.plannedAccent, className: 'text-gold' }]} />
           </h2>
-          <p className="mt-4 max-w-lg text-cream/60">Subject to confirmation. We&apos;ll share the final programme closer to opening.</p>
+          <p className="mt-4 max-w-lg text-cream/60">{ec ? ec.plannedNote : <SkLines lines={1} />}</p>
           <ul className="mt-14 divide-y divide-cream/10 border-y border-cream/10">
-            {categories.map((title, i) => {
+            {experiences.map((x, i) => {
               const Icon = ICONS[i % ICONS.length];
-              const body = EXPERIENCE_CATEGORIES.find((c) => c.title === title)?.body;
               return (
-                <Reveal as="li" key={title} delay={i * 0.05} className="group grid grid-cols-1 items-center gap-4 py-8 transition-colors hover:bg-cream/[0.03] md:grid-cols-12 md:py-10">
+                <Reveal as="li" key={i} delay={i * 0.05} className="group grid grid-cols-1 items-center gap-4 py-8 transition-colors hover:bg-cream/[0.03] md:grid-cols-12 md:py-10">
                   <span className="label-tech text-red md:col-span-1">{pad2(i + 1)}</span>
                   <span className="flex items-center gap-4 md:col-span-6">
                     <Icon className="h-7 w-7 text-gold transition-transform duration-500 group-hover:rotate-12" aria-hidden="true" />
-                    <span className="font-display text-3xl font-bold uppercase tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-2 md:text-5xl">{title}</span>
+                    <span className="font-display text-3xl font-bold uppercase tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-2 md:text-5xl"><Txt v={x?.title} w="10ch" /></span>
                   </span>
-                  {body && <span className="text-cream/65 md:col-span-5">{body}</span>}
+                  {x ? x.body && <span className="text-cream/65 md:col-span-5">{x.body}</span> : <span className="md:col-span-5"><SkLines lines={2} /></span>}
                 </Reveal>
               );
             })}
@@ -201,14 +201,23 @@ export default function ExperienceCenter() {
       <section id="notify" className="relative overflow-hidden bg-deep pb-28 text-cream" aria-labelledby="notify-title">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index="03">Launch list</SectionLabel>
+            <SectionLabel index="03"><Txt v={ec?.launchLabel} w="9ch" /></SectionLabel>
             <h2 id="notify-title" className="heading-md mt-5">
-              <SplitReveal text={['Be the first', { text: 'to know.', className: 'text-red' }]} />
+              <SplitReveal text={[ec?.launchHeading, { text: ec?.launchAccent, className: 'text-red' }]} />
             </h2>
-            <p className="mt-6 text-cream/70">Join the launch list and we&apos;ll email you when there is news about the Cafe Milano Coffee Experience Center, including the opening date once it is confirmed.</p>
+            <p className="mt-6 text-cream/70">{ec ? ec.launchIntro : <SkLines lines={3} />}</p>
           </div>
           <div className="lg:col-span-7">
-            <LaunchForm categories={categories} />
+            {ec ? (
+              <LaunchForm categories={categories} ec={ec} />
+            ) : (
+              <div className="rounded-[2rem] border border-cream/10 p-6 md:p-10" role="status">
+                <span className="sr-only">The launch list is temporarily unavailable.</span>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2"><SkBlock className="h-14 rounded-xl" /><SkBlock className="h-14 rounded-xl" /></div>
+                <div className="mt-6 flex flex-wrap gap-2">{[0, 1, 2, 3].map((i) => <SkBlock key={i} className="h-11 w-32 rounded-full" />)}</div>
+                <div className="mt-8"><Sk w="14rem" style={{ height: '3.5rem', borderRadius: '9999px' }} /></div>
+              </div>
+            )}
           </div>
         </div>
       </section>

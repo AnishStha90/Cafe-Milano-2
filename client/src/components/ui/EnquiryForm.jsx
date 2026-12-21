@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, ArrowRight, Check, RotateCcw } from 'lucide-react';
-import { ENQUIRY_CATEGORIES } from '../../config/site';
+import { ENQUIRY_CATEGORY_VALUES } from '../../config/site';
+import { useContent } from '../../context/ContentContext';
+import { Sk, SkBlock } from './Skeleton';
 import { publicService } from '../../services/publicService';
 import { useSubmit, isEmail } from '../../hooks/useSubmit';
 import Honeypot from './Honeypot';
@@ -46,7 +48,7 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
       businessName: '',
       email: '',
       phone: '',
-      category: ENQUIRY_CATEGORIES.some((c) => c.value === cat) ? cat : defaultCategory,
+      category: ENQUIRY_CATEGORY_VALUES.includes(cat) ? cat : defaultCategory,
       message: product ? `I'm interested in ${product}. ` : '',
     };
   }, [params, defaultCategory]);
@@ -56,6 +58,10 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
   const { status, message, errors: serverErrors, submit, reset, loading } = useSubmit(publicService.submitEnquiry);
   const clientErrors = validate(values);
   const errors = { ...Object.fromEntries(Object.entries(clientErrors).filter(([k]) => touched[k])), ...serverErrors };
+
+  const c = useContent('business');
+  // Category values are fixed by the API; their labels are edited in admin.
+  const categories = ENQUIRY_CATEGORY_VALUES.map((value, i) => ({ value, label: c?.categoryLabels?.[i] || value }));
 
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
   const blur = (k) => () => setTouched((t) => ({ ...t, [k]: true }));
@@ -90,6 +96,9 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
     ...props,
   });
 
+  // Content (and therefore the database) is unavailable: don't offer a form that cannot be sent.
+  if (!c) return <FormSkeleton />;
+
   return (
     <div className="relative">
       <AnimatePresence mode="wait">
@@ -111,7 +120,7 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
             >
               <Check className="h-9 w-9" aria-hidden="true" />
             </motion.span>
-            <h3 className="mt-8 font-display text-4xl font-bold uppercase tracking-tight">Message received</h3>
+            <h3 className="mt-8 font-display text-4xl font-bold uppercase tracking-tight">{c.successTitle}</h3>
             <p className="mt-3 max-w-md text-espresso/70">{message}</p>
             <button type="button" onClick={again} className="label-tech mt-8 inline-flex min-h-11 items-center gap-2 text-red hover:text-espresso">
               <RotateCcw className="h-4 w-4" aria-hidden="true" /> Send another enquiry
@@ -125,11 +134,11 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
                 Enquiry type <span className="text-red" aria-hidden="true">*</span>
               </legend>
               <div className="mt-3 flex flex-wrap gap-2">
-                {ENQUIRY_CATEGORIES.map((c) => (
-                  <label key={c.value} className={`chip min-h-11 cursor-pointer px-4 transition-colors duration-300 ${values.category === c.value ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 hover:border-espresso/60'}`}>
-                    <input type="radio" name="category" value={c.value} checked={values.category === c.value} onChange={set('category')} className="sr-only" />
-                    {values.category === c.value && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                    {c.label}
+                {categories.map((cat) => (
+                  <label key={cat.value} className={`chip min-h-11 cursor-pointer px-4 transition-colors duration-300 ${values.category === cat.value ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 hover:border-espresso/60'}`}>
+                    <input type="radio" name="category" value={cat.value} checked={values.category === cat.value} onChange={set('category')} className="sr-only" />
+                    {values.category === cat.value && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {cat.label}
                   </label>
                 ))}
               </div>
@@ -162,7 +171,7 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
                     <AlertCircle className="h-4 w-4" aria-hidden="true" /> {message}
                   </span>
                 ) : (
-                  'We usually reply within a few working days.'
+                  c.responseNote
                 )}
               </p>
               <button
@@ -171,13 +180,34 @@ export default function EnquiryForm({ source = 'website', defaultCategory = 'who
                 className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-red px-8 font-display text-sm font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep disabled:cursor-wait disabled:opacity-70"
               >
                 {loading ? <Spinner /> : null}
-                {loading ? 'Sending…' : 'Send enquiry'}
+                {loading ? 'Sending…' : c.submitLabel}
                 {!loading && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />}
               </button>
             </div>
           </motion.form>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+function FormSkeleton() {
+  return (
+    <div className="flex min-h-[28rem] flex-col gap-6 text-espresso" role="status">
+      <span className="sr-only">The enquiry form is temporarily unavailable.</span>
+      <Sk w="8rem" />
+      <div className="flex flex-wrap gap-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <SkBlock key={i} className="h-11 w-28 rounded-full" />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {[0, 1, 2, 3].map((i) => (
+          <SkBlock key={i} className="h-14 rounded-xl" />
+        ))}
+      </div>
+      <SkBlock className="h-28 rounded-xl" />
+      <SkBlock className="ml-auto h-14 w-44 rounded-full" />
     </div>
   );
 }

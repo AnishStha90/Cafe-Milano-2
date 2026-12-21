@@ -10,19 +10,27 @@ import Reveal from '../animations/Reveal';
 import { useApi } from '../hooks/useApi';
 import { publicService } from '../services/publicService';
 import { pad2 } from '../utils/format';
+import { useContent } from '../context/ContentContext';
+import { SkBlock, Txt } from '../components/ui/Skeleton';
 
 export default function OurCoffee() {
-  const { data: products, loading } = useApi(() => publicService.products(), []);
+  const { data: products, loading, error } = useApi(() => publicService.products(), [], { retryMs: 15000 });
+  const c = useContent('coffee-page');
   return (
     <>
-      <Seo title="Our Coffee" description="Explore Cafe Milano coffee: roast levels, tasting notes, packaging and wholesale options for businesses in Nepal." />
-      <PageHero label="Our coffee" index="02" title="Meet your next" accent="favourite coffee." outline="Coffee" intro="Explore our coffee in 3D. Rotate the packaging, compare roast levels and tasting notes, and get in touch for wholesale supply." />
+      <Seo title={c?.seoTitle} description={c?.seoDescription} />
+      <PageHero label={c?.heroLabel} index="02" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro />
       <ProductShowcase headline={false} />
 
       <section className="bg-cream pb-24 text-espresso md:pb-32" aria-labelledby="all-coffee">
         <div className="container-x">
-          <h2 id="all-coffee" className="label-tech border-t border-espresso/10 pt-10 text-espresso/60">All coffee</h2>
-          {loading && <div className="skeleton mt-8 h-48 rounded-3xl" />}
+          <h2 id="all-coffee" className="label-tech border-t border-espresso/10 pt-10 text-espresso/60"><Txt v={c?.listHeading} w="8ch" /></h2>
+          {(loading || error) && (
+            <div className="mt-8 space-y-4" role="status">
+              <span className="sr-only">{error ? 'Products are temporarily unavailable.' : 'Loading products'}</span>
+              {[0, 1, 2].map((i) => <SkBlock key={i} className="h-24 rounded-3xl text-espresso" />)}
+            </div>
+          )}
           <ul className="mt-6 divide-y divide-espresso/10">
             {(products || []).map((p, i) => (
               <Reveal as="li" key={p._id} delay={i * 0.05}>

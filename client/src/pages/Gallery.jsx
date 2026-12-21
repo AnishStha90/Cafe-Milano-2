@@ -9,6 +9,8 @@ import { useFinePointer } from '../hooks/useMediaQuery';
 import { publicService } from '../services/publicService';
 import { assetUrl } from '../services/api';
 import { GALLERY_CATEGORIES } from '../config/site';
+import { useContent } from '../context/ContentContext';
+import { SkBlock } from '../components/ui/Skeleton';
 
 const ASPECT = { tall: 'aspect-[3/4]', wide: 'aspect-[16/10]', square: 'aspect-square' };
 
@@ -58,39 +60,40 @@ function Tile({ item, index, onOpen }) {
 }
 
 export default function Gallery() {
-  const { data: items, loading, error, reload } = useApi(() => publicService.gallery(), []);
+  const { data: items, loading, error } = useApi(() => publicService.gallery(), [], { retryMs: 15000 });
+  const c = useContent('gallery-page');
   const [filter, setFilter] = useState('All');
   const [open, setOpen] = useState(null);
   const list = useMemo(() => (items || []).filter((i) => filter === 'All' || i.category === filter), [items, filter]);
 
   return (
     <>
-      <Seo title="Gallery" description="A visual journey through coffee, products, brewing and the upcoming Cafe Milano Coffee Experience Center." />
-      <PageHero label="Gallery" index="04" title="A closer look" accent="at coffee." outline="Gallery" intro="Coffee, products, brewing and the people and places behind Cafe Milano." />
+      <Seo title={c?.seoTitle} description={c?.seoDescription} />
+      <PageHero label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro />
       <section className="bg-deep pb-28 text-cream" aria-label="Gallery images">
         <div className="container-x">
           <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-deep/80 px-[var(--gutter)] py-4 backdrop-blur-xl">
-            {['All', ...GALLERY_CATEGORIES].map((c) => (
+            {['All', ...GALLERY_CATEGORIES].map((cat) => (
               <button
-                key={c}
+                key={cat}
                 type="button"
                 role="tab"
-                aria-selected={filter === c}
-                onClick={() => setFilter(c)}
-                className={`relative min-h-11 shrink-0 rounded-full px-5 font-display text-xs font-medium uppercase tracking-[0.14em] transition-colors ${filter === c ? 'text-white' : 'text-cream/60 hover:text-cream'}`}
+                aria-selected={filter === cat}
+                onClick={() => setFilter(cat)}
+                className={`relative min-h-11 shrink-0 rounded-full px-5 font-display text-xs font-medium uppercase tracking-[0.14em] transition-colors ${filter === cat ? 'text-white' : 'text-cream/60 hover:text-cream'}`}
               >
-                {filter === c && <motion.span layoutId="gallery-filter" className="absolute inset-0 rounded-full bg-red" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-                <span className="relative">{c}</span>
+                {filter === cat && <motion.span layoutId="gallery-filter" className="absolute inset-0 rounded-full bg-red" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+                <span className="relative">{cat === 'All' ? c?.allLabel || 'All' : cat}</span>
               </button>
             ))}
           </div>
-          {loading && <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton aspect-[3/4] rounded-[1.5rem]" />)}</div>}
-          {error && (
-            <p className="mt-10 text-cream/70">
-              {error.message} <button type="button" className="text-red underline" onClick={reload}>Try again</button>
-            </p>
+          {(loading || error) && (
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status">
+              <span className="sr-only">{error ? 'The gallery is temporarily unavailable.' : 'Loading gallery'}</span>
+              {[0, 1, 2, 3, 4, 5].map((i) => <SkBlock key={i} className={`${i % 2 ? 'aspect-square' : 'aspect-[3/4]'} rounded-[1.5rem]`} />)}
+            </div>
           )}
-          {!loading && !error && list.length === 0 && <p className="mt-10 text-cream/60">No images in this category yet.</p>}
+          {!loading && !error && list.length === 0 && <p className="mt-10 text-cream/60">{c?.emptyText}</p>}
           <motion.ul layout className="mt-8 columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3">
             <AnimatePresence>
               {list.map((item, i) => (

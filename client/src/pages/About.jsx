@@ -9,33 +9,38 @@ import SplitReveal from '../animations/SplitReveal';
 import SectionLabel from '../components/ui/SectionLabel';
 import MagneticButton from '../components/ui/MagneticButton';
 import Marquee from '../components/ui/Marquee';
-import { useContent } from '../context/ContentContext';
+import { listOf, useContent } from '../context/ContentContext';
+import { SkLines, Txt } from '../components/ui/Skeleton';
 
 export default function About() {
   const story = useContent('story');
+  const c = useContent('about');
+  const site = useContent('site');
+  const paragraphs = listOf(c, 'valuesParagraphs');
   return (
     <>
-      <Seo title="About Us" description="Discover Cafe Milano: a Nepalese coffee brand dedicated to quality coffee, coffee products, distribution and better coffee experiences in Nepal." />
-      <PageHero label="About Cafe Milano" index="01" title="Our world" accent="is coffee." outline="About" intro={story.intro} image="/media/story/story-01.webp" />
+      <Seo title={c?.seoTitle} description={c?.seoDescription} />
+      <PageHero label={c?.heroLabel} index="01" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={story ? story.intro : undefined} withIntro image="/media/story/story-01.webp" />
       <Manifesto />
       <BrandStory />
 
       <section className="bg-deep py-24 text-cream md:py-32" aria-labelledby="values-title">
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionLabel index="02">What drives us</SectionLabel>
+            <SectionLabel index="02"><Txt v={c?.valuesLabel} w="12ch" /></SectionLabel>
             <h2 id="values-title" className="heading-md mt-5">
-              <SplitReveal text={['Quality, care', { text: 'and connection.', className: 'text-gold' }]} />
+              <SplitReveal text={[c?.valuesHeading, { text: c?.valuesAccent, className: 'text-gold' }]} />
             </h2>
-            <p className="mt-6 max-w-lg text-cream/70">
-              We believe coffee is more than a drink. It is a ritual, a conversation and a reason to come together. That belief shapes how we choose, handle and share every coffee we offer.
-            </p>
-            <p className="mt-4 max-w-lg text-cream/70">
-              As we grow, our upcoming Coffee Experience Center will open a new chapter: a place to taste, learn and celebrate coffee culture.
-            </p>
+            {paragraphs ? (
+              paragraphs.map((para, i) => (
+                <p key={i} className={`${i ? 'mt-4' : 'mt-6'} max-w-lg text-cream/70`}>{para}</p>
+              ))
+            ) : (
+              <SkLines lines={5} className="mt-6 max-w-lg text-cream/70" />
+            )}
             <div className="mt-10 flex flex-col gap-3 xs:flex-row">
-              <MagneticButton to="/coffee" icon={ArrowUpRight}>Our coffee</MagneticButton>
-              <MagneticButton to="/experience-center" variant="ghost" icon={ArrowUpRight} className="text-cream">Experience Center</MagneticButton>
+              <MagneticButton to="/coffee" icon={ArrowUpRight}><Txt v={site?.navCoffee} w="8ch" /></MagneticButton>
+              <MagneticButton to="/experience-center" variant="ghost" icon={ArrowUpRight} className="text-cream"><Txt v={site?.navExperience} w="12ch" /></MagneticButton>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
@@ -46,7 +51,7 @@ export default function About() {
       </section>
 
       <Marquee
-        items={['Carefully selected', 'Quality-focused', 'Coffee expertise', 'Made for Nepal']}
+        items={c?.marquee}
         className="bg-red py-6 text-white"
         itemClassName="font-display text-4xl font-bold uppercase md:text-6xl"
         duration={34}

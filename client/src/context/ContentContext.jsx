@@ -1,29 +1,34 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { publicService } from '../services/publicService';
-import { DEFAULT_CONTENT } from '../config/defaultContent';
 
-const ContentContext = createContext({ content: DEFAULT_CONTENT, loaded: false });
+const ContentContext = createContext({ content: null, status: 'loading' });
 
-// Loads editable site copy from the API and merges it over safe defaults,
-// so the public site keeps working if the API is unavailable.
+const RETRY_MS = 15000;
+
+// Loads all editable website copy from the API (MongoDB). There is no
+// hardcoded fallback: while loading, or when the API or database is down,
+// components render skeletons instead of possibly-wrong text. On failure it
+// retries in the background, so the page fills in once the database is back.
 export function ContentProvider({ children }) {
-  const [state, setState] = useState({ content: DEFAULT_CONTENT, loaded: false });
+  const [state, setState] = useState({ content: null, status: 'loading' });
 
   useEffect(() => {
     let alive = true;
-    publicService
-      .content()
-      .then((remote) => {
-        if (!alive) return;
-        const merged = { ...DEFAULT_CONTENT };
-        for (const [key, value] of Object.entries(remote || {})) {
-          merged[key] = { ...(DEFAULT_CONTENT[key] || {}), ...value };
-        }
-        setState({ content: merged, loaded: true });
-      })
-      .catch(() => alive && setState((s) => ({ ...s, loaded: true })));
+    let timer;
+    const load = () => {
+      publicService
+        .content()
+        .then((content) => alive && setState({ content: content || {}, status: 'ready' }))
+        .catch(() => {
+          if (!alive) return;
+          setState((s) => (s.content ? s : { content: null, status: 'error' }));
+          timer = setTimeout(load, RETRY_MS);
+        });
+    };
+    load();
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, []);
 
@@ -31,7 +36,14 @@ export function ContentProvider({ children }) {
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 }
 
+/** Returns the content block for `key`, or null while it is unavailable. */
 export const useContent = (key) => {
   const { content } = useContext(ContentContext);
-  return key ? content[key] || {} : content;
+  if (!content) return null;
+  return content[key] || null;
 };
+
+export const useContentStatus = () => useContext(ContentContext).status;
+
+/** Helper for lists: array value, or null while content is unavailable. */
+export const listOf = (block, field) => (block && Array.isArray(block[field]) ? block[field] : null);

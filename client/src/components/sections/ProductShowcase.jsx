@@ -12,11 +12,15 @@ import { useApi } from '../../hooks/useApi';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { publicService } from '../../services/publicService';
 import { pad2 } from '../../utils/format';
+import { useContent } from '../../context/ContentContext';
+import { Txt } from '../ui/Skeleton';
+import ProductSkeleton from '../ui/ProductSkeleton';
 
 const ProductScene = lazy(() => import('../three/scenes/ProductScene'));
 
 export default function ProductShowcase({ headline = true, limit }) {
-  const { data: products, loading, error, reload } = useApi(() => publicService.products(), []);
+  const { data: products, loading, error } = useApi(() => publicService.products(), [], { retryMs: 15000 });
+  const c = useContent('products-section');
   const [index, setIndex] = useState(0);
   const mobile = useIsMobile();
   const drag = useRef(0);
@@ -47,26 +51,21 @@ export default function ProductShowcase({ headline = true, limit }) {
         {headline && (
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <SectionLabel index="03" tone="dark">Our coffee</SectionLabel>
+              <SectionLabel index="03" tone="dark"><Txt v={c?.label} w="8ch" /></SectionLabel>
               <h2 id="products-title" className="heading-lg mt-5 max-w-[13ch]">
-                <SplitReveal text={['Meet your next', { text: 'favourite coffee.', className: 'text-red' }]} />
+                <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-red' }]} />
               </h2>
             </div>
             <Link to="/coffee" className="label-tech group inline-flex min-h-11 items-center gap-2 text-espresso/70 hover:text-red">
-              View all coffee <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+              <Txt v={c?.viewAll} w="10ch" /> <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
             </Link>
           </div>
         )}
 
-        {error && (
-          <div className="mt-12 rounded-3xl border border-espresso/10 p-8 text-center">
-            <p>We couldn&apos;t load our coffee right now.</p>
-            <button type="button" onClick={reload} className="label-tech mt-4 text-red underline">Try again</button>
-          </div>
-        )}
-        {loading && <div className="skeleton mt-12 h-[560px] rounded-[2rem]" aria-label="Loading products" />}
-        {!loading && !error && list.length === 0 && (
-          <p className="mt-12 rounded-3xl border border-espresso/10 p-8 text-center text-espresso/70">Products will appear here soon.</p>
+        {/* Loading, or the API/database is unavailable: skeleton only, never stale data. */}
+        {(loading || error) && <ProductSkeleton unavailable={Boolean(error)} />}
+        {!loading && !error && list.length === 0 && c?.emptyText && (
+          <p className="mt-12 rounded-3xl border border-espresso/10 p-8 text-center text-espresso/70">{c.emptyText}</p>
         )}
 
         {product && (
@@ -93,7 +92,7 @@ export default function ProductShowcase({ headline = true, limit }) {
                 <span className="label-tech text-cream/50">{pad2(index + 1)} / {pad2(list.length)}</span>
                 {product.isDemo && <DemoBadge />}
               </div>
-              <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">Drag to rotate</p>
+              <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">{c?.dragHint}</p>
               <AnimatePresence mode="wait">
                 <motion.p
                   key={product._id}
@@ -171,14 +170,14 @@ export default function ProductShowcase({ headline = true, limit }) {
                   </dl>
 
                   <div className="mt-auto flex flex-col gap-3 pt-8 xs:flex-row">
-                    <MagneticButton to={`/coffee/${product.slug}`} variant="dark" icon={ArrowUpRight}>Explore product</MagneticButton>
+                    <MagneticButton to={`/coffee/${product.slug}`} variant="dark" icon={ArrowUpRight}><Txt v={c?.exploreCta} w="10ch" /></MagneticButton>
                     <MagneticButton
                       to={`/contact?category=wholesale&product=${encodeURIComponent(product.name)}`}
                       variant="ghost"
                       icon={Briefcase}
                       className="text-espresso"
                     >
-                      Business enquiry
+                      <Txt v={c?.enquiryCta} w="10ch" />
                     </MagneticButton>
                   </div>
                 </motion.div>

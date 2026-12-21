@@ -3,11 +3,14 @@ import { NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { NAV_LINKS } from '../../config/site';
 import { BeanDot } from '../ui/SectionLabel';
+import { useContent } from '../../context/ContentContext';
+import { Txt } from '../ui/Skeleton';
 
 const ease = [0.76, 0, 0.24, 1];
 
 export default function MobileMenu({ open, onClose }) {
   const panel = useRef(null);
+  const site = useContent('site');
 
   useEffect(() => {
     if (!open) return undefined;
@@ -71,7 +74,7 @@ export default function MobileMenu({ open, onClose }) {
                       }
                     >
                       <span className="label-tech text-gold">{l.index}</span>
-                      {l.label}
+                      <Txt v={site?.[l.key]} w="6ch" />
                     </NavLink>
                   </motion.div>
                 </li>
@@ -85,7 +88,7 @@ export default function MobileMenu({ open, onClose }) {
               transition={{ delay: 0.5 }}
             >
               <BeanDot />
-              <span className="label-tech">100% Nepalese Coffee</span>
+              <span className="label-tech"><Txt v={site?.tagline} w="14ch" /></span>
             </motion.div>
           </nav>
         </motion.div>

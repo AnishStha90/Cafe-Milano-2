@@ -153,6 +153,18 @@
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
+/* Content skeleton: tinted from the surrounding text colour, so it works on dark and light sections. */
+.sk {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 0.4em;
+  height: 0.78em;
+  max-width: 100%;
+  background: linear-gradient(90deg, color-mix(in srgb, currentColor 9%, transparent) 25%, color-mix(in srgb, currentColor 20%, transparent) 50%, color-mix(in srgb, currentColor 9%, transparent) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.sk-block { display: block; height: auto; border-radius: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

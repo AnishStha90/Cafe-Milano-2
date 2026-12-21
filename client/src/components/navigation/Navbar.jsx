@@ -6,6 +6,8 @@ import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
 import { NAV_LINKS } from '../../config/site';
 import { useLenis } from '../../animations/SmoothScroll';
+import { useContent } from '../../context/ContentContext';
+import { Txt } from '../ui/Skeleton';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,6 +17,7 @@ export default function Navbar() {
   const lastY = useRef(0);
   const { pathname } = useLocation();
   const lenis = useLenis();
+  const site = useContent('site');
 
   useEffect(() => {
     const onScroll = () => {
@@ -65,7 +68,7 @@ export default function Navbar() {
                   {({ isActive }) => (
                     <>
                       <span className="text-[0.6rem] text-red">{l.index}</span>
-                      {l.label}
+                      <Txt v={site?.[l.key]} w="6ch" />
                       {isActive && (
                         <motion.span layoutId="nav-active" className="absolute inset-x-4 -bottom-0.5 h-px bg-red" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                       )}
@@ -93,7 +96,7 @@ export default function Navbar() {
               to="/contact"
               className="group hidden items-center gap-2 rounded-full bg-red px-5 py-2.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep md:inline-flex"
             >
-              Business enquiry
+              <Txt v={site?.navCta} w="10ch" />
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
             </Link>
             <button
