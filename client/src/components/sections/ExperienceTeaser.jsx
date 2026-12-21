@@ -77,6 +77,7 @@ export default function ExperienceTeaser() {
           camera={{ position: [0, 1.75, 6.6], fov: 45 }}
           label="Concept visualisation of the upcoming Experience Center interior"
           fallback={<SceneFallback image="/media/experience/ec-01.webp" />}
+          poster={<SceneFallback image="/media/experience/ec-01.webp" />}
         >
           <ExperienceScene progressRef={progress} mobile={mobile} />
         </SceneCanvas>
