@@ -152,7 +152,6 @@ export const CONTENT_SCHEMA = [
         { title: 'The experience', body: 'Our upcoming Coffee Experience Center will be a place to taste, learn and discover coffee culture.', image: '/media/photos/cafe-seating.webp' },
       ], { maxItems: 4 }),
       t('closing', 'Closing line', '…and it begins with a single cup.'),
-      t('swipeHint', 'Swipe hint (mobile)', 'Swipe to continue →'),
     ],
   },
   {
