@@ -1,4 +1,4 @@
-import { lazy, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { ScrollTrigger, useGSAP } from '../../animations/gsap';
 import SceneCanvas from '../three/SceneCanvas';
 import SceneFallback from '../three/SceneFallback';
@@ -8,8 +8,10 @@ import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
 import { pad2 } from '../../utils/format';
 import { useContent } from '../../context/ContentContext';
 import { SkLines, Txt } from '../ui/Skeleton';
+import { preloadWhenIdle } from '../../utils/preload';
 
-const JourneyScene = lazy(() => import('../three/scenes/JourneyScene'));
+const loadJourneyScene = () => import('../three/scenes/JourneyScene');
+const JourneyScene = lazy(loadJourneyScene);
 
 // Six steps match the six phases of JourneyScene. Copy comes from the database.
 const STEP_COUNT = 6;
@@ -42,6 +44,8 @@ export default function BeanJourney() {
     },
     { scope: root, dependencies: [reduced] }
   );
+
+  useEffect(() => preloadWhenIdle(loadJourneyScene, 3000), []);
 
   if (reduced) return <ReducedJourney c={c} STEPS={STEPS} />;
 

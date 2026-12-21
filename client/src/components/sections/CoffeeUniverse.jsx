@@ -1,4 +1,4 @@
-import { lazy, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ScrollTrigger, useGSAP } from '../../animations/gsap';
@@ -10,8 +10,10 @@ import { useIsMobile } from '../../hooks/useMediaQuery';
 import { pad2 } from '../../utils/format';
 import { useContent } from '../../context/ContentContext';
 import { SkLines, Txt } from '../ui/Skeleton';
+import { preloadWhenIdle } from '../../utils/preload';
 
-const UniverseScene = lazy(() => import('../three/scenes/UniverseScene'));
+const loadUniverseScene = () => import('../three/scenes/UniverseScene');
+const UniverseScene = lazy(loadUniverseScene);
 
 // Five chapters, one per 3D station in UniverseScene. Copy comes from the database.
 const STATIONS = 5;
@@ -43,6 +45,10 @@ export default function CoffeeUniverse() {
   const ch = CHAPTERS[active];
   const loaded = Boolean(c);
 
+  // Fetch the scene's code as soon as the browser is idle after the page loads,
+  // so it is already downloaded by the time the visitor scrolls here.
+  useEffect(() => preloadWhenIdle(loadUniverseScene), []);
+
   return (
     <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#160e0a] md:min-h-[760px]" aria-labelledby="universe-title">
       <SceneCanvas
@@ -50,6 +56,7 @@ export default function CoffeeUniverse() {
         camera={{ position: [0, 1.2, 10.6], fov: 38 }}
         label={`Interactive 3D scene showing the ${ch?.title || 'selected'} chapter`}
         fallback={<SceneFallback image="/media/fallback/universe-still.webp" />}
+        poster={<SceneFallback image="/media/fallback/universe-still.webp" />}
       >
         <UniverseScene active={active} onSelect={setActive} scrollRef={scroll} mobile={mobile} />
       </SceneCanvas>

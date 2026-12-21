@@ -75,6 +75,7 @@ export default function Hero() {
         shadows={!mobile}
         label="A ceramic coffee cup floating among roasted coffee beans"
         fallback={<SceneFallback image="/media/fallback/hero-still.webp" />}
+        poster={<SceneFallback image="/media/fallback/hero-still.webp" eager />}
       >
         <HeroScene progressRef={progress} startedRef={doneRef} mobile={mobile} reduced={reduced} />
       </SceneCanvas>
