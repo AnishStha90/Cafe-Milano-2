@@ -52,7 +52,7 @@ function LaunchForm({ categories, ec }) {
 
   const emailErr = err || errors.email;
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-[2rem] border border-espresso/10 bg-white/85 p-6 shadow-[0_30px_80px_-40px_rgba(59,38,27,0.35)] backdrop-blur md:p-10">
+    <form onSubmit={onSubmit} noValidate className="relative rounded-[2rem] border border-espresso/10 bg-card/85 p-6 shadow-[0_30px_80px_-40px_rgba(59,38,27,0.35)] backdrop-blur md:p-10">
       <Honeypot value={hp} onChange={setHp} />
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
@@ -138,7 +138,7 @@ export default function ExperienceCenter() {
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-red px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-white">
-              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-white" aria-hidden="true" /> <Txt v={ec?.status} w="8ch" />
+              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-card" aria-hidden="true" /> <Txt v={ec?.status} w="8ch" />
             </span>
             <span className="label-tech text-espresso/60"><Txt v={ec?.heroNote} w="20rem" /></span>
           </div>

@@ -27,7 +27,7 @@ export default function Contact() {
       <PageHero block="contact-page" label={page?.heroLabel} index="05" title={page?.heroTitle} accent={page?.heroAccent} outline={page?.heroOutline} intro={page ? page.heroIntro : undefined} withIntro image={page?.heroImage} />
       <section data-cm-block="contact-page" className="bg-cream py-20 text-espresso md:py-28" aria-label="Contact form and details">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="min-w-0 rounded-[2rem] bg-white p-6 shadow-[0_40px_120px_-40px_rgba(33,20,15,0.35)] sm:p-10 lg:col-span-8">
+          <div className="min-w-0 rounded-[2rem] bg-card p-6 shadow-[0_40px_120px_-40px_rgba(33,20,15,0.35)] sm:p-10 lg:col-span-8">
             <h2 className="font-display text-3xl font-bold uppercase tracking-tight"><Txt v={page?.formHeading} w="10ch" /></h2>
             <div className="mt-8">
               <EnquiryForm defaultCategory="general" />
@@ -47,7 +47,7 @@ export default function Contact() {
                 </Reveal>
               ))}
             </ul>
-            <div className="mt-10 rounded-[2rem] bg-espresso p-8 text-cream">
+            <div className="mt-10 rounded-[2rem] bg-roast p-8 text-milk">
               <h2 className="font-display text-2xl font-bold uppercase"><Txt v={page?.newsletterHeading} w="8ch" /></h2>
               <p className="mt-2 text-sm text-espresso/70">{page ? page.newsletterText : <SkLines lines={2} />}</p>
               {page ? (

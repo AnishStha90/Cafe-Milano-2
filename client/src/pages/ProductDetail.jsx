@@ -75,7 +75,7 @@ export default function ProductDetail() {
         </div>
         <div className="container-x grid grid-cols-1 gap-10 pb-20 pt-6 lg:grid-cols-12 lg:pb-28">
           <div
-            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-[#f1e4d3] lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
+            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-stage lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
             onPointerDown={(e) => (dragState.current = { x: e.clientX, start: drag.current })}
             onPointerMove={(e) => dragState.current && (drag.current = dragState.current.start + (e.clientX - dragState.current.x) * 0.012)}
             onPointerUp={() => (dragState.current = null)}
@@ -137,7 +137,7 @@ export default function ProductDetail() {
             <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((r, i) => (
                 <Reveal key={r._id} delay={i * 0.08}>
-                  <Link to={`/coffee/${r.slug}`} className="group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-espresso p-8 text-cream" data-cursor-label="Explore">
+                  <Link to={`/coffee/${r.slug}`} className="group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-roast p-8 text-milk" data-cursor-label="Explore">
                     <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full opacity-40 blur-2xl transition-transform duration-700 group-hover:scale-150" style={{ backgroundColor: r.accentColor }} aria-hidden="true" />
                     <span className="label-tech relative text-espresso/50">{r.roastLevel} roast</span>
                     <span className="relative">

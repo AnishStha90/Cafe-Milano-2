@@ -39,7 +39,7 @@ export default function OurCoffee() {
                   <span className="md:col-span-5">
                     <span className="flex items-center gap-3">
                       <span className="font-display text-3xl font-bold uppercase tracking-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-3 md:text-4xl">{p.name}</span>
-                      {p.isDemo && <DemoBadge className="!bg-espresso" />}
+                      {p.isDemo && <DemoBadge className="!bg-roast" />}
                     </span>
                     <span className="mt-1 block text-sm text-espresso/60">{p.coffeeType} · {p.origin}</span>
                   </span>

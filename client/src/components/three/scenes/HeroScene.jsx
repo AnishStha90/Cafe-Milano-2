@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { usePalette } from '../palette';
 import CoffeeCup from '../CoffeeCup';
 import CoffeeBean from '../CoffeeBean';
 import BeanField from '../BeanField';
@@ -17,6 +18,7 @@ const { damp } = THREE.MathUtils;
  * scroll progress; `startedRef` flips true when the preloader finishes.
  */
 export default function HeroScene({ progressRef, startedRef, mobile = false, reduced = false }) {
+  const pal = usePalette();
   const rig = useRef();
   const cup = useRef();
   const field = useRef();
@@ -73,8 +75,8 @@ export default function HeroScene({ progressRef, startedRef, mobile = false, red
 
   return (
     <>
-      <color attach="background" args={['#fffaf3']} />
-      <fog attach="fog" args={['#fffaf3', 7, 17]} />
+      <color attach="background" args={[pal.bg]} />
+      <fog attach="fog" args={[pal.bg, 7, 17]} />
       <StudioLights shadows={!mobile} />
       <Glow position={[portrait ? 0 : 2.4, portrait ? 1.6 : -0.2, -4]} size={portrait ? 9 : 11} color="#b87943" opacity={0.42} />
       <Glow position={[-4, 2.5, -6]} size={8} color="#e71917" opacity={0.08} />

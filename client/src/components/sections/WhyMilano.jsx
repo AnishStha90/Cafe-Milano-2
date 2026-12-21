@@ -39,7 +39,7 @@ function PillarCard({ pillar, index }) {
       data-pillar
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="group relative flex min-h-[22rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/60 p-8 transition-transform duration-300 ease-out will-change-transform md:min-h-[26rem] md:p-10"
+      className="group relative flex min-h-[22rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-card/60 p-8 transition-transform duration-300 ease-out will-change-transform md:min-h-[26rem] md:p-10"
       style={{ '--accent': color }}
     >
       <div

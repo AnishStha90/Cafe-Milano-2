@@ -83,13 +83,13 @@ export default function BrandStory() {
             className={`relative flex shrink-0 snap-start items-end overflow-hidden ${horizontal ? 'h-full w-[46vw]' : 'h-[78svh] w-[85vw] sm:w-[60vw]'} ${i % 2 ? 'lg:items-start' : ''}`}
           >
             {c?.image && <img data-story-img src={assetUrl(c.image)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-[120%] max-w-none -translate-x-[8%] object-cover opacity-80" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/30 to-transparent" />
             <div className={`relative z-[1] p-8 md:p-12 ${i % 2 ? 'lg:pt-[calc(var(--nav-h)+3rem)]' : ''}`}>
               <p data-story-num className="font-display text-[clamp(5rem,12vw,12rem)] font-bold leading-[0.8] text-outline-cream">{pad2(i + 1)}</p>
-              <h3 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl text-cream"><Txt v={c?.title} w="8ch" /></h3>
-              <p className="mt-3 max-w-sm text-cream/80">{c ? c.body : <SkLines lines={3} />}</p>
+              <h3 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl text-milk"><Txt v={c?.title} w="8ch" /></h3>
+              <p className="mt-3 max-w-sm text-milk/80">{c ? c.body : <SkLines lines={3} />}</p>
             </div>
-            <p className="label-tech absolute right-6 top-1/2 origin-right -translate-y-1/2 rotate-90 text-cream/50">Chapter {pad2(i + 1)}</p>
+            <p className="label-tech absolute right-6 top-1/2 origin-right -translate-y-1/2 rotate-90 text-milk/50">Chapter {pad2(i + 1)}</p>
           </article>
         ))}
 

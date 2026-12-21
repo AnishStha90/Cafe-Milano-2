@@ -21,9 +21,12 @@ import StudioLights from '../components/three/StudioLights';
 import Particles from '../components/three/Particles';
 import Droplets from '../components/three/Droplets';
 import Glow from '../components/three/scenes/Glow';
+import { StaticTheme } from '../context/ThemeContext';
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot') || 'hero';
+// ?theme=dark renders the dark-theme version of a still.
+const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
 const ref = (v) => ({ current: v });
 
 function Cam({ position, look = [0, 0, 0], fov }) {
@@ -219,4 +222,8 @@ function Studio() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<Studio />);
+createRoot(document.getElementById('root')).render(
+  <StaticTheme theme={theme}>
+    <Studio />
+  </StaticTheme>
+);

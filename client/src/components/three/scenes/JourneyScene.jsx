@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { usePalette } from '../palette';
 import CoffeeBean from '../CoffeeBean';
 import CoffeeCup from '../CoffeeCup';
 import Grinder from '../Grinder';
@@ -35,6 +36,7 @@ const CAM = [
  * `progressRef` (0..1) comes from GSAP ScrollTrigger.
  */
 export default function JourneyScene({ progressRef, mobile }) {
+  const pal = usePalette();
   const { camera, size } = useThree();
   const portrait = size.width < size.height;
   const heroBean = useRef();
@@ -161,8 +163,8 @@ export default function JourneyScene({ progressRef, mobile }) {
 
   return (
     <>
-      <color attach="background" args={['#fffaf3']} />
-      <fog attach="fog" args={['#fffaf3', 6, 18]} />
+      <color attach="background" args={[pal.bg]} />
+      <fog attach="fog" args={[pal.bg, 6, 18]} />
       <StudioLights shadows={false} />
       <Glow position={[0, 0, -4]} size={12} opacity={0.35} />
       <CoffeeBean ref={heroBean} detail="high" />

@@ -1,10 +1,12 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { usePalette } from './palette';
 import { getSoftDotTexture } from './materials';
 
 /** Floating coffee dust / aroma particles with depth-based softness. */
-export default function Particles({ count = 400, spread = [14, 9, 8], color = '#a8703f', size = 0.06, speed = 0.15, opacity = 0.7 }) {
+export default function Particles({ count = 400, spread = [14, 9, 8], color, size = 0.06, speed = 0.15, opacity = 0.7 }) {
+  const pal = usePalette();
   const ref = useRef();
   const { positions, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -38,13 +40,13 @@ export default function Particles({ count = 400, spread = [14, 9, 8], color = '#
       </bufferGeometry>
       <pointsMaterial
         map={getSoftDotTexture()}
-        color={color}
+        color={color || pal.particles}
         size={size}
         sizeAttenuation
         transparent
         opacity={opacity}
         depthWrite={false}
-        blending={THREE.NormalBlending}
+        blending={pal.glowBlending}
       />
     </points>
   );

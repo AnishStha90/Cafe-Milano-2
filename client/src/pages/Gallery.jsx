@@ -45,7 +45,7 @@ function Tile({ item, index, onOpen }) {
         onPointerLeave={onLeave}
         data-cursor-label="View"
         aria-label={`Open image: ${item.title}`}
-        className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-espresso ${ASPECT[item.layout] || ASPECT.square}`}
+        className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-roast ${ASPECT[item.layout] || ASPECT.square}`}
       >
         <img src={assetUrl(item.image)} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out" />
         <span className="absolute inset-0 bg-gradient-to-t from-paper/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />

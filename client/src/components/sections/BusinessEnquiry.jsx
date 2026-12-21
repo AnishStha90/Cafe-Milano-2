@@ -35,7 +35,7 @@ export default function BusinessEnquiry({ id = 'enquiry' }) {
             })}
           </ul>
         </div>
-        <div className="min-w-0 rounded-[2rem] bg-white p-5 shadow-[0_40px_120px_-40px_rgba(33,20,15,0.35)] sm:p-10 lg:col-span-7">
+        <div className="min-w-0 rounded-[2rem] bg-card p-5 shadow-[0_40px_120px_-40px_rgba(33,20,15,0.35)] sm:p-10 lg:col-span-7">
           <EnquiryForm />
         </div>
       </div>

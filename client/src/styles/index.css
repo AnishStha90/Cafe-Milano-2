@@ -9,23 +9,30 @@
 @import '@fontsource/cormorant-garamond/latin-500-italic.css';
 @import 'tailwindcss';
 
+/* Colours that change with the light/dark theme (values below in :root and .dark). */
+@theme inline {
+  --color-paper: var(--th-paper);
+  --color-cream: var(--th-cream);
+  --color-espresso: var(--th-espresso);
+  --color-gold: var(--th-gold);
+  --color-roast: var(--th-roast);
+  --color-card: var(--th-card);
+  --color-stage: var(--th-stage);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Brand colours (from the Cafe Milano logo) */
   --color-red: #e71917;
   --color-red-deep: #b9100e;
   --color-green: #159c32;
   --color-brown: #713a20;
-  /* Supporting */
-  /* Warm roasted browns (lifted from near-black so the site feels lighter) */
-  --color-espresso: #3b261b;
-  --color-deep: #2a1a12;
-  --color-cream: #f6efe4;
+  /* Fixed colours that look the same in both themes */
+  --color-deep: #2a1a12; /* dark overlays on photos, admin, lightbox */
+  --color-milk: #f6efe4; /* text on photos and on dark/red surfaces */
   --color-caramel: #b87943;
-  /* Darker toasted gold: readable on the light backgrounds */
-  --color-gold: #9b6230;
   --color-ink: #2a1a12;
-  /* Light theme surfaces: warm off-white like the logo's original background */
-  --color-paper: #fffaf3;
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -40,8 +47,32 @@
 }
 
 @layer base {
-  :root {
+  /* Light theme (default): warm off-white like the logo's original background. */
+  :root,
+  .theme-light {
     color-scheme: light;
+    --th-paper: #fffaf3; /* page surface */
+    --th-cream: #f6efe4; /* alternate section surface */
+    --th-espresso: #3b261b; /* main text */
+    --th-gold: #9b6230; /* darker toasted gold, readable on light */
+    --th-roast: #3b261b; /* small dark accents: buttons, chips, badges */
+    --th-card: #ffffff; /* cards and forms */
+    --th-stage: #f1e4d3; /* 3D product stages */
+    --th-outline: rgba(113, 58, 32, 0.22);
+  }
+  /* Dark theme: warm roasted browns. */
+  .dark {
+    color-scheme: dark;
+    --th-paper: #2a1a12;
+    --th-cream: #33221a;
+    --th-espresso: #f6efe4;
+    --th-gold: #c99a5a;
+    --th-roast: #4a3024;
+    --th-card: #3a261c;
+    --th-stage: #3b261b;
+    --th-outline: rgba(246, 239, 228, 0.28);
+  }
+  :root {
     --nav-h: 4.5rem;
     --gutter: clamp(1.25rem, 4vw, 4rem);
   }
@@ -97,7 +128,7 @@
     -webkit-text-stroke: 1px currentColor;
   }
   .text-outline-cream { color: transparent; -webkit-text-stroke: 1px rgba(246, 239, 228, 0.55); }
-  .text-outline-soft { color: transparent; -webkit-text-stroke: 1px rgba(113, 58, 32, 0.22); }
+  .text-outline-soft { color: transparent; -webkit-text-stroke: 1px var(--th-outline); }
 
   .grain::after {
     content: '';
