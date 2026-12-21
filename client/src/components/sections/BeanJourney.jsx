@@ -50,7 +50,7 @@ export default function BeanJourney() {
   if (reduced) return <ReducedJourney c={c} STEPS={STEPS} />;
 
   return (
-    <section data-cm-block="journey" ref={root} className="relative h-[520vh] bg-deep md:h-[600vh]" aria-labelledby="journey-title">
+    <section data-cm-block="journey" ref={root} className="relative h-[520vh] bg-paper md:h-[600vh]" aria-labelledby="journey-title">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <SceneCanvas
           className="absolute inset-0"
@@ -65,7 +65,7 @@ export default function BeanJourney() {
         <div className="container-x pointer-events-none relative z-10 flex h-full flex-col justify-between pt-[calc(var(--nav-h)+1.5rem)] pb-8 md:pb-12">
           <div>
             <SectionLabel index="02"><Txt v={c?.label} w="12ch" /></SectionLabel>
-            <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-cream">
+            <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-espresso">
               <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-red' }]} start="top 60%" />
             </h2>
           </div>
@@ -78,16 +78,16 @@ export default function BeanJourney() {
                   className={`transition-all duration-700 ease-out-expo ${step === i ? 'translate-y-0 opacity-100' : 'pointer-events-none absolute translate-y-6 opacity-0'}`}
                   aria-hidden={step !== i}
                 >
-                  <p className="font-display text-7xl font-bold leading-none text-outline-cream md:text-9xl">{pad2(i + 1)}</p>
-                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-cream md:text-3xl"><Txt v={s?.title} w="9ch" /></h3>
-                  <p className="mt-2 text-cream/70">{s ? s.body : <SkLines lines={2} />}</p>
+                  <p className="font-display text-7xl font-bold leading-none text-outline-soft md:text-9xl">{pad2(i + 1)}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-espresso md:text-3xl"><Txt v={s?.title} w="9ch" /></h3>
+                  <p className="mt-2 text-espresso/70">{s ? s.body : <SkLines lines={2} />}</p>
                 </div>
               ))}
             </div>
             <ol className="flex flex-col items-center gap-3" aria-label="Sequence progress">
               {STEPS.map((s, i) => (
                 <li key={i} className="flex items-center gap-3">
-                  <span className={`label-tech hidden transition-opacity md:inline ${step === i ? 'text-cream opacity-100' : 'opacity-0'}`}>{s?.title}</span>
+                  <span className={`label-tech hidden transition-opacity md:inline ${step === i ? 'text-espresso opacity-100' : 'opacity-0'}`}>{s?.title}</span>
                   <BeanDot className={`transition-all duration-500 ${step === i ? 'h-5 w-4 opacity-100' : step > i ? 'opacity-70' : 'opacity-25'}`} />
                 </li>
               ))}
@@ -101,18 +101,18 @@ export default function BeanJourney() {
 
 function ReducedJourney({ c, STEPS }) {
   return (
-    <section data-cm-block="journey" className="bg-deep py-24" aria-labelledby="journey-title">
+    <section data-cm-block="journey" className="bg-paper py-24" aria-labelledby="journey-title">
       <div className="container-x">
         <SectionLabel index="02"><Txt v={c?.label} w="12ch" /></SectionLabel>
-        <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-cream">
+        <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-espresso">
           <Txt v={c?.headingLine1} w="8ch" /> <span className="text-red"><Txt v={c?.headingAccent} w="10ch" /></span>
         </h2>
         <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
-            <li key={i} className="rounded-3xl border border-cream/10 p-6">
-              <p className="font-display text-5xl font-bold text-outline-cream">{pad2(i + 1)}</p>
-              <h3 className="mt-3 font-display text-xl font-bold uppercase text-cream"><Txt v={s?.title} w="9ch" /></h3>
-              <p className="mt-2 text-cream/70">{s ? s.body : <SkLines lines={2} />}</p>
+            <li key={i} className="rounded-3xl border border-espresso/10 p-6">
+              <p className="font-display text-5xl font-bold text-outline-soft">{pad2(i + 1)}</p>
+              <h3 className="mt-3 font-display text-xl font-bold uppercase text-espresso"><Txt v={s?.title} w="9ch" /></h3>
+              <p className="mt-2 text-espresso/70">{s ? s.body : <SkLines lines={2} />}</p>
             </li>
           ))}
         </ol>

@@ -18,12 +18,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-cm-block="site" className="relative overflow-hidden bg-deep pt-20 text-cream">
+    <footer data-cm-block="site" className="relative overflow-hidden bg-paper pt-20 text-espresso">
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="container-x relative grid grid-cols-1 gap-14 pb-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo className="h-14 md:h-16" />
-          <p className="mt-8 max-w-md font-editorial text-2xl leading-snug text-cream/85 md:text-3xl">
+          <p className="mt-8 max-w-md font-editorial text-2xl leading-snug text-espresso/85 md:text-3xl">
             <Txt v={site?.footerStatement} w="10ch" /> <span className="accent-italic text-gold"><Txt v={site?.footerAccent} w="12ch" /></span>
           </p>
           {site ? (
@@ -34,11 +34,11 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
-          <h2 className="label-tech text-cream/50">Explore</h2>
+          <h2 className="label-tech text-espresso/50">Explore</h2>
           <ul className="mt-6 space-y-3">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="group inline-flex items-center gap-3 font-display text-lg uppercase tracking-wide text-cream/85 hover:text-cream">
+                <Link to={l.to} className="group inline-flex items-center gap-3 font-display text-lg uppercase tracking-wide text-espresso/85 hover:text-espresso">
                   <span className="h-px w-0 bg-red transition-all duration-500 ease-out-expo group-hover:w-6" />
                   <Txt v={site?.[l.key]} w="7ch" />
                 </Link>
@@ -48,7 +48,7 @@ export default function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h2 className="label-tech text-cream/50">Contact</h2>
+          <h2 className="label-tech text-espresso/50">Contact</h2>
           {!contact && (
             <ul className="mt-6 space-y-4" aria-hidden="true">
               <li><Sk w="14rem" /></li>
@@ -58,17 +58,17 @@ export default function Footer() {
           )}
           {contact && (
           <>
-          <ul data-cm-block="contact" className="mt-6 space-y-4 text-cream/80">
+          <ul data-cm-block="contact" className="mt-6 space-y-4 text-espresso/80">
             {contact.email && (
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
-                <a href={`mailto:${contact.email}`} className="hover:text-cream">{contact.email}</a>
+                <a href={`mailto:${contact.email}`} className="hover:text-espresso">{contact.email}</a>
               </li>
             )}
             {contact.phone && (
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-cream">{contact.phone}</a>
+                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-espresso">{contact.phone}</a>
               </li>
             )}
             {contact.address && (
@@ -78,17 +78,17 @@ export default function Footer() {
               </li>
             )}
             <li>
-              <Link to="/contact" className="label-tech inline-flex items-center gap-2 text-red hover:text-cream"><Txt v={site?.footerEnquiryLink} w="10ch" /></Link>
+              <Link to="/contact" className="label-tech inline-flex items-center gap-2 text-red hover:text-espresso"><Txt v={site?.footerEnquiryLink} w="10ch" /></Link>
             </li>
           </ul>
           <div className="mt-8 flex gap-3">
             {contact.instagram && (
-              <a href={contact.instagram} target="_blank" rel="noreferrer" aria-label="Cafe Milano on Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 hover:border-red hover:text-red">
+              <a href={contact.instagram} target="_blank" rel="noreferrer" aria-label="Cafe Milano on Instagram" className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 hover:border-red hover:text-red">
                 <InstagramIcon className="h-4 w-4" />
               </a>
             )}
             {contact.facebook && (
-              <a href={contact.facebook} target="_blank" rel="noreferrer" aria-label="Cafe Milano on Facebook" className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 hover:border-red hover:text-red">
+              <a href={contact.facebook} target="_blank" rel="noreferrer" aria-label="Cafe Milano on Facebook" className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 hover:border-red hover:text-red">
                 <FacebookIcon className="h-4 w-4" />
               </a>
             )}
@@ -100,14 +100,14 @@ export default function Footer() {
 
       <Marquee
         items={site?.footerMarquee}
-        className="border-y border-cream/10 py-6"
-        itemClassName="font-display text-5xl font-bold uppercase tracking-tight text-outline-cream md:text-8xl"
+        className="border-y border-espresso/10 py-6"
+        itemClassName="font-display text-5xl font-bold uppercase tracking-tight text-outline-soft md:text-8xl"
         duration={40}
       />
 
-      <div className="container-x relative flex flex-col items-start justify-between gap-4 py-8 text-sm text-cream/50 sm:flex-row sm:items-center">
+      <div className="container-x relative flex flex-col items-start justify-between gap-4 py-8 text-sm text-espresso/50 sm:flex-row sm:items-center">
         <p>© {year} {site?.copyrightName ?? <Sk w="7ch" />}. All rights reserved.</p>
-        <button type="button" onClick={toTop} className="label-tech inline-flex min-h-11 items-center gap-2 hover:text-cream">
+        <button type="button" onClick={toTop} className="label-tech inline-flex min-h-11 items-center gap-2 hover:text-espresso">
           Back to top <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

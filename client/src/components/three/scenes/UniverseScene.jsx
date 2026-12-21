@@ -160,14 +160,14 @@ export default function UniverseScene({ active, onSelect, scrollRef, mobile }) {
 
   return (
     <>
-      <color attach="background" args={['#2f1e15']} />
-      <fog attach="fog" args={['#2f1e15', 6, 16]} />
+      <color attach="background" args={['#fffaf3']} />
+      <fog attach="fog" args={['#fffaf3', 10, 28]} />
       <StudioLights shadows={false} />
-      <hemisphereLight args={['#ffe2c2', '#1c120d', 0.6]} />
+      <hemisphereLight args={['#fff4e6', '#d9bfa3', 0.75]} />
       <pointLight ref={key} position={[0, 3.2, 7]} intensity={45} distance={12} color="#ffdcb8" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.05, 0]} receiveShadow>
         <circleGeometry args={[14, 64]} />
-        <meshStandardMaterial color="#1c120d" roughness={0.9} />
+        <meshStandardMaterial color="#efe2d0" roughness={0.9} />
       </mesh>
       <Station index={0} active={active === 0} onSelect={onSelect}>
         <BeanHeap />

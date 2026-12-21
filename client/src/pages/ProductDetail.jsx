@@ -30,7 +30,7 @@ export default function ProductDetail() {
   // Loading, or the API/database is unavailable (anything but a real 404): skeleton only.
   if (loading || (error && error.status !== 404)) {
     return (
-      <div className="min-h-[100svh] bg-deep pt-[calc(var(--nav-h)+3rem)] text-cream" role="status">
+      <div className="min-h-[100svh] bg-paper pt-[calc(var(--nav-h)+3rem)] text-espresso" role="status">
         <span className="sr-only">{error ? 'This product is temporarily unavailable.' : 'Loading product'}</span>
         <div className="container-x"><SkBlock className="h-[70vh] rounded-[2rem]" /></div>
       </div>
@@ -38,10 +38,10 @@ export default function ProductDetail() {
   }
   if (error || !data?.product) {
     return (
-      <section className="flex min-h-[80svh] flex-col items-center justify-center bg-deep px-6 text-center text-cream">
+      <section className="flex min-h-[80svh] flex-col items-center justify-center bg-paper px-6 text-center text-espresso">
         <Seo title="Coffee not found" noindex />
         <h1 className="heading-md">Coffee not found</h1>
-        <p className="mt-4 text-cream/70">This product may have been renamed or removed.</p>
+        <p className="mt-4 text-espresso/70">This product may have been renamed or removed.</p>
         <MagneticButton to="/coffee" className="mt-8" icon={ArrowUpRight}>See all coffee</MagneticButton>
       </section>
     );
@@ -67,15 +67,15 @@ export default function ProductDetail() {
     <>
       <Seo title={p.name} description={(p.description || p.tagline || '').slice(0, 155)} type="product" />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <section data-cm-block="coffee-page" data-cm-source="products" className="relative bg-deep pt-[var(--nav-h)] text-cream">
+      <section data-cm-block="coffee-page" data-cm-source="products" className="relative bg-paper pt-[var(--nav-h)] text-espresso">
         <div className="container-x pt-6">
-          <Link to="/coffee" className="label-tech inline-flex min-h-11 items-center gap-2 text-cream/60 hover:text-cream">
+          <Link to="/coffee" className="label-tech inline-flex min-h-11 items-center gap-2 text-espresso/60 hover:text-espresso">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {coffeePage?.backLink}
           </Link>
         </div>
         <div className="container-x grid grid-cols-1 gap-10 pb-20 pt-6 lg:grid-cols-12 lg:pb-28">
           <div
-            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-espresso lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
+            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-[#f1e4d3] lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
             onPointerDown={(e) => (dragState.current = { x: e.clientX, start: drag.current })}
             onPointerMove={(e) => dragState.current && (drag.current = dragState.current.start + (e.clientX - dragState.current.x) * 0.012)}
             onPointerUp={() => (dragState.current = null)}
@@ -87,7 +87,7 @@ export default function ProductDetail() {
             </SceneCanvas>
             <div className="grain pointer-events-none absolute inset-0" />
             <div className="absolute left-6 top-6 flex gap-2">{p.isDemo && <DemoBadge />}</div>
-            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">{productsSection?.dragHint}</p>
+            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-espresso/40">{productsSection?.dragHint}</p>
           </div>
 
           <div className="lg:col-span-5 lg:pt-10">
@@ -97,35 +97,35 @@ export default function ProductDetail() {
             </h1>
             {p.tagline && <p className="mt-5 font-accent text-2xl italic text-gold">{p.tagline}</p>}
             <Reveal delay={0.5}>
-              <p className="mt-6 leading-relaxed text-cream/75">{p.description}</p>
+              <p className="mt-6 leading-relaxed text-espresso/75">{p.description}</p>
             </Reveal>
             <div className="mt-10">
-              <p className="label-tech text-cream/50">Roast level</p>
-              <div className="mt-3 text-cream"><RoastMeter level={p.roastLevel} tone="light" /></div>
+              <p className="label-tech text-espresso/50">Roast level</p>
+              <div className="mt-3 text-espresso"><RoastMeter level={p.roastLevel} /></div>
             </div>
             {p.tastingNotes?.length > 0 && (
               <div className="mt-8">
-                <p className="label-tech text-cream/50">Tasting notes</p>
+                <p className="label-tech text-espresso/50">Tasting notes</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {p.tastingNotes.map((n) => (
-                    <li key={n} className="chip border-cream/20 text-cream">{n}</li>
+                    <li key={n} className="chip border-espresso/20 text-espresso">{n}</li>
                   ))}
                 </ul>
               </div>
             )}
-            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-cream/10 pt-8">
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-espresso/10 pt-8">
               {details.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="label-tech text-cream/50">{k}</dt>
+                  <dt className="label-tech text-espresso/50">{k}</dt>
                   <dd className="mt-1.5">{v}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-10 flex flex-col gap-3 xs:flex-row">
               <MagneticButton to={`/contact?category=wholesale&product=${encodeURIComponent(p.name)}`} icon={Briefcase}><Txt v={coffeePage?.enquiryCta} w="10ch" /></MagneticButton>
-              <MagneticButton to="/contact?category=retail" variant="ghost" icon={ArrowUpRight} className="text-cream"><Txt v={coffeePage?.stockCta} w="10ch" /></MagneticButton>
+              <MagneticButton to="/contact?category=retail" variant="ghost" icon={ArrowUpRight} className="text-espresso"><Txt v={coffeePage?.stockCta} w="10ch" /></MagneticButton>
             </div>
-            <p className="mt-6 text-sm text-cream/50">{coffeePage?.ecommerceNote}</p>
+            <p className="mt-6 text-sm text-espresso/50">{coffeePage?.ecommerceNote}</p>
           </div>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function ProductDetail() {
                 <Reveal key={r._id} delay={i * 0.08}>
                   <Link to={`/coffee/${r.slug}`} className="group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-espresso p-8 text-cream" data-cursor-label="Explore">
                     <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full opacity-40 blur-2xl transition-transform duration-700 group-hover:scale-150" style={{ backgroundColor: r.accentColor }} aria-hidden="true" />
-                    <span className="label-tech relative text-cream/50">{r.roastLevel} roast</span>
+                    <span className="label-tech relative text-espresso/50">{r.roastLevel} roast</span>
                     <span className="relative">
                       <span className="block font-display text-3xl font-bold uppercase leading-tight">{r.name}</span>
                       <span className="label-tech mt-4 inline-flex items-center gap-2 text-gold">Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" /></span>

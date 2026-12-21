@@ -14,7 +14,7 @@ export default function Glow({ color = '#b87943', size = 8, opacity = 0.55, ...p
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
     const tex = new THREE.CanvasTexture(c);
-    return new THREE.MeshBasicMaterial({ map: tex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+    return new THREE.MeshBasicMaterial({ map: tex, color, transparent: true, opacity: opacity * 0.5, depthWrite: false, blending: THREE.NormalBlending });
   }, [color, opacity]);
   return (
     <mesh material={mat} {...props}>

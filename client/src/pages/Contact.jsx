@@ -49,7 +49,7 @@ export default function Contact() {
             </ul>
             <div className="mt-10 rounded-[2rem] bg-espresso p-8 text-cream">
               <h2 className="font-display text-2xl font-bold uppercase"><Txt v={page?.newsletterHeading} w="8ch" /></h2>
-              <p className="mt-2 text-sm text-cream/70">{page ? page.newsletterText : <SkLines lines={2} />}</p>
+              <p className="mt-2 text-sm text-espresso/70">{page ? page.newsletterText : <SkLines lines={2} />}</p>
               {page ? (
                 <InlineSubscribe id="contact-newsletter" className="mt-6" action={publicService.subscribe} cta={site?.newsletterCta || 'Join'} />
               ) : (

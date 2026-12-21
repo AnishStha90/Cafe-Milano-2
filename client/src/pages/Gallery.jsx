@@ -48,10 +48,10 @@ function Tile({ item, index, onOpen }) {
         className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-espresso ${ASPECT[item.layout] || ASPECT.square}`}
       >
         <img src={assetUrl(item.image)} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out" />
-        <span className="absolute inset-0 bg-gradient-to-t from-deep/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+        <span className="absolute inset-0 bg-gradient-to-t from-paper/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
         <span className="absolute inset-x-0 bottom-0 flex translate-y-4 flex-col items-start p-5 text-left opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
           <span className="label-tech text-gold">{item.category}</span>
-          <span className="mt-1 font-display text-xl font-bold uppercase text-cream">{item.title}</span>
+          <span className="mt-1 font-display text-xl font-bold uppercase text-espresso">{item.title}</span>
         </span>
         {item.isDemo && <DemoBadge className="absolute left-4 top-4">Placeholder</DemoBadge>}
       </button>
@@ -72,7 +72,7 @@ export default function Gallery() {
       <PageHero block="gallery-page" label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
       <section data-cm-block="gallery-page" className="bg-cream pb-28 text-espresso" aria-label="Gallery images">
         <div className="container-x">
-          <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-cream/85 px-[var(--gutter)] py-4 backdrop-blur-xl">
+          <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-paper/90 px-[var(--gutter)] py-4 backdrop-blur-xl">
             {['All', ...GALLERY_CATEGORIES].map((cat) => (
               <button
                 key={cat}

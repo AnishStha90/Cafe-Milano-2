@@ -62,7 +62,7 @@ function Heap({ n = 70, spread = 2.6 }) {
 const SHOTS = {
   hero: () => <HeroScene progressRef={ref(0)} startedRef={ref(true)} reduced />,
   'hero-mobile': () => <HeroScene progressRef={ref(0)} startedRef={ref(true)} reduced mobile />,
-  universe: () => <UniverseScene active={4} onSelect={() => {}} scrollRef={ref(0.5)} />,
+  universe: () => <UniverseScene active={0} onSelect={() => {}} scrollRef={ref(0.5)} />,
   journey: () => <JourneyScene progressRef={ref(0.97)} />,
   'gallery-01': () => (
     <>
@@ -179,6 +179,14 @@ const EC_CAMS = {
   'ec-03': { position: [-4.6, 1.4, 4.6], look: [-2.6, 0.9, 0] },
 };
 
+// Match the cameras the live sections use, so posters line up with the 3D scene.
+const BASE_CAMS = {
+  hero: { position: [0, 0, 8.2], fov: 35 },
+  'hero-mobile': { position: [0, 0, 8.2], fov: 35 },
+  universe: { position: [0, 1.2, 10.6], fov: 38 },
+  journey: { position: [0, 0, 6], fov: 36 },
+};
+
 function Ready() {
   const frames = useRef(0);
   useFrame(() => {
@@ -198,7 +206,7 @@ function Studio() {
     <Canvas
       dpr={1}
       gl={{ preserveDrawingBuffer: true, antialias: true }}
-      camera={{ position: [0, 0, 8], fov: 35 }}
+      camera={BASE_CAMS[shot] || { position: [0, 0, 8], fov: 35 }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;

@@ -7,7 +7,7 @@ import { Environment, Lightformer } from '@react-three/drei';
 export default function StudioLights({ accent = '#e71917', intensity = 1, shadows = true }) {
   return (
     <>
-      <ambientLight intensity={0.4 * intensity} color="#f6efe4" />
+      <ambientLight intensity={0.7 * intensity} color="#f6efe4" />
       <spotLight
         position={[4, 6, 5]}
         angle={0.5}

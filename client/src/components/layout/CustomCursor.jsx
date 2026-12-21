@@ -77,7 +77,7 @@ export default function CustomCursor() {
       <div ref={dot} className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-red opacity-0 transition-opacity" style={{ mixBlendMode: 'normal' }} />
       <div
         ref={ring}
-        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-cream/50 opacity-0 transition-[width,height,background-color,border-color,opacity] duration-300 ease-out-expo"
+        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-espresso/50 opacity-0 transition-[width,height,background-color,border-color,opacity] duration-300 ease-out-expo"
         style={{
           width: ringSize,
           height: ringSize,

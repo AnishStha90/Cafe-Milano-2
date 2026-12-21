@@ -50,7 +50,7 @@ export default function CoffeeUniverse() {
   useEffect(() => preloadWhenIdle(loadUniverseScene), []);
 
   return (
-    <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#2f1e15] md:min-h-[760px]" aria-labelledby="universe-title">
+    <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-paper md:min-h-[760px]" aria-labelledby="universe-title">
       <SceneCanvas
         className="absolute inset-0"
         camera={{ position: [0, 1.2, 10.6], fov: 38 }}
@@ -60,40 +60,40 @@ export default function CoffeeUniverse() {
       >
         <UniverseScene active={active} onSelect={setActive} scrollRef={scroll} mobile={mobile} />
       </SceneCanvas>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#2f1e15] via-[#2f1e15]/70 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#2f1e15] via-[#2f1e15]/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-paper via-paper/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-paper via-paper/60 to-transparent" />
 
       <div className="container-x pointer-events-none relative z-10 flex w-full min-w-0 flex-col gap-4 pt-20 md:flex-row md:items-start md:justify-between md:pt-28">
         <div>
           <SectionLabel index="01"><Txt v={c?.label} w="14ch" /></SectionLabel>
-          <h2 id="universe-title" className="heading-md mt-4 max-w-[14ch] text-cream">
+          <h2 id="universe-title" className="heading-md mt-4 max-w-[14ch] text-espresso">
             <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-gold' }]} />
           </h2>
         </div>
-        <p className="max-w-xs text-sm text-cream/65 md:mt-10 md:text-base">
+        <p className="max-w-xs text-sm text-espresso/65 md:mt-10 md:text-base">
           {c ? c.intro : <SkLines lines={3} />}
         </p>
       </div>
 
       <div className="container-x pointer-events-none relative z-10 mt-auto flex w-full min-w-0 flex-col gap-5 pb-8 pt-[38svh] md:pb-10 md:pt-0">
-        <div className="pointer-events-auto max-w-md rounded-3xl border border-cream/10 bg-deep/70 p-6 backdrop-blur-xl md:p-8" aria-live="polite">
+        <div className="pointer-events-auto max-w-md rounded-3xl border border-espresso/10 bg-paper/70 p-6 backdrop-blur-xl md:p-8" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div key={`${active}-${loaded}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
               <p className="label-tech text-red">
                 {pad2(active + 1)} / {pad2(CHAPTERS.length)} · <Txt v={ch?.kicker} w="14ch" />
               </p>
-              <h3 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-cream md:text-4xl"><Txt v={ch?.title} w="8ch" /></h3>
-              <p className="mt-3 text-cream/70">{ch ? ch.body : <SkLines lines={2} />}</p>
+              <h3 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-espresso md:text-4xl"><Txt v={ch?.title} w="8ch" /></h3>
+              <p className="mt-3 text-espresso/70">{ch ? ch.body : <SkLines lines={2} />}</p>
             </motion.div>
           </AnimatePresence>
           <div className="mt-6 flex items-center gap-2">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous chapter" className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream hover:border-red hover:text-red">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous chapter" className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 text-espresso hover:border-red hover:text-red">
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next chapter" className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream hover:border-red hover:text-red">
+            <button type="button" onClick={() => go(1)} aria-label="Next chapter" className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 text-espresso hover:border-red hover:text-red">
               <ChevronRight className="h-5 w-5" />
             </button>
-            <span className="ml-2 hidden text-sm text-cream/50 sm:inline">{c?.tip}</span>
+            <span className="ml-2 hidden text-sm text-espresso/50 sm:inline">{c?.tip}</span>
           </div>
         </div>
 
@@ -106,7 +106,7 @@ export default function CoffeeUniverse() {
               aria-selected={active === i}
               onClick={() => setActive(i)}
               className={`group relative min-h-12 shrink-0 overflow-hidden rounded-full border px-5 py-3 text-left backdrop-blur transition-colors md:rounded-2xl md:py-4 ${
-                active === i ? 'border-red bg-red/15 text-cream' : 'border-cream/15 bg-deep/40 text-cream/60 hover:border-cream/40 hover:text-cream'
+                active === i ? 'border-red bg-red/15 text-espresso' : 'border-espresso/15 bg-paper/40 text-espresso/60 hover:border-espresso/40 hover:text-espresso'
               }`}
             >
               <span className="label-tech mr-3 text-red">{pad2(i + 1)}</span>

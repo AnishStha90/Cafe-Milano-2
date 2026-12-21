@@ -76,7 +76,7 @@ export default function GalleryStrip() {
                   className={`group relative shrink-0 overflow-hidden rounded-[1.5rem] ${item.layout === 'wide' ? 'aspect-[16/10] w-[70vw] md:w-[36vw]' : item.layout === 'tall' ? 'aspect-[3/4] w-[46vw] md:w-[20vw]' : 'aspect-square w-[52vw] md:w-[26vw]'}`}
                 >
                   <img src={thumb(item.image)} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-110" />
-                  <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-deep/90 p-4 text-left transition-transform duration-500 ease-out-expo group-hover:translate-y-0">
+                  <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-paper/90 p-4 text-left transition-transform duration-500 ease-out-expo group-hover:translate-y-0">
                     <span className="label-tech text-gold">{item.category}</span>
                     <span className="mt-1 block font-display text-lg uppercase">{item.title}</span>
                   </span>

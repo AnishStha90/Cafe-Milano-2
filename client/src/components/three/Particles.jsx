@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { getSoftDotTexture } from './materials';
 
 /** Floating coffee dust / aroma particles with depth-based softness. */
-export default function Particles({ count = 400, spread = [14, 9, 8], color = '#c99a5a', size = 0.06, speed = 0.15, opacity = 0.7 }) {
+export default function Particles({ count = 400, spread = [14, 9, 8], color = '#a8703f', size = 0.06, speed = 0.15, opacity = 0.7 }) {
   const ref = useRef();
   const { positions, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -44,7 +44,7 @@ export default function Particles({ count = 400, spread = [14, 9, 8], color = '#
         transparent
         opacity={opacity}
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
       />
     </points>
   );

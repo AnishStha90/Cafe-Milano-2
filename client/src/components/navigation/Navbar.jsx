@@ -45,7 +45,7 @@ export default function Navbar() {
       <header data-cm-block="site"
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter,border-color] duration-500 ease-out-expo ${
           hidden && !open ? '-translate-y-full' : 'translate-y-0'
-        } ${scrolled && !open ? 'border-b border-cream/10 bg-deep/75 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
+        } ${scrolled && !open ? 'border-b border-espresso/10 bg-paper/75 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
       >
         <nav aria-label="Main" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="relative z-[60] shrink-0" aria-label="Cafe Milano home">
@@ -61,7 +61,7 @@ export default function Navbar() {
                   onFocus={() => setHovered(l.to)}
                   className={({ isActive }) =>
                     `relative z-10 flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] transition-colors ${
-                      isActive ? 'text-cream' : 'text-cream/65 hover:text-cream'
+                      isActive ? 'text-espresso' : 'text-espresso/65 hover:text-espresso'
                     }`
                   }
                 >
@@ -79,7 +79,7 @@ export default function Navbar() {
                   {hovered === l.to && (
                     <motion.span
                       layoutId="nav-hover"
-                      className="absolute inset-0 rounded-full bg-cream/[0.07]"
+                      className="absolute inset-0 rounded-full bg-espresso/[0.07]"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -101,15 +101,15 @@ export default function Navbar() {
             </Link>
             <button
               type="button"
-              className="relative z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 lg:hidden"
+              className="relative z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-espresso/20 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((o) => !o)}
             >
               <span className="relative block h-3 w-5">
-                <span className={`absolute left-0 h-px w-5 bg-cream transition-all duration-500 ease-out-expo ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-                <span className={`absolute left-0 h-px w-5 bg-cream transition-all duration-500 ease-out-expo ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+                <span className={`absolute left-0 h-px w-5 bg-espresso transition-all duration-500 ease-out-expo ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+                <span className={`absolute left-0 h-px w-5 bg-espresso transition-all duration-500 ease-out-expo ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
               </span>
             </button>
           </div>

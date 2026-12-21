@@ -24,7 +24,7 @@ export default function About() {
       <Manifesto />
       <BrandStory />
 
-      <section data-cm-block="about" className="bg-deep py-24 text-cream md:py-32" aria-labelledby="values-title">
+      <section data-cm-block="about" className="bg-paper py-24 text-espresso md:py-32" aria-labelledby="values-title">
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionLabel index="02"><Txt v={c?.valuesLabel} w="12ch" /></SectionLabel>
@@ -33,14 +33,14 @@ export default function About() {
             </h2>
             {paragraphs ? (
               paragraphs.map((para, i) => (
-                <p key={i} className={`${i ? 'mt-4' : 'mt-6'} max-w-lg text-cream/70`}>{para}</p>
+                <p key={i} className={`${i ? 'mt-4' : 'mt-6'} max-w-lg text-espresso/70`}>{para}</p>
               ))
             ) : (
-              <SkLines lines={5} className="mt-6 max-w-lg text-cream/70" />
+              <SkLines lines={5} className="mt-6 max-w-lg text-espresso/70" />
             )}
             <div className="mt-10 flex flex-col gap-3 xs:flex-row">
               <MagneticButton to="/coffee" icon={ArrowUpRight}><Txt v={site?.navCoffee} w="8ch" /></MagneticButton>
-              <MagneticButton to="/experience-center" variant="ghost" icon={ArrowUpRight} className="text-cream"><Txt v={site?.navExperience} w="12ch" /></MagneticButton>
+              <MagneticButton to="/experience-center" variant="ghost" icon={ArrowUpRight} className="text-espresso"><Txt v={site?.navExperience} w="12ch" /></MagneticButton>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">

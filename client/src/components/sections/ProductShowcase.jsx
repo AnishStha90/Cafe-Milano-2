@@ -72,7 +72,7 @@ export default function ProductShowcase({ headline = true, limit }) {
           <div data-cm-source="products" className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
             {/* 3D stage */}
             <div
-              className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-espresso sm:h-[520px] lg:col-span-7 lg:h-[640px]"
+              className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-[#f1e4d3] sm:h-[520px] lg:col-span-7 lg:h-[640px]"
               onPointerDown={onDown}
               onPointerMove={onMove}
               onPointerUp={onUp}
@@ -83,20 +83,20 @@ export default function ProductShowcase({ headline = true, limit }) {
                 className="absolute inset-0"
                 camera={{ position: [0, 0.2, 6.2], fov: 35 }}
                 label={`3D packaging for ${product.name}`}
-                fallback={<div className="flex h-full items-center justify-center text-cream/60">{product.name}</div>}
+                fallback={<div className="flex h-full items-center justify-center text-espresso/60">{product.name}</div>}
               >
                 <ProductScene product={product} mobile={mobile} dragRef={drag} />
               </SceneCanvas>
               <div className="grain pointer-events-none absolute inset-0" />
               <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-3">
-                <span className="label-tech text-cream/50">{pad2(index + 1)} / {pad2(list.length)}</span>
+                <span className="label-tech text-espresso/50">{pad2(index + 1)} / {pad2(list.length)}</span>
                 {product.isDemo && <DemoBadge />}
               </div>
-              <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">{c?.dragHint}</p>
+              <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-espresso/40">{c?.dragHint}</p>
               <AnimatePresence mode="wait">
                 <motion.p
                   key={product._id}
-                  className="pointer-events-none absolute -bottom-4 right-4 font-display text-[22vw] font-bold uppercase leading-none text-cream/[0.04] lg:text-[11vw]"
+                  className="pointer-events-none absolute -bottom-4 right-4 font-display text-[22vw] font-bold uppercase leading-none text-espresso/[0.04] lg:text-[11vw]"
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -40 }}
