@@ -81,7 +81,7 @@ export default function Manifesto() {
               <MaskImage
                 src={c?.inlayImage}
                 alt={c?.inlayImageAlt || ''}
-                className="aspect-square rounded-[1.5rem] border-[6px] border-cream shadow-[0_30px_80px_-30px_rgba(33,20,15,0.6)]"
+                className="aspect-square rounded-[1.5rem] border-[6px] border-espresso shadow-[0_30px_80px_-30px_rgba(33,20,15,0.6)]"
                 parallax={0}
                 direction="left"
               />
@@ -105,7 +105,7 @@ export default function Manifesto() {
             const image = svc?.image ? assetUrl(svc.image) : null;
             return (
             <Reveal key={i} delay={i * 0.1}>
-              <article className="group relative flex min-h-[17rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/50 p-8 transition-colors duration-500 hover:text-cream md:p-10">
+              <article className="group relative flex min-h-[17rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/50 p-8 transition-colors duration-500 hover:text-espresso md:p-10">
                 {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out-expo group-hover:scale-100 group-hover:opacity-100" />}
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/30 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
                 <span className="relative flex items-start justify-between">

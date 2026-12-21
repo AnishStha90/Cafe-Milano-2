@@ -45,33 +45,33 @@ function LaunchForm({ categories, ec }) {
       <div role="status" className="rounded-[2rem] border border-green/40 bg-green/10 p-8 md:p-12">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green text-white"><Check className="h-8 w-8" aria-hidden="true" /></span>
         <h3 className="mt-6 font-display text-3xl font-bold uppercase">{ec.launchSuccess}</h3>
-        <p className="mt-3 text-cream/75">{message}</p>
+        <p className="mt-3 text-espresso/75">{message}</p>
       </div>
     );
   }
 
   const emailErr = err || errors.email;
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-[2rem] border border-cream/10 bg-espresso/80 p-6 backdrop-blur md:p-10">
+    <form onSubmit={onSubmit} noValidate className="relative rounded-[2rem] border border-espresso/10 bg-white/85 p-6 shadow-[0_30px_80px_-40px_rgba(59,38,27,0.35)] backdrop-blur md:p-10">
       <Honeypot value={hp} onChange={setHp} />
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="ln-name" className="label-tech text-cream/60">Name</label>
-          <input id="ln-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className="field-input text-cream" />
+          <label htmlFor="ln-name" className="label-tech text-espresso/60">Name</label>
+          <input id="ln-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className="field-input text-espresso" />
         </div>
         <div>
-          <label htmlFor="ln-email" className="label-tech text-cream/60">Email <span className="text-red" aria-hidden="true">*</span></label>
-          <input id="ln-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" aria-invalid={Boolean(emailErr)} aria-describedby="ln-email-err" className="field-input text-cream" />
+          <label htmlFor="ln-email" className="label-tech text-espresso/60">Email <span className="text-red" aria-hidden="true">*</span></label>
+          <input id="ln-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" aria-invalid={Boolean(emailErr)} aria-describedby="ln-email-err" className="field-input text-espresso" />
           <p id="ln-email-err" className="mt-1.5 min-h-5 text-sm text-red" role={emailErr ? 'alert' : undefined}>{emailErr}</p>
         </div>
       </div>
       <fieldset className="mt-4">
-        <legend className="label-tech text-cream/60">I&apos;m interested in (optional)</legend>
+        <legend className="label-tech text-espresso/60">I&apos;m interested in (optional)</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {categories.map((c) => {
             const on = interests.includes(c);
             return (
-              <label key={c} className={`chip min-h-11 cursor-pointer px-4 transition-colors ${on ? 'border-red bg-red text-white' : 'border-cream/20 text-cream/80 hover:border-cream/50'}`}>
+              <label key={c} className={`chip min-h-11 cursor-pointer px-4 transition-colors ${on ? 'border-red bg-red text-white' : 'border-espresso/20 text-espresso/80 hover:border-espresso/50'}`}>
                 <input type="checkbox" className="sr-only" checked={on} onChange={() => toggle(c)} />
                 {on && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
                 {c}
@@ -84,7 +84,7 @@ function LaunchForm({ categories, ec }) {
       <button type="submit" disabled={loading} className="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-red px-8 font-display text-sm font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-red-deep disabled:opacity-70 sm:w-auto">
         {loading && <Spinner />} {ec.launchCta}
       </button>
-      <p className="mt-4 text-xs text-cream/50">{ec.launchPrivacy}</p>
+      <p className="mt-4 text-xs text-espresso/50">{ec.launchPrivacy}</p>
     </form>
   );
 }
@@ -119,7 +119,7 @@ export default function ExperienceCenter() {
   return (
     <div ref={root}>
       <Seo title={ec?.seoTitle} description={ec?.seoDescription} />
-      <section data-cm-block="experience-center" data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-deep text-cream" aria-labelledby="ec-page-title">
+      <section data-cm-block="experience-center" data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-paper text-espresso" aria-labelledby="ec-page-title">
         <SceneCanvas
           eager
           className="absolute inset-0"
@@ -130,7 +130,7 @@ export default function ExperienceCenter() {
         >
           <ExperienceScene progressRef={progress} mobile={mobile} />
         </SceneCanvas>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep via-deep/30 to-deep/60" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-paper/60" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-10 pt-[calc(var(--nav-h)+2rem)] md:pb-16">
           <SectionLabel index="03"><Txt v={ec?.label} w="22ch" /></SectionLabel>
           <h1 id="ec-page-title" className="heading-lg mt-5 max-w-[15ch]">
@@ -140,10 +140,10 @@ export default function ExperienceCenter() {
             <span className="inline-flex items-center gap-2 rounded-full bg-red px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-white">
               <span className="h-2 w-2 animate-pulse-dot rounded-full bg-white" aria-hidden="true" /> <Txt v={ec?.status} w="8ch" />
             </span>
-            <span className="label-tech text-cream/60"><Txt v={ec?.heroNote} w="20rem" /></span>
+            <span className="label-tech text-espresso/60"><Txt v={ec?.heroNote} w="20rem" /></span>
           </div>
         </div>
-        <p data-soon aria-hidden="true" className="pointer-events-none absolute -bottom-[3vw] left-0 z-0 flex whitespace-nowrap font-display text-[24vw] font-bold uppercase leading-none tracking-tighter text-cream/[0.06]">
+        <p data-soon aria-hidden="true" className="pointer-events-none absolute -bottom-[3vw] left-0 z-0 flex whitespace-nowrap font-display text-[24vw] font-bold uppercase leading-none tracking-tighter text-espresso/[0.06]">
           {(ec?.status || '').split('').map((c, i) => <span key={i} className="inline-block">{c === ' ' ? '\u00A0' : c}</span>)}
         </p>
       </section>
@@ -205,20 +205,20 @@ export default function ExperienceCenter() {
         </div>
       </section>
 
-      <section data-cm-block="experience-center" id="notify" className="relative overflow-hidden bg-deep pb-28 text-cream" aria-labelledby="notify-title">
+      <section data-cm-block="experience-center" id="notify" className="relative overflow-hidden bg-paper pb-28 text-espresso" aria-labelledby="notify-title">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="03"><Txt v={ec?.launchLabel} w="9ch" /></SectionLabel>
             <h2 id="notify-title" className="heading-md mt-5">
               <SplitReveal text={[ec?.launchHeading, { text: ec?.launchAccent, className: 'text-red' }]} />
             </h2>
-            <p className="mt-6 text-cream/70">{ec ? ec.launchIntro : <SkLines lines={3} />}</p>
+            <p className="mt-6 text-espresso/70">{ec ? ec.launchIntro : <SkLines lines={3} />}</p>
           </div>
           <div className="lg:col-span-7">
             {ec ? (
               <LaunchForm categories={categories} ec={ec} />
             ) : (
-              <div className="rounded-[2rem] border border-cream/10 p-6 md:p-10" role="status">
+              <div className="rounded-[2rem] border border-espresso/10 p-6 md:p-10" role="status">
                 <span className="sr-only">The launch list is temporarily unavailable.</span>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2"><SkBlock className="h-14 rounded-xl" /><SkBlock className="h-14 rounded-xl" /></div>
                 <div className="mt-6 flex flex-wrap gap-2">{[0, 1, 2, 3].map((i) => <SkBlock key={i} className="h-11 w-32 rounded-full" />)}</div>

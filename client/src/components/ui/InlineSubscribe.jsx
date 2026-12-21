@@ -30,10 +30,10 @@ export default function InlineSubscribe({ action, id, label = 'Email address', c
   return (
     <form onSubmit={onSubmit} noValidate className={`relative ${className}`}>
       <Honeypot value={hp} onChange={setHp} />
-      <label htmlFor={id} className={`label-tech mb-3 block ${light ? 'text-espresso/60' : 'text-cream/60'}`}>
+      <label htmlFor={id} className={`label-tech mb-3 block ${light ? 'text-espresso/60' : 'text-espresso/60'}`}>
         {label}
       </label>
-      <div className={`flex items-center gap-3 border-b pb-2 transition-colors focus-within:border-red ${light ? 'border-espresso/25' : 'border-cream/25'}`}>
+      <div className={`flex items-center gap-3 border-b pb-2 transition-colors focus-within:border-red ${light ? 'border-espresso/25' : 'border-espresso/25'}`}>
         <input
           id={id}
           type="email"
@@ -45,7 +45,7 @@ export default function InlineSubscribe({ action, id, label = 'Email address', c
           placeholder="you@example.com"
           aria-invalid={Boolean(err)}
           aria-describedby={`${id}-msg`}
-          className={`min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:opacity-40 ${light ? 'text-espresso' : 'text-cream'}`}
+          className={`min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:opacity-40 ${light ? 'text-espresso' : 'text-espresso'}`}
         />
         <button
           type="submit"

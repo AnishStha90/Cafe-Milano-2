@@ -42,7 +42,7 @@ function useMaterials() {
       }
     }, [3, 6]);
     const plaster = canvasTexture(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#6b4a36';
+      ctx.fillStyle = '#e6d3bd';
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < 2400; i++) {
         ctx.fillStyle = `rgba(${Math.random() > 0.5 ? '255,230,200' : '0,0,0'},${Math.random() * 0.05})`;
@@ -69,7 +69,7 @@ function useMaterials() {
     });
     return {
       floor: new THREE.MeshStandardMaterial({ map: planks, roughness: 0.55, color: '#9a7a66' }),
-      wall: new THREE.MeshStandardMaterial({ map: plaster, roughness: 0.95, color: '#c9a58a' }),
+      wall: new THREE.MeshStandardMaterial({ map: plaster, roughness: 0.95, color: '#f6eadc' }),
       counterFront: new THREE.MeshStandardMaterial({ map: slats, roughness: 0.6 }),
       counterTop: new THREE.MeshPhysicalMaterial({ color: '#efe6d8', roughness: 0.25, clearcoat: 0.6 }),
       shelf: new THREE.MeshStandardMaterial({ color: '#4a2a1a', roughness: 0.6 }),
@@ -135,10 +135,10 @@ export default function ExperienceScene({ progressRef, mobile, still }) {
 
   return (
     <>
-      <color attach="background" args={['#33201a']} />
-      <fog attach="fog" args={['#33201a', 8, 20]} />
-      <ambientLight intensity={0.55} color="#ffd9b0" />
-      <hemisphereLight args={['#ffe0c0', '#2a160c', 0.35]} />
+      <color attach="background" args={['#f6ecdf']} />
+      <fog attach="fog" args={['#f6ecdf', 8, 20]} />
+      <ambientLight intensity={0.9} color="#fff1e0" />
+      <hemisphereLight args={['#fff4e6', '#b89a80', 0.6]} />
       <spotLight position={[0, 5, 4]} angle={0.7} penumbra={1} intensity={40} color="#ffdcb5" />
 
       {/* Room */}

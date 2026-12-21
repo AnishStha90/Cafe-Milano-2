@@ -54,7 +54,7 @@ export default function MobileMenu({ open, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-espresso lg:hidden"
+          className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-paper lg:hidden"
           initial={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.25rem)' }}
           animate={{ clipPath: 'circle(150% at calc(100% - 2.5rem) 2.25rem)' }}
           exit={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.25rem)' }}
@@ -70,7 +70,7 @@ export default function MobileMenu({ open, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:border-red hover:text-red"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/25 text-espresso transition-colors hover:border-red hover:text-red"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -86,7 +86,7 @@ export default function MobileMenu({ open, onClose }) {
                       onClick={onClose}
                       className={({ isActive }) =>
                         `flex items-baseline gap-4 py-1.5 font-display text-[clamp(2rem,10vw,3.75rem)] font-bold uppercase leading-none tracking-tight ${
-                          isActive ? 'text-red' : 'text-cream'
+                          isActive ? 'text-red' : 'text-espresso'
                         }`
                       }
                     >
@@ -98,7 +98,7 @@ export default function MobileMenu({ open, onClose }) {
               ))}
             </ul>
             <motion.div
-              className="mt-12 flex items-center gap-3 text-cream/60"
+              className="mt-12 flex items-center gap-3 text-espresso/60"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

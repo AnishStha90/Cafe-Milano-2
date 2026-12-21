@@ -61,7 +61,7 @@ export default function Layout() {
               />
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none fixed inset-0 z-[71] origin-top bg-deep"
+                className="pointer-events-none fixed inset-0 z-[71] origin-top bg-paper"
                 initial={{ scaleY: 1 }}
                 animate={{ scaleY: 0, transition: { duration: 0.75, ease, delay: 0.05 } }}
                 exit={{ scaleY: 0 }}

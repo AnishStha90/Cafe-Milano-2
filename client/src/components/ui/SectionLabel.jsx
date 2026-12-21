@@ -1,6 +1,6 @@
 /** Small technical-style label with a coffee bean indicator. */
 export default function SectionLabel({ index, children, tone = 'light', className = '' }) {
-  const color = tone === 'light' ? 'text-cream/70' : 'text-espresso/70';
+  const color = tone === 'light' ? 'text-espresso/70' : 'text-espresso/70';
   return (
     <p className={`label-tech flex items-center gap-3 ${color} ${className}`}>
       <BeanDot />

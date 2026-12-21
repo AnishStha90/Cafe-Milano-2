@@ -61,7 +61,7 @@ export default function BrandStory() {
   );
 
   return (
-    <section data-cm-block="story" ref={root} className="relative overflow-hidden bg-espresso text-cream" aria-labelledby="story-title">
+    <section data-cm-block="story" ref={root} className="relative overflow-hidden bg-cream text-espresso" aria-labelledby="story-title">
       <div className="grain pointer-events-none absolute inset-0 z-10" />
       <div
         ref={track}
@@ -70,11 +70,11 @@ export default function BrandStory() {
         {/* Intro panel */}
         <div className={`flex shrink-0 snap-start flex-col justify-center px-[var(--gutter)] py-24 ${horizontal ? 'w-[60vw]' : 'w-[88vw] sm:w-[70vw]'}`}>
           <SectionLabel index="04"><Txt v={story?.label} w="10ch" /></SectionLabel>
-          <h2 id="story-title" className="heading-xl mt-6 text-cream">
-            <SplitReveal text={[story?.headingLine1, { text: story?.headingLine2, className: 'text-outline-cream' }, { text: story?.headingAccent, className: 'text-gold' }]} />
+          <h2 id="story-title" className="heading-xl mt-6 text-espresso">
+            <SplitReveal text={[story?.headingLine1, { text: story?.headingLine2, className: 'text-outline-soft' }, { text: story?.headingAccent, className: 'text-gold' }]} />
           </h2>
-          <p className="mt-8 max-w-lg font-editorial text-xl leading-relaxed text-cream/80 md:text-2xl">{story ? story.intro : <SkLines lines={4} />}</p>
-          {!horizontal && story?.swipeHint && <p className="label-tech mt-8 text-cream/40">{story.swipeHint}</p>}
+          <p className="mt-8 max-w-lg font-editorial text-xl leading-relaxed text-espresso/80 md:text-2xl">{story ? story.intro : <SkLines lines={4} />}</p>
+          {!horizontal && story?.swipeHint && <p className="label-tech mt-8 text-espresso/40">{story.swipeHint}</p>}
         </div>
 
         {chapters.map((c, i) => (
@@ -86,10 +86,10 @@ export default function BrandStory() {
             <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" />
             <div className={`relative z-[1] p-8 md:p-12 ${i % 2 ? 'lg:pt-[calc(var(--nav-h)+3rem)]' : ''}`}>
               <p data-story-num className="font-display text-[clamp(5rem,12vw,12rem)] font-bold leading-[0.8] text-outline-cream">{pad2(i + 1)}</p>
-              <h3 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl"><Txt v={c?.title} w="8ch" /></h3>
-              <p className="mt-3 max-w-sm text-cream/75">{c ? c.body : <SkLines lines={3} />}</p>
+              <h3 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl text-cream"><Txt v={c?.title} w="8ch" /></h3>
+              <p className="mt-3 max-w-sm text-cream/80">{c ? c.body : <SkLines lines={3} />}</p>
             </div>
-            <p className="label-tech absolute right-6 top-1/2 origin-right -translate-y-1/2 rotate-90 text-cream/40">Chapter {pad2(i + 1)}</p>
+            <p className="label-tech absolute right-6 top-1/2 origin-right -translate-y-1/2 rotate-90 text-cream/50">Chapter {pad2(i + 1)}</p>
           </article>
         ))}
 

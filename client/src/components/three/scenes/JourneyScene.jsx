@@ -161,8 +161,8 @@ export default function JourneyScene({ progressRef, mobile }) {
 
   return (
     <>
-      <color attach="background" args={['#2a1a12']} />
-      <fog attach="fog" args={['#2a1a12', 6, 18]} />
+      <color attach="background" args={['#fffaf3']} />
+      <fog attach="fog" args={['#fffaf3', 6, 18]} />
       <StudioLights shadows={false} />
       <Glow position={[0, 0, -4]} size={12} opacity={0.35} />
       <CoffeeBean ref={heroBean} detail="high" />

@@ -67,7 +67,7 @@ export default function Hero() {
   };
 
   return (
-    <section data-cm-block="home" ref={root} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-deep" aria-labelledby="hero-title">
+    <section data-cm-block="home" ref={root} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-paper" aria-labelledby="hero-title">
       <SceneCanvas
         eager
         className="absolute inset-0"
@@ -82,16 +82,16 @@ export default function Hero() {
 
       {/* Atmosphere layers */}
       <div className="vignette pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-deep to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-transparent" />
       <div className="grain pointer-events-none absolute inset-0" />
 
       <div data-hero-content className="container-x relative z-10 flex h-full flex-col justify-end pb-[max(6rem,12vh)] pt-[calc(var(--nav-h)+2rem)] md:justify-center md:pb-0">
         <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 text-gold ${ready ? 'opacity-0' : ''}`}>
           <BeanDot /> <Txt v={c?.eyebrow} w="14ch" />
           <span className="hidden h-px w-12 bg-gold/40 sm:block" />
-          <span className="hidden text-cream/50 sm:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
+          <span className="hidden text-espresso/50 sm:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
         </p>
-        <h1 id="hero-title" className="heading-xl max-w-[14ch] text-cream">
+        <h1 id="hero-title" className="heading-xl max-w-[14ch] text-espresso">
           {c ? (
             <SplitReveal
               trigger="none"
@@ -100,7 +100,7 @@ export default function Hero() {
               stagger={0.07}
               text={[
                 { text: c.headlineLine1 },
-                { text: c.headlineLine2, className: 'text-cream/95' },
+                { text: c.headlineLine2, className: 'text-espresso/95' },
                 { text: c.headlineAccent, className: 'text-red' },
               ].filter((l) => l.text)}
             />
@@ -112,7 +112,7 @@ export default function Hero() {
             </span>
           )}
         </h1>
-        <p data-hero-fade className={`mt-6 max-w-md text-base leading-relaxed text-cream/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
+        <p data-hero-fade className={`mt-6 max-w-md text-base leading-relaxed text-espresso/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
           {c ? (
             <>
               {c.supporting}{' '}
@@ -129,7 +129,7 @@ export default function Hero() {
             </MagneticButton>
           </div>
           <div data-hero-cta className={ready ? 'opacity-0' : ''}>
-            <MagneticButton to="/about" variant="ghost" icon={ArrowUpRight} className="w-full text-cream xs:w-auto">
+            <MagneticButton to="/about" variant="ghost" icon={ArrowUpRight} className="w-full text-espresso xs:w-auto">
               <Txt v={c?.secondaryCta} w="14ch" />
             </MagneticButton>
           </div>
@@ -137,12 +137,12 @@ export default function Hero() {
       </div>
 
       {/* Vertical label + scroll cue */}
-      <p data-hero-meta className="label-tech absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 rotate-90 origin-right text-cream/40 opacity-0 xl:block">
+      <p data-hero-meta className="label-tech absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 rotate-90 origin-right text-espresso/40 opacity-0 xl:block">
         {c?.verticalLabel}
       </p>
-      <div data-hero-meta className="absolute bottom-6 right-[var(--gutter)] z-10 hidden items-center gap-3 text-cream/50 opacity-0 md:flex">
+      <div data-hero-meta className="absolute bottom-6 right-[var(--gutter)] z-10 hidden items-center gap-3 text-espresso/50 opacity-0 md:flex">
         <span className="label-tech">Scroll</span>
-        <span className="relative h-12 w-px overflow-hidden bg-cream/15">
+        <span className="relative h-12 w-px overflow-hidden bg-espresso/15">
           <span className="absolute inset-x-0 top-0 h-1/2 animate-[float-y_1.8s_ease-in-out_infinite] bg-red" />
         </span>
       </div>

@@ -46,17 +46,17 @@ export default function Preloader() {
 
   return (
     <div ref={root} className="fixed inset-0 z-[100]" role="status" aria-live="polite" aria-label="Loading Cafe Milano">
-      <div data-pl-top className="absolute inset-x-0 top-0 h-1/2 bg-deep" />
-      <div data-pl-bottom className="absolute inset-x-0 bottom-0 h-1/2 bg-deep" />
+      <div data-pl-top className="absolute inset-x-0 top-0 h-1/2 bg-paper" />
+      <div data-pl-bottom className="absolute inset-x-0 bottom-0 h-1/2 bg-paper" />
       <div data-pl-content className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-8">
         <div data-pl-logo>
           <Logo eager className="h-16 sm:h-24 md:h-28" />
         </div>
         <div className="flex w-full max-w-xs items-center gap-4">
-          <span className="relative h-px flex-1 overflow-hidden bg-cream/15">
+          <span className="relative h-px flex-1 overflow-hidden bg-espresso/15">
             <span data-pl-line className="absolute inset-0 origin-left bg-red" />
           </span>
-          <span ref={counter} className="label-tech w-10 text-right tabular-nums text-cream/70">
+          <span ref={counter} className="label-tech w-10 text-right tabular-nums text-espresso/70">
             000
           </span>
         </div>

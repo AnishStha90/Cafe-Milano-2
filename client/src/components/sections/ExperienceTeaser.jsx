@@ -44,10 +44,10 @@ export default function ExperienceTeaser() {
   );
 
   return (
-    <section data-cm-block="experience-teaser" ref={root} className="relative overflow-hidden bg-deep text-cream" aria-labelledby="ec-title">
+    <section data-cm-block="experience-teaser" ref={root} className="relative overflow-hidden bg-paper text-espresso" aria-labelledby="ec-title">
       <Marquee
         items={c?.marquee}
-        className="border-b border-cream/10 bg-red py-4 text-white"
+        className="border-b border-espresso/10 bg-red py-4 text-white"
         itemClassName="font-display text-2xl font-bold uppercase tracking-tight md:text-4xl"
         duration={28}
         separator="✦"
@@ -61,7 +61,7 @@ export default function ExperienceTeaser() {
             </h2>
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
-            <p className="text-lg text-cream/75">
+            <p className="text-lg text-espresso/75">
               {c ? c.intro : <SkLines lines={3} />}
             </p>
             <div className="flex flex-col gap-3 xs:flex-row">
@@ -81,10 +81,10 @@ export default function ExperienceTeaser() {
         >
           <ExperienceScene progressRef={progress} mobile={mobile} />
         </SceneCanvas>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep via-transparent to-deep/40" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-transparent to-paper/40" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-12">
-          <p className="font-display text-[16vw] font-bold uppercase leading-[0.8] tracking-tighter text-cream/90 mix-blend-overlay md:text-[11vw]">{c?.overlayWord}</p>
-          <p className="label-tech max-w-[14rem] text-right text-cream/60">{c ? c.note : <SkLines lines={2} />}</p>
+          <p className="font-display text-[16vw] font-bold uppercase leading-[0.8] tracking-tighter text-espresso/90 mix-blend-overlay md:text-[11vw]">{c?.overlayWord}</p>
+          <p className="label-tech max-w-[14rem] text-right text-espresso/60">{c ? c.note : <SkLines lines={2} />}</p>
         </div>
       </div>
 
