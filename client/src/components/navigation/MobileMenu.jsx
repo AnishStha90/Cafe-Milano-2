@@ -48,6 +48,7 @@ export default function MobileMenu({ open, onClose }) {
     <AnimatePresence>
       {open && (
         <motion.div
+          data-cm-block="site"
           id="mobile-menu"
           ref={panel}
           role="dialog"

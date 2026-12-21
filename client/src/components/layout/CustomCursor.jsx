@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery';
+import { EDIT_MODE } from '../../utils/editMode';
 
 /**
  * Desktop-only cursor: small red dot + trailing ring. The ring grows over
@@ -12,7 +13,7 @@ export default function CustomCursor() {
   const ring = useRef(null);
   const [label, setLabel] = useState('');
   const [mode, setMode] = useState('default');
-  const enabled = fine && !reduced;
+  const enabled = fine && !reduced && !EDIT_MODE;
 
   useEffect(() => {
     if (!enabled) return undefined;

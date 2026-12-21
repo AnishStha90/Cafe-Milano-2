@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { publicService } from '../services/publicService';
+import { EDIT_MODE } from '../utils/editMode';
 
 const ContentContext = createContext({ content: null, status: 'loading' });
 
@@ -32,7 +33,24 @@ export function ContentProvider({ children }) {
     };
   }, []);
 
-  const value = useMemo(() => state, [state]);
+  // Admin live preview: unsaved drafts from the editor are shown on top of the saved content.
+  const [drafts, setDrafts] = useState({});
+  useEffect(() => {
+    if (!EDIT_MODE) return undefined;
+    const onMessage = (e) => {
+      if (e.origin !== window.location.origin || e.data?.source !== 'cm-admin') return;
+      if (e.data.type === 'draft' && typeof e.data.key === 'string' && e.data.data && typeof e.data.data === 'object') {
+        setDrafts((d) => ({ ...d, [e.data.key]: e.data.data }));
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  const value = useMemo(
+    () => (state.content && Object.keys(drafts).length ? { ...state, content: { ...state.content, ...drafts } } : state),
+    [state, drafts]
+  );
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 }
 
@@ -47,3 +65,6 @@ export const useContentStatus = () => useContext(ContentContext).status;
 
 /** Helper for lists: array value, or null while content is unavailable. */
 export const listOf = (block, field) => (block && Array.isArray(block[field]) ? block[field] : null);
+
+/** Every content block (used by the admin live preview to map clicks to fields). */
+export const useAllContent = () => useContext(ContentContext).content;

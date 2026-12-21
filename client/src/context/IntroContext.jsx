@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { EDIT_MODE } from '../utils/editMode';
 
 // Tracks whether the preloader has finished, so the hero can start its
 // entrance sequence at the right moment. `doneRef` is read inside WebGL frames.
 const IntroContext = createContext(null);
 
 export function IntroProvider({ children }) {
-  const firstVisit = typeof window !== 'undefined' && !sessionStorage.getItem('cm-intro');
+  const firstVisit = typeof window !== 'undefined' && !EDIT_MODE && !sessionStorage.getItem('cm-intro');
   const [done, setDone] = useState(!firstVisit);
   const doneRef = useRef(!firstVisit);
   const finish = useCallback(() => {

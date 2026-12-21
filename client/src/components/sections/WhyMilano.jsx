@@ -74,7 +74,7 @@ export default function WhyMilano() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-cream py-24 text-espresso md:py-32" aria-labelledby="why-title">
+    <section data-cm-block="why" ref={root} className="relative overflow-hidden bg-cream py-24 text-espresso md:py-32" aria-labelledby="why-title">
       <div className="container-x">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">

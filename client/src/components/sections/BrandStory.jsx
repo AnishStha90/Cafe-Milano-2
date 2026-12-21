@@ -61,7 +61,7 @@ export default function BrandStory() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-espresso text-cream" aria-labelledby="story-title">
+    <section data-cm-block="story" ref={root} className="relative overflow-hidden bg-espresso text-cream" aria-labelledby="story-title">
       <div className="grain pointer-events-none absolute inset-0 z-10" />
       <div
         ref={track}

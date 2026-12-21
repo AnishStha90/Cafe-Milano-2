@@ -174,3 +174,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Admin live preview: everything is clickable to open its field. */
+.cm-edit-mode, .cm-edit-mode * { cursor: pointer !important; }
+
+/* Admin: field picked from the live preview. */
+@keyframes cm-flash {
+  0%, 60% { box-shadow: 0 0 0 3px rgba(231, 25, 23, 0.55); background-color: rgba(231, 25, 23, 0.06); }
+  100% { box-shadow: 0 0 0 3px rgba(231, 25, 23, 0); background-color: transparent; }
+}
+.cm-flash { animation: cm-flash 1.8s ease-out; }

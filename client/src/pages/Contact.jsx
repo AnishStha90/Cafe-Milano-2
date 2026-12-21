@@ -24,8 +24,8 @@ export default function Contact() {
   return (
     <>
       <Seo title={page?.seoTitle} description={page?.seoDescription} />
-      <PageHero label={page?.heroLabel} index="05" title={page?.heroTitle} accent={page?.heroAccent} outline={page?.heroOutline} intro={page ? page.heroIntro : undefined} withIntro image={page?.heroImage} />
-      <section className="bg-cream py-20 text-espresso md:py-28" aria-label="Contact form and details">
+      <PageHero block="contact-page" label={page?.heroLabel} index="05" title={page?.heroTitle} accent={page?.heroAccent} outline={page?.heroOutline} intro={page ? page.heroIntro : undefined} withIntro image={page?.heroImage} />
+      <section data-cm-block="contact-page" className="bg-cream py-20 text-espresso md:py-28" aria-label="Contact form and details">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="min-w-0 rounded-[2rem] bg-white p-6 shadow-[0_40px_120px_-40px_rgba(33,20,15,0.35)] sm:p-10 lg:col-span-8">
             <h2 className="font-display text-3xl font-bold uppercase tracking-tight"><Txt v={page?.formHeading} w="10ch" /></h2>
@@ -33,7 +33,7 @@ export default function Contact() {
               <EnquiryForm defaultCategory="general" />
             </div>
           </div>
-          <aside className="min-w-0 lg:col-span-4">
+          <aside data-cm-block="contact-page" className="min-w-0 lg:col-span-4">
             <h2 className="label-tech text-espresso/60">{page?.detailsHeading ?? <Sk w="9ch" />}</h2>
             <ul className="mt-6 space-y-3">
               {!items && [0, 1, 2].map((i) => <li key={i}><SkBlock className="h-20 rounded-2xl" /></li>)}

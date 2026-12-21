@@ -19,10 +19,10 @@ export default function OurCoffee() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="02" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
+      <PageHero block="coffee-page" label={c?.heroLabel} index="02" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
       <ProductShowcase headline={false} />
 
-      <section className="bg-cream pb-24 text-espresso md:pb-32" aria-labelledby="all-coffee">
+      <section data-cm-block="coffee-page" className="bg-cream pb-24 text-espresso md:pb-32" aria-labelledby="all-coffee">
         <div className="container-x">
           <h2 id="all-coffee" className="label-tech border-t border-espresso/10 pt-10 text-espresso/60"><Txt v={c?.listHeading} w="8ch" /></h2>
           {(loading || error) && (
@@ -31,7 +31,7 @@ export default function OurCoffee() {
               {[0, 1, 2].map((i) => <SkBlock key={i} className="h-24 rounded-3xl text-espresso" />)}
             </div>
           )}
-          <ul className="mt-6 divide-y divide-espresso/10">
+          <ul data-cm-source="products" className="mt-6 divide-y divide-espresso/10">
             {(products || []).map((p, i) => (
               <Reveal as="li" key={p._id} delay={i * 0.05}>
                 <Link to={`/coffee/${p.slug}`} className="group grid grid-cols-1 items-center gap-4 py-8 md:grid-cols-12" data-cursor-label="Explore">

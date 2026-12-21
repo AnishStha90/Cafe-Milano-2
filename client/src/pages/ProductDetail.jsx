@@ -67,7 +67,7 @@ export default function ProductDetail() {
     <>
       <Seo title={p.name} description={(p.description || p.tagline || '').slice(0, 155)} type="product" />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <section className="relative bg-deep pt-[var(--nav-h)] text-cream">
+      <section data-cm-block="coffee-page" data-cm-source="products" className="relative bg-deep pt-[var(--nav-h)] text-cream">
         <div className="container-x pt-6">
           <Link to="/coffee" className="label-tech inline-flex min-h-11 items-center gap-2 text-cream/60 hover:text-cream">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {coffeePage?.backLink}

@@ -8,7 +8,7 @@ import { Txt } from '../components/ui/Skeleton';
 export default function NotFound() {
   const c = useContent('not-found');
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-deep px-6 text-center text-cream">
+    <section data-cm-block="not-found" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-deep px-6 text-center text-cream">
       <Seo title="Page not found" noindex />
       <p aria-hidden="true" className="pointer-events-none absolute font-display text-[40vw] font-bold leading-none text-outline-cream opacity-20">404</p>
       <BeanDot className="relative h-14 w-10 animate-float" />

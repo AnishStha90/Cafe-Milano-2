@@ -18,7 +18,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-deep pt-20 text-cream">
+    <footer data-cm-block="site" className="relative overflow-hidden bg-deep pt-20 text-cream">
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="container-x relative grid grid-cols-1 gap-14 pb-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
@@ -58,7 +58,7 @@ export default function Footer() {
           )}
           {contact && (
           <>
-          <ul className="mt-6 space-y-4 text-cream/80">
+          <ul data-cm-block="contact" className="mt-6 space-y-4 text-cream/80">
             {contact.email && (
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-gold" aria-hidden="true" />

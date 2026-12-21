@@ -12,7 +12,7 @@ export default function BusinessEnquiry({ id = 'enquiry' }) {
   const c = useContent('business');
   const highlights = c ? c.highlights || [] : [null, null, null, null];
   return (
-    <section id={id} className="relative overflow-hidden bg-cream py-24 text-espresso md:py-32" aria-labelledby={`${id}-title`}>
+    <section data-cm-block="business" id={id} className="relative overflow-hidden bg-cream py-24 text-espresso md:py-32" aria-labelledby={`${id}-title`}>
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(231,25,23,0.10),transparent_65%)]" />
       <div className="container-x relative grid grid-cols-1 gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">

@@ -44,7 +44,7 @@ export default function CoffeeUniverse() {
   const loaded = Boolean(c);
 
   return (
-    <section id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#160e0a] md:min-h-[760px]" aria-labelledby="universe-title">
+    <section data-cm-block="universe" id="universe" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#160e0a] md:min-h-[760px]" aria-labelledby="universe-title">
       <SceneCanvas
         className="absolute inset-0"
         camera={{ position: [0, 1.2, 10.6], fov: 38 }}

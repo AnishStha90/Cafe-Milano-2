@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Coffee, Images, Inbox, Users, FileText, UserCog, LogOut, Menu, X, ExternalLink } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../ui/Logo';
@@ -17,6 +17,8 @@ const NAV = [
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  // The content editor shows a live preview next to the form, so it uses the full width.
+  const wide = useLocation().pathname.startsWith('/admin/content');
 
   const nav = (
     <nav aria-label="Admin" className="flex flex-1 flex-col gap-1">
@@ -56,7 +58,7 @@ export default function AdminLayout() {
           <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="flex h-10 w-10 items-center justify-center rounded-full border border-espresso/15"><Menu className="h-5 w-5" /></button>
           <span className="font-display font-bold uppercase">Admin</span>
         </header>
-        <main className="mx-auto max-w-7xl p-5 md:p-10">
+        <main className={`mx-auto p-5 md:p-10 ${wide ? 'max-w-[110rem]' : 'max-w-7xl'}`}>
           <Outlet />
         </main>
       </div>

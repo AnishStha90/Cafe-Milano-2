@@ -46,7 +46,7 @@ export default function ProductShowcase({ headline = true, limit }) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-cream py-20 text-espresso md:py-32" aria-labelledby="products-title">
+    <section data-cm-block="products-section" className="relative overflow-hidden bg-cream py-20 text-espresso md:py-32" aria-labelledby="products-title">
       <div className="container-x">
         {headline && (
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -69,7 +69,7 @@ export default function ProductShowcase({ headline = true, limit }) {
         )}
 
         {product && (
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+          <div data-cm-source="products" className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
             {/* 3D stage */}
             <div
               className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-espresso sm:h-[520px] lg:col-span-7 lg:h-[640px]"

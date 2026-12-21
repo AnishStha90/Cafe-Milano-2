@@ -46,7 +46,7 @@ export default function BeanJourney() {
   if (reduced) return <ReducedJourney c={c} STEPS={STEPS} />;
 
   return (
-    <section ref={root} className="relative h-[520vh] bg-deep md:h-[600vh]" aria-labelledby="journey-title">
+    <section data-cm-block="journey" ref={root} className="relative h-[520vh] bg-deep md:h-[600vh]" aria-labelledby="journey-title">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <SceneCanvas
           className="absolute inset-0"
@@ -97,7 +97,7 @@ export default function BeanJourney() {
 
 function ReducedJourney({ c, STEPS }) {
   return (
-    <section className="bg-deep py-24" aria-labelledby="journey-title">
+    <section data-cm-block="journey" className="bg-deep py-24" aria-labelledby="journey-title">
       <div className="container-x">
         <SectionLabel index="02"><Txt v={c?.label} w="12ch" /></SectionLabel>
         <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-cream">

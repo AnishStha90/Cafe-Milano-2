@@ -69,8 +69,8 @@ export default function Gallery() {
   return (
     <>
       <Seo title={c?.seoTitle} description={c?.seoDescription} />
-      <PageHero label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
-      <section className="bg-deep pb-28 text-cream" aria-label="Gallery images">
+      <PageHero block="gallery-page" label={c?.heroLabel} index="04" title={c?.heroTitle} accent={c?.heroAccent} outline={c?.heroOutline} intro={c ? c.heroIntro : undefined} withIntro image={c?.heroImage} />
+      <section data-cm-block="gallery-page" className="bg-deep pb-28 text-cream" aria-label="Gallery images">
         <div className="container-x">
           <div role="tablist" aria-label="Filter gallery" className="no-scrollbar sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] flex gap-2 overflow-x-auto bg-deep/80 px-[var(--gutter)] py-4 backdrop-blur-xl">
             {['All', ...GALLERY_CATEGORIES].map((cat) => (
@@ -94,7 +94,7 @@ export default function Gallery() {
             </div>
           )}
           {!loading && !error && list.length === 0 && <p className="mt-10 text-cream/60">{c?.emptyText}</p>}
-          <motion.ul layout className="mt-8 columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3">
+          <motion.ul layout data-cm-source="gallery" className="mt-8 columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3">
             <AnimatePresence>
               {list.map((item, i) => (
                 <Tile key={item._id} item={item} index={i} onOpen={() => setOpen(i)} />
