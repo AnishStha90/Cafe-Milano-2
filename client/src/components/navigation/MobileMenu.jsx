@@ -1,13 +1,18 @@
 import { useEffect, useRef } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { X } from 'lucide-react';
+import Logo from '../ui/Logo';
 import { AnimatePresence, motion } from 'motion/react';
 import { NAV_LINKS } from '../../config/site';
 import { BeanDot } from '../ui/SectionLabel';
+import { useContent } from '../../context/ContentContext';
+import { Txt } from '../ui/Skeleton';
 
 const ease = [0.76, 0, 0.24, 1];
 
 export default function MobileMenu({ open, onClose }) {
   const panel = useRef(null);
+  const site = useContent('site');
 
   useEffect(() => {
     if (!open) return undefined;
@@ -55,7 +60,21 @@ export default function MobileMenu({ open, onClose }) {
           transition={{ duration: 0.8, ease }}
         >
           <div className="grain pointer-events-none absolute inset-0" />
-          <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-center pt-24 pb-10">
+          {/* Own top bar so the close button is always visible and inside the focus trap. */}
+          <div className="container-x relative z-10 flex h-[var(--nav-h)] w-full shrink-0 items-center justify-between">
+            <Link to="/" onClick={onClose} aria-label="Cafe Milano home">
+              <Logo eager className="h-9 md:h-11" />
+            </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:border-red hover:text-red"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-center pt-6 pb-10">
             <ul className="space-y-1">
               {NAV_LINKS.map((l, i) => (
                 <li key={l.to} className="overflow-hidden">
@@ -71,7 +90,7 @@ export default function MobileMenu({ open, onClose }) {
                       }
                     >
                       <span className="label-tech text-gold">{l.index}</span>
-                      {l.label}
+                      <Txt v={site?.[l.key]} w="6ch" />
                     </NavLink>
                   </motion.div>
                 </li>
@@ -85,7 +104,7 @@ export default function MobileMenu({ open, onClose }) {
               transition={{ delay: 0.5 }}
             >
               <BeanDot />
-              <span className="label-tech">100% Nepalese Coffee</span>
+              <span className="label-tech"><Txt v={site?.tagline} w="14ch" /></span>
             </motion.div>
           </nav>
         </motion.div>

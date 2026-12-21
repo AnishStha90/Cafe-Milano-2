@@ -4,18 +4,21 @@ import { gsap, useGSAP } from '../../animations/gsap';
 import SectionLabel from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery';
+import { useContent } from '../../context/ContentContext';
+import { SkLines, Txt } from '../ui/Skeleton';
 
-const PILLARS = [
-  { icon: Search, title: 'Carefully selected coffee', body: 'We choose coffee for its character and handle it with care, so every bag reflects the standard we want to share.', color: '#E71917' },
-  { icon: ShieldCheck, title: 'Quality-focused sourcing', body: 'Quality guides our decisions, from the coffee we bring in to the way it is stored and delivered.', color: '#159C32' },
-  { icon: Coffee, title: 'Coffee expertise', body: 'We love the craft of coffee and are always learning, sharing what we know with partners and customers.', color: '#B87943' },
-  { icon: Sparkles, title: 'Better coffee experiences in Nepal', body: 'Our goal is simple: help more people in Nepal enjoy better coffee, wherever they drink it.', color: '#C99A5A' },
+// Icons and accent colours are design assets; titles and text come from the database.
+const PILLAR_STYLE = [
+  { icon: Search, color: '#E71917' },
+  { icon: ShieldCheck, color: '#159C32' },
+  { icon: Coffee, color: '#B87943' },
+  { icon: Sparkles, color: '#C99A5A' },
 ];
 
 function PillarCard({ pillar, index }) {
   const ref = useRef(null);
   const fine = useFinePointer();
-  const { icon: Icon } = pillar;
+  const { icon: Icon, color } = PILLAR_STYLE[index % PILLAR_STYLE.length];
 
   const onMove = (e) => {
     if (!fine) return;
@@ -37,7 +40,7 @@ function PillarCard({ pillar, index }) {
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       className="group relative flex min-h-[22rem] flex-col overflow-hidden rounded-[2rem] border border-espresso/10 bg-white/60 p-8 transition-transform duration-300 ease-out will-change-transform md:min-h-[26rem] md:p-10"
-      style={{ '--accent': pillar.color }}
+      style={{ '--accent': color }}
     >
       <div
         aria-hidden="true"
@@ -45,14 +48,14 @@ function PillarCard({ pillar, index }) {
         style={{ background: 'radial-gradient(400px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%)' }}
       />
       <div className="relative flex items-start justify-between">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-700 ease-out-expo group-hover:rotate-[360deg]" style={{ backgroundColor: pillar.color }}>
+        <span className="flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-700 ease-out-expo group-hover:rotate-[360deg]" style={{ backgroundColor: color }}>
           <Icon className="h-6 w-6 text-white" aria-hidden="true" />
         </span>
         <span className="font-display text-6xl font-bold leading-none text-espresso/10">0{index + 1}</span>
       </div>
-      <h3 className="relative mt-auto font-display text-2xl font-bold uppercase leading-tight tracking-tight md:text-3xl">{pillar.title}</h3>
-      <p className="relative mt-4 text-espresso/70">{pillar.body}</p>
-      <span aria-hidden="true" className="relative mt-6 block h-0.5 w-10 origin-left transition-transform duration-700 ease-out-expo group-hover:scale-x-[4]" style={{ backgroundColor: pillar.color }} />
+      <h3 className="relative mt-auto font-display text-2xl font-bold uppercase leading-tight tracking-tight md:text-3xl"><Txt v={pillar?.title} w="12ch" /></h3>
+      <p className="relative mt-4 text-espresso/70">{pillar ? pillar.body : <SkLines lines={3} />}</p>
+      <span aria-hidden="true" className="relative mt-6 block h-0.5 w-10 origin-left transition-transform duration-700 ease-out-expo group-hover:scale-x-[4]" style={{ backgroundColor: color }} />
     </article>
   );
 }
@@ -60,6 +63,8 @@ function PillarCard({ pillar, index }) {
 export default function WhyMilano() {
   const root = useRef(null);
   const reduced = useReducedMotion();
+  const c = useContent('why');
+  const pillars = c ? c.pillars || [] : [null, null, null, null];
   useGSAP(
     () => {
       if (reduced) return;
@@ -73,15 +78,15 @@ export default function WhyMilano() {
       <div className="container-x">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <SectionLabel index="06" tone="dark">Why Cafe Milano</SectionLabel>
+            <SectionLabel index="06" tone="dark"><Txt v={c?.label} w="12ch" /></SectionLabel>
             <h2 id="why-title" className="heading-lg mt-5">
-              <SplitReveal text={['Built around', { text: 'the love of coffee.', className: 'text-red' }]} />
+              <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-red' }]} />
             </h2>
           </div>
         </div>
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((p, i) => (
-            <PillarCard key={p.title} pillar={p} index={i} />
+          {pillars.map((p, i) => (
+            <PillarCard key={i} pillar={p} index={i} />
           ))}
         </div>
       </div>

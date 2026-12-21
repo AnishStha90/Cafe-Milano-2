@@ -9,12 +9,15 @@ import { useApi } from '../../hooks/useApi';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
 import { publicService } from '../../services/publicService';
 import { assetUrl } from '../../services/api';
+import { useContent } from '../../context/ContentContext';
+import { SkBlock, Txt } from '../ui/Skeleton';
 
-const thumb = (src) => (src?.startsWith('/media/gallery/') ? src.replace('.webp', '-sm.webp') : assetUrl(src));
+const thumb = (src) => (/^\/media\/(gallery|photos)\//.test(src || '') ? src.replace('.webp', '-sm.webp') : assetUrl(src));
 
 /** Home gallery preview: two image strips drifting in opposite directions on scroll. */
 export default function GalleryStrip() {
-  const { data: items } = useApi(() => publicService.gallery(), []);
+  const { data: items, loading, error } = useApi(() => publicService.gallery(), [], { retryMs: 15000 });
+  const c = useContent('gallery-section');
   const [open, setOpen] = useState(null);
   const root = useRef(null);
   const reduced = useReducedMotion();
@@ -35,15 +38,27 @@ export default function GalleryStrip() {
     <section ref={root} className="relative overflow-hidden bg-espresso py-24 text-cream md:py-32" aria-labelledby="gallery-title">
       <div className="container-x flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <SectionLabel index="07">Gallery</SectionLabel>
+          <SectionLabel index="07"><Txt v={c?.label} w="7ch" /></SectionLabel>
           <h2 id="gallery-title" className="heading-lg mt-5">
-            <SplitReveal text={['A closer look', { text: 'at coffee.', className: 'text-gold' }]} />
+            <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-gold' }]} />
           </h2>
         </div>
         <MagneticButton to="/gallery" variant="ghost" icon={ArrowUpRight} className="self-start text-cream md:self-auto">
-          Open the gallery
+          <Txt v={c?.cta} w="12ch" />
         </MagneticButton>
       </div>
+      {(loading || error) && (
+        <div className="mt-14 space-y-4 md:space-y-6" role="status">
+          <span className="sr-only">{error ? 'Gallery is temporarily unavailable.' : 'Loading gallery'}</span>
+          {[0, 1].map((r) => (
+            <div key={r} className={`flex w-max gap-4 md:gap-6 ${r ? '-ml-[10vw]' : 'ml-[var(--gutter)]'}`}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <SkBlock key={i} className="aspect-square w-[52vw] rounded-[1.5rem] md:w-[26vw]" />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
       <div className="mt-14 space-y-4 md:space-y-6">
         {rows.map((row, r) => (
           <div key={r} data-strip className={`flex w-max gap-4 md:gap-6 ${r ? '-ml-[20vw]' : 'ml-[var(--gutter)]'}`}>

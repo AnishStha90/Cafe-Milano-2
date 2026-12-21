@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from './gsap';
 import { useReducedMotion } from '../hooks/useMediaQuery';
+import { assetUrl } from '../services/api';
 
 // Image revealed through a layered clip-path mask with a parallax drift.
 export default function MaskImage({ src, alt, className = '', imgClassName = '', parallax = 12, direction = 'up', sizes, loading = 'lazy' }) {
@@ -9,7 +10,7 @@ export default function MaskImage({ src, alt, className = '', imgClassName = '',
 
   useGSAP(
     () => {
-      if (reduced) return;
+      if (reduced || !ref.current) return;
       const wrap = ref.current;
       const img = wrap.querySelector('img');
       const from = direction === 'left' ? 'inset(0 100% 0 0)' : 'inset(100% 0 0 0)';
@@ -36,13 +37,16 @@ export default function MaskImage({ src, alt, className = '', imgClassName = '',
         });
       }
     },
-    { scope: ref, dependencies: [reduced] }
+    { scope: ref, dependencies: [reduced, Boolean(src)] }
   );
+
+  // Image path comes from the database; until it is available show a placeholder of the same size.
+  if (!src) return <div ref={ref} aria-hidden="true" className={`sk sk-block relative overflow-hidden ${className}`} />;
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <div data-mask className="absolute inset-0 overflow-hidden">
-        <img src={src} alt={alt} loading={loading} decoding="async" sizes={sizes} className={`h-full w-full object-cover ${imgClassName}`} />
+        <img src={assetUrl(src)} alt={alt} loading={loading} decoding="async" sizes={sizes} className={`h-full w-full object-cover ${imgClassName}`} />
       </div>
       <div data-layer aria-hidden="true" className="pointer-events-none absolute inset-0 bg-red" style={{ transform: reduced ? 'scaleY(0)' : undefined }} />
     </div>

@@ -68,7 +68,7 @@ Public
 | GET | `/api/products` | Published products (`?featured=true`) |
 | GET | `/api/products/:slug` | Product + related |
 | GET | `/api/gallery` | Published gallery items (`?category=`) |
-| GET | `/api/content` | Editable site copy (contact, story, experience-center) |
+| GET | `/api/content` | All editable website copy, keyed by block (see `server/utils/contentSchema.js`) |
 | POST | `/api/enquiries` | Contact or business enquiry (category routes it to `ContactEnquiry` or `BusinessEnquiry`) |
 | POST | `/api/newsletter` | Newsletter subscription |
 | POST | `/api/launch-notifications` | Experience Center launch list |
@@ -77,6 +77,18 @@ Public
 Admin (session required): `/api/admin/overview`, `/products`, `/gallery`, `/enquiries/:type` (+ `/export` CSV), `/subscribers/:list` (+ `/export`), `/content/:key`, `/uploads`. Delete actions require the `admin` role; `editor` accounts can edit.
 
 Security: bcrypt (12 rounds), JWT in an httpOnly `SameSite=Strict` cookie, login lockout after 5 failures, rate limits on forms and login, honeypot + timing spam guard, helmet headers (CSP in production), strict CORS allow-list, validated and length-limited input, centralised error handler, upload type/size limits. No secrets reach the frontend.
+
+## Editing website content
+
+All website copy (navigation, footer, every home section, page heroes, SEO titles and descriptions, contact details, form labels shown to visitors, 404 page) lives in MongoDB and is edited under **Admin › Website content**. Nothing needs a code change.
+
+- `server/utils/contentSchema.js` describes every block and field. The admin editor is generated from it, saves are validated against it, and its defaults seed the database (`npm run seed` adds new blocks and fields without overwriting edits).
+- To add a new editable field: add it to the schema, read it with `useContent('<block>')` in the component, then run `npm run seed`.
+- Kept in code on purpose: routes, images and icons, 3D scenes, and small form microcopy (field labels, validation messages).
+
+### When the database is unavailable
+
+The API keeps running and answers `503` while MongoDB is down, and reconnects automatically. The site has no hardcoded fallback copy: it shows skeleton placeholders (and hides forms) instead of possibly outdated text, retries every 15 seconds and fills in as soon as the database is back.
 
 ## Content rules (important)
 

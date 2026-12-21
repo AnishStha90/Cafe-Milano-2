@@ -42,6 +42,6 @@ export const adminService = {
   },
   content: {
     list: () => api.get('/admin/content').then(d),
-    save: (key, data, label) => api.put(`/admin/content/${key}`, { data, label }).then(d),
+    save: (key, data) => api.put(`/admin/content/${key}`, { data }).then(d),
   },
 };

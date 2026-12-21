@@ -8,9 +8,11 @@ import { NAV_LINKS } from '../../config/site';
 import { useContent } from '../../context/ContentContext';
 import { publicService } from '../../services/publicService';
 import { useLenis } from '../../animations/SmoothScroll';
+import { Sk, Txt } from '../ui/Skeleton';
 
 export default function Footer() {
   const contact = useContent('contact');
+  const site = useContent('site');
   const lenis = useLenis();
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }));
   const year = new Date().getFullYear();
@@ -22,15 +24,13 @@ export default function Footer() {
         <div className="lg:col-span-5">
           <Logo className="h-14 md:h-16" />
           <p className="mt-8 max-w-md font-editorial text-2xl leading-snug text-cream/85 md:text-3xl">
-            Not just coffee. <span className="accent-italic text-gold">A world of experience.</span>
+            <Txt v={site?.footerStatement} w="10ch" /> <span className="accent-italic text-gold"><Txt v={site?.footerAccent} w="12ch" /></span>
           </p>
-          <InlineSubscribe
-            id="footer-newsletter"
-            className="mt-10 max-w-md"
-            label="Join the Cafe Milano newsletter"
-            cta="Join"
-            action={publicService.subscribe}
-          />
+          {site ? (
+            <InlineSubscribe id="footer-newsletter" className="mt-10 max-w-md" label={site.newsletterLabel} cta={site.newsletterCta} action={publicService.subscribe} />
+          ) : (
+            <span className="sk sk-block mt-10 h-14 max-w-md rounded-full" aria-hidden="true" />
+          )}
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
@@ -40,7 +40,7 @@ export default function Footer() {
               <li key={l.to}>
                 <Link to={l.to} className="group inline-flex items-center gap-3 font-display text-lg uppercase tracking-wide text-cream/85 hover:text-cream">
                   <span className="h-px w-0 bg-red transition-all duration-500 ease-out-expo group-hover:w-6" />
-                  {l.label}
+                  <Txt v={site?.[l.key]} w="7ch" />
                 </Link>
               </li>
             ))}
@@ -49,6 +49,15 @@ export default function Footer() {
 
         <div className="lg:col-span-3">
           <h2 className="label-tech text-cream/50">Contact</h2>
+          {!contact && (
+            <ul className="mt-6 space-y-4" aria-hidden="true">
+              <li><Sk w="14rem" /></li>
+              <li><Sk w="9rem" /></li>
+              <li><Sk w="6rem" /></li>
+            </ul>
+          )}
+          {contact && (
+          <>
           <ul className="mt-6 space-y-4 text-cream/80">
             {contact.email && (
               <li className="flex items-center gap-3">
@@ -62,12 +71,14 @@ export default function Footer() {
                 <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-cream">{contact.phone}</a>
               </li>
             )}
-            <li className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>{contact.address || 'Nepal'}</span>
-            </li>
+            {contact.address && (
+              <li className="flex items-center gap-3">
+                <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>{contact.address}</span>
+              </li>
+            )}
             <li>
-              <Link to="/contact" className="label-tech inline-flex items-center gap-2 text-red hover:text-cream">Send an enquiry →</Link>
+              <Link to="/contact" className="label-tech inline-flex items-center gap-2 text-red hover:text-cream"><Txt v={site?.footerEnquiryLink} w="10ch" /></Link>
             </li>
           </ul>
           <div className="mt-8 flex gap-3">
@@ -82,18 +93,20 @@ export default function Footer() {
               </a>
             )}
           </div>
+          </>
+          )}
         </div>
       </div>
 
       <Marquee
-        items={['Cafe Milano', '100% Nepalese Coffee', 'Coffee Experience Center', 'Coming soon']}
+        items={site?.footerMarquee}
         className="border-y border-cream/10 py-6"
         itemClassName="font-display text-5xl font-bold uppercase tracking-tight text-outline-cream md:text-8xl"
         duration={40}
       />
 
       <div className="container-x relative flex flex-col items-start justify-between gap-4 py-8 text-sm text-cream/50 sm:flex-row sm:items-center">
-        <p>© {year} Cafe Milano. All rights reserved.</p>
+        <p>© {year} {site?.copyrightName ?? <Sk w="7ch" />}. All rights reserved.</p>
         <button type="button" onClick={toTop} className="label-tech inline-flex min-h-11 items-center gap-2 hover:text-cream">
           Back to top <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>

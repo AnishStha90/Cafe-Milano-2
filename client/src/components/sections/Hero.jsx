@@ -9,6 +9,8 @@ import { BeanDot } from '../ui/SectionLabel';
 import { useIntro } from '../../context/IntroContext';
 import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
 import { useLenis } from '../../animations/SmoothScroll';
+import { useContent } from '../../context/ContentContext';
+import { Sk, SkLines, Txt } from '../ui/Skeleton';
 
 const HeroScene = lazy(() => import('../three/scenes/HeroScene'));
 
@@ -19,6 +21,8 @@ export default function Hero() {
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
   const lenis = useLenis();
+  const c = useContent('home');
+  const ready = Boolean(c);
 
   useGSAP(
     () => {
@@ -46,13 +50,13 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      if (!done) return;
+      if (!done || !ready) return;
       const tl = gsap.timeline({ delay: reduced ? 0 : 0.5 });
       tl.fromTo('[data-hero-fade]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: reduced ? 0.01 : 1, stagger: 0.12, ease: 'expo.out' }, 0.9)
         .fromTo('[data-hero-cta]', { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: reduced ? 0.01 : 1, stagger: 0.1, ease: 'expo.out' }, 1.15)
         .fromTo('[data-hero-meta]', { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.1 }, 1.4);
     },
-    { scope: root, dependencies: [done, reduced] }
+    { scope: root, dependencies: [done, reduced, ready] }
   );
 
   const scrollToUniverse = (e) => {
@@ -81,37 +85,51 @@ export default function Hero() {
       <div className="grain pointer-events-none absolute inset-0" />
 
       <div data-hero-content className="container-x relative z-10 flex h-full flex-col justify-end pb-[max(6rem,12vh)] pt-[calc(var(--nav-h)+2rem)] md:justify-center md:pb-0">
-        <p data-hero-fade className="label-tech mb-6 flex items-center gap-3 text-gold opacity-0">
-          <BeanDot /> 100% Nepalese Coffee
+        <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 text-gold ${ready ? 'opacity-0' : ''}`}>
+          <BeanDot /> <Txt v={c?.eyebrow} w="14ch" />
           <span className="hidden h-px w-12 bg-gold/40 sm:block" />
-          <span className="hidden text-cream/50 sm:inline">Importing · Products · Distribution</span>
+          <span className="hidden text-cream/50 sm:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
         </p>
         <h1 id="hero-title" className="heading-xl max-w-[14ch] text-cream">
-          <SplitReveal
-            trigger="none"
-            play={done}
-            delay={reduced ? 0 : 0.55}
-            stagger={0.07}
-            text={[
-              { text: 'Not just coffee.' },
-              { text: 'A world of', className: 'text-cream/95' },
-              { text: 'experience.', className: 'text-red' },
-            ]}
-          />
+          {c ? (
+            <SplitReveal
+              trigger="none"
+              play={done}
+              delay={reduced ? 0 : 0.55}
+              stagger={0.07}
+              text={[
+                { text: c.headlineLine1 },
+                { text: c.headlineLine2, className: 'text-cream/95' },
+                { text: c.headlineAccent, className: 'text-red' },
+              ].filter((l) => l.text)}
+            />
+          ) : (
+            <span className="flex flex-col gap-3">
+              <Sk w="9ch" />
+              <Sk w="7ch" />
+              <Sk w="8ch" />
+            </span>
+          )}
         </h1>
-        <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-cream/75 opacity-0 md:mt-8 md:text-lg">
-          Exceptional coffee. Distinctive experiences. A new perspective on coffee culture with{' '}
-          <span className="accent-italic text-xl text-gold md:text-2xl">Cafe Milano.</span>
+        <p data-hero-fade className={`mt-6 max-w-md text-base leading-relaxed text-cream/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
+          {c ? (
+            <>
+              {c.supporting}{' '}
+              {c.supportingAccent && <span className="accent-italic text-xl text-gold md:text-2xl">{c.supportingAccent}</span>}
+            </>
+          ) : (
+            <SkLines lines={2} />
+          )}
         </p>
         <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4 md:mt-10">
-          <div data-hero-cta className="opacity-0">
+          <div data-hero-cta className={ready ? 'opacity-0' : ''}>
             <MagneticButton href="#universe" onClick={scrollToUniverse} icon={ArrowDownRight} className="w-full xs:w-auto">
-              Explore our world
+              <Txt v={c?.primaryCta} w="12ch" />
             </MagneticButton>
           </div>
-          <div data-hero-cta className="opacity-0">
+          <div data-hero-cta className={ready ? 'opacity-0' : ''}>
             <MagneticButton to="/about" variant="ghost" icon={ArrowUpRight} className="w-full text-cream xs:w-auto">
-              Discover Cafe Milano
+              <Txt v={c?.secondaryCta} w="14ch" />
             </MagneticButton>
           </div>
         </div>
@@ -119,7 +137,7 @@ export default function Hero() {
 
       {/* Vertical label + scroll cue */}
       <p data-hero-meta className="label-tech absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 rotate-90 origin-right text-cream/40 opacity-0 xl:block">
-        The world of coffee, reimagined
+        {c?.verticalLabel}
       </p>
       <div data-hero-meta className="absolute bottom-6 right-[var(--gutter)] z-10 hidden items-center gap-3 text-cream/50 opacity-0 md:flex">
         <span className="label-tech">Scroll</span>

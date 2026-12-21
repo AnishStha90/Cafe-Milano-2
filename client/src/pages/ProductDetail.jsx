@@ -13,23 +13,35 @@ import { useApi } from '../hooks/useApi';
 import { useIsMobile } from '../hooks/useMediaQuery';
 import { publicService } from '../services/publicService';
 import { SITE_URL } from '../config/site';
+import { useContent } from '../context/ContentContext';
+import { SkBlock, Txt } from '../components/ui/Skeleton';
 
 const ProductScene = lazy(() => import('../components/three/scenes/ProductScene'));
 
 export default function ProductDetail() {
   const { slug } = useParams();
-  const { data, loading, error } = useApi(() => publicService.product(slug), [slug]);
+  const { data, loading, error } = useApi(() => publicService.product(slug), [slug], { retryMs: 15000 });
+  const coffeePage = useContent('coffee-page');
+  const productsSection = useContent('products-section');
   const mobile = useIsMobile();
   const drag = useRef(0);
   const dragState = useRef(null);
 
-  if (loading) return <div className="min-h-[100svh] bg-deep pt-[calc(var(--nav-h)+3rem)]"><div className="container-x"><div className="skeleton h-[70vh] rounded-[2rem]" /></div></div>;
+  // Loading, or the API/database is unavailable (anything but a real 404): skeleton only.
+  if (loading || (error && error.status !== 404)) {
+    return (
+      <div className="min-h-[100svh] bg-deep pt-[calc(var(--nav-h)+3rem)] text-cream" role="status">
+        <span className="sr-only">{error ? 'This product is temporarily unavailable.' : 'Loading product'}</span>
+        <div className="container-x"><SkBlock className="h-[70vh] rounded-[2rem]" /></div>
+      </div>
+    );
+  }
   if (error || !data?.product) {
     return (
       <section className="flex min-h-[80svh] flex-col items-center justify-center bg-deep px-6 text-center text-cream">
         <Seo title="Coffee not found" noindex />
         <h1 className="heading-md">Coffee not found</h1>
-        <p className="mt-4 text-cream/70">{error?.status === 404 ? 'This product may have been renamed or removed.' : error?.message}</p>
+        <p className="mt-4 text-cream/70">This product may have been renamed or removed.</p>
         <MagneticButton to="/coffee" className="mt-8" icon={ArrowUpRight}>See all coffee</MagneticButton>
       </section>
     );
@@ -58,7 +70,7 @@ export default function ProductDetail() {
       <section className="relative bg-deep pt-[var(--nav-h)] text-cream">
         <div className="container-x pt-6">
           <Link to="/coffee" className="label-tech inline-flex min-h-11 items-center gap-2 text-cream/60 hover:text-cream">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All coffee
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {coffeePage?.backLink}
           </Link>
         </div>
         <div className="container-x grid grid-cols-1 gap-10 pb-20 pt-6 lg:grid-cols-12 lg:pb-28">
@@ -75,7 +87,7 @@ export default function ProductDetail() {
             </SceneCanvas>
             <div className="grain pointer-events-none absolute inset-0" />
             <div className="absolute left-6 top-6 flex gap-2">{p.isDemo && <DemoBadge />}</div>
-            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">Drag to rotate</p>
+            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-cream/40">{productsSection?.dragHint}</p>
           </div>
 
           <div className="lg:col-span-5 lg:pt-10">
@@ -110,10 +122,10 @@ export default function ProductDetail() {
               ))}
             </dl>
             <div className="mt-10 flex flex-col gap-3 xs:flex-row">
-              <MagneticButton to={`/contact?category=wholesale&product=${encodeURIComponent(p.name)}`} icon={Briefcase}>Business enquiry</MagneticButton>
-              <MagneticButton to="/contact?category=retail" variant="ghost" icon={ArrowUpRight} className="text-cream">Stock this coffee</MagneticButton>
+              <MagneticButton to={`/contact?category=wholesale&product=${encodeURIComponent(p.name)}`} icon={Briefcase}><Txt v={coffeePage?.enquiryCta} w="10ch" /></MagneticButton>
+              <MagneticButton to="/contact?category=retail" variant="ghost" icon={ArrowUpRight} className="text-cream"><Txt v={coffeePage?.stockCta} w="10ch" /></MagneticButton>
             </div>
-            <p className="mt-6 text-sm text-cream/50">Online ordering is coming in the future. For now, contact us for supply and availability.</p>
+            <p className="mt-6 text-sm text-cream/50">{coffeePage?.ecommerceNote}</p>
           </div>
         </div>
       </section>
@@ -121,7 +133,7 @@ export default function ProductDetail() {
       {related?.length > 0 && (
         <section className="bg-cream py-20 text-espresso md:py-28" aria-labelledby="related-title">
           <div className="container-x">
-            <h2 id="related-title" className="heading-md">More coffee</h2>
+            <h2 id="related-title" className="heading-md">{coffeePage?.relatedHeading}</h2>
             <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((r, i) => (
                 <Reveal key={r._id} delay={i * 0.08}>

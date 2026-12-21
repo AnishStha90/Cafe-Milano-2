@@ -87,7 +87,6 @@ export const galleryUpdateRules = [...idParam, ...galleryFields(false)];
 export const contentRules = [
   param('key').matches(/^[a-z0-9-]+$/).withMessage('Invalid content key'),
   body('data').isObject().withMessage('Content data must be an object'),
-  optionalText('label', 120),
 ];
 
 export const passwordRules = [

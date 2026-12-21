@@ -31,13 +31,13 @@ export function Card({ className = '', children }) {
   return <div className={`rounded-2xl border border-espresso/10 bg-white p-5 md:p-6 ${className}`}>{children}</div>;
 }
 
-export function Field({ label, error, children, hint, className = '' }) {
+export function Field({ label, error, children, hint, className = '', as: Tag = 'label' }) {
   return (
-    <label className={`block ${className}`}>
+    <Tag className={`block ${className}`}>
       <span className="text-xs font-semibold uppercase tracking-wider text-espresso/60">{label}</span>
       <div className="mt-1.5">{children}</div>
       {(error || hint) && <span className={`mt-1 block text-xs ${error ? 'text-red' : 'text-espresso/50'}`}>{error || hint}</span>}
-    </label>
+    </Tag>
   );
 }
 

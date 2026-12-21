@@ -9,11 +9,13 @@ import ExperienceTeaser from '../components/sections/ExperienceTeaser';
 import WhyMilano from '../components/sections/WhyMilano';
 import GalleryStrip from '../components/sections/GalleryStrip';
 import BusinessEnquiry from '../components/sections/BusinessEnquiry';
+import { useContent } from '../context/ContentContext';
 
 export default function Home() {
+  const c = useContent('home');
   return (
     <>
-      <Seo description="Cafe Milano: exceptional coffee, distinctive experiences and a new perspective on coffee culture in Nepal. Coffee products, wholesale partnerships and the upcoming Coffee Experience Center." />
+      <Seo title={c?.seoTitle || undefined} description={c?.seoDescription} />
       <Hero />
       <Manifesto />
       <CoffeeUniverse />

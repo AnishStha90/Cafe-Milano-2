@@ -1,15 +1,21 @@
 import SplitReveal from '../../animations/SplitReveal';
 import SectionLabel from '../ui/SectionLabel';
 import Reveal from '../../animations/Reveal';
+import { SkLines, Txt } from '../ui/Skeleton';
+import { assetUrl } from '../../services/api';
 
-/** Shared inner-page hero with oversized layered typography. */
-export default function PageHero({ label, index, title, outline, accent, intro, children, tone = 'dark', image }) {
+/**
+ * Shared inner-page hero with oversized layered typography.
+ * Text props come from the database; `undefined` means "not loaded" and renders a skeleton.
+ * Pass `withIntro` when the page has an intro paragraph so a skeleton is reserved for it.
+ */
+export default function PageHero({ label, index, title, outline, accent, intro, withIntro = false, children, tone = 'dark', image }) {
   const dark = tone === 'dark';
   return (
     <section className={`relative overflow-hidden pt-[calc(var(--nav-h)+4rem)] pb-16 md:pt-[calc(var(--nav-h)+6rem)] md:pb-24 ${dark ? 'bg-deep text-cream' : 'bg-cream text-espresso'}`}>
       {image && (
         <div aria-hidden="true" className="absolute inset-0">
-          <img src={image} alt="" className="h-full w-full object-cover opacity-35" />
+          <img src={assetUrl(image)} alt="" className="h-full w-full object-cover opacity-35" />
           <div className="absolute inset-0 bg-gradient-to-b from-deep/60 via-deep/70 to-deep" />
         </div>
       )}
@@ -20,10 +26,11 @@ export default function PageHero({ label, index, title, outline, accent, intro, 
         </p>
       )}
       <div className="container-x relative">
-        <SectionLabel index={index} tone={dark ? 'light' : 'dark'}>{label}</SectionLabel>
+        <SectionLabel index={index} tone={dark ? 'light' : 'dark'}><Txt v={label} w="12ch" /></SectionLabel>
         <h1 className="heading-xl mt-6 max-w-[16ch]">
-          <SplitReveal trigger="none" delay={0.5} text={[title, ...(accent ? [{ text: accent, className: 'text-red' }] : [])]} />
+          <SplitReveal trigger="none" delay={0.5} text={[title, { text: accent, className: 'text-red' }]} />
         </h1>
+        {withIntro && intro === undefined && <SkLines lines={2} className={`mt-8 max-w-xl text-lg md:text-xl ${dark ? 'text-cream/75' : 'text-espresso/70'}`} />}
         {intro && (
           <Reveal delay={0.7} className={`mt-8 max-w-xl text-lg leading-relaxed md:text-xl ${dark ? 'text-cream/75' : 'text-espresso/70'}`}>
             <p>{intro}</p>

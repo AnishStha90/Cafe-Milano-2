@@ -19,11 +19,14 @@ export default function SplitReveal({
 }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
-  const lines = Array.isArray(text) ? text : [text];
+  const raw = Array.isArray(text) ? text : [text];
+  // Content from the database may not be available yet: show skeleton lines.
+  const missing = text == null || raw.some((l) => (typeof l === 'string' ? false : typeof l?.text !== 'string'));
+  const lines = missing ? [] : raw.filter((l) => (typeof l === 'string' ? l : l.text));
 
   useGSAP(
     () => {
-      if (!play) return;
+      if (!play || missing) return;
       const targets = ref.current.querySelectorAll('[data-split]');
       if (reduced) {
         gsap.set(targets, { yPercent: 0, opacity: 1 });
@@ -44,8 +47,18 @@ export default function SplitReveal({
         }
       );
     },
-    { scope: ref, dependencies: [play, reduced] }
+    { scope: ref, dependencies: [play, reduced, missing] }
   );
+
+  if (missing) {
+    return (
+      <Tag ref={ref} className={`${className} flex flex-col gap-[0.25em]`} aria-hidden="true">
+        {raw.map((_, i) => (
+          <span key={i} className="sk" style={{ width: `${[9, 7, 8, 6][i % 4]}ch`, height: '0.8em' }} />
+        ))}
+      </Tag>
+    );
+  }
 
   return (
     <Tag ref={ref} className={className} aria-label={lines.map((l) => (typeof l === 'string' ? l : l.text)).join(' ')}>

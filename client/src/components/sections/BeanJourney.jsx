@@ -6,17 +6,14 @@ import SectionLabel, { BeanDot } from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
 import { pad2 } from '../../utils/format';
+import { useContent } from '../../context/ContentContext';
+import { SkLines, Txt } from '../ui/Skeleton';
 
 const JourneyScene = lazy(() => import('../three/scenes/JourneyScene'));
 
-const STEPS = [
-  { title: 'One bean', body: 'Everything starts with a single roasted coffee bean, full of potential.' },
-  { title: 'Many beans', body: 'Selected with care and brought together, ready to become something more.' },
-  { title: 'The grind', body: 'Grinding opens up the bean and releases its aroma and flavour.' },
-  { title: 'Extraction', body: 'Hot water under pressure draws out a rich, golden espresso.' },
-  { title: 'The cup', body: 'Espresso meets ceramic. Warm, layered and ready to enjoy.' },
-  { title: 'Cafe Milano', body: 'From the bean to the experience. This is coffee, the Cafe Milano way.' },
-];
+// Six steps match the six phases of JourneyScene. Copy comes from the database.
+const STEP_COUNT = 6;
+const useSteps = (c) => Array.from({ length: STEP_COUNT }, (_, i) => c?.steps?.[i] || null);
 
 export default function BeanJourney() {
   const root = useRef(null);
@@ -24,6 +21,8 @@ export default function BeanJourney() {
   const [step, setStep] = useState(0);
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
+  const c = useContent('journey');
+  const STEPS = useSteps(c);
 
   useGSAP(
     () => {
@@ -35,7 +34,7 @@ export default function BeanJourney() {
         scrub: true,
         onUpdate: (s) => {
           progress.current = s.progress;
-          const i = Math.min(STEPS.length - 1, Math.floor(s.progress * STEPS.length));
+          const i = Math.min(STEP_COUNT - 1, Math.floor(s.progress * STEP_COUNT));
           setStep((prev) => (prev === i ? prev : i));
         },
       });
@@ -44,7 +43,7 @@ export default function BeanJourney() {
     { scope: root, dependencies: [reduced] }
   );
 
-  if (reduced) return <ReducedJourney />;
+  if (reduced) return <ReducedJourney c={c} STEPS={STEPS} />;
 
   return (
     <section ref={root} className="relative h-[520vh] bg-deep md:h-[600vh]" aria-labelledby="journey-title">
@@ -61,9 +60,9 @@ export default function BeanJourney() {
 
         <div className="container-x pointer-events-none relative z-10 flex h-full flex-col justify-between pt-[calc(var(--nav-h)+1.5rem)] pb-8 md:pb-12">
           <div>
-            <SectionLabel index="02">Coffee in motion</SectionLabel>
+            <SectionLabel index="02"><Txt v={c?.label} w="12ch" /></SectionLabel>
             <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-cream">
-              <SplitReveal text={['From the bean', { text: 'to the experience.', className: 'text-red' }]} start="top 60%" />
+              <SplitReveal text={[c?.headingLine1, { text: c?.headingAccent, className: 'text-red' }]} start="top 60%" />
             </h2>
           </div>
 
@@ -71,20 +70,20 @@ export default function BeanJourney() {
             <div className="max-w-sm" aria-live="polite">
               {STEPS.map((s, i) => (
                 <div
-                  key={s.title}
+                  key={i}
                   className={`transition-all duration-700 ease-out-expo ${step === i ? 'translate-y-0 opacity-100' : 'pointer-events-none absolute translate-y-6 opacity-0'}`}
                   aria-hidden={step !== i}
                 >
                   <p className="font-display text-7xl font-bold leading-none text-outline-cream md:text-9xl">{pad2(i + 1)}</p>
-                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-cream md:text-3xl">{s.title}</h3>
-                  <p className="mt-2 text-cream/70">{s.body}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-cream md:text-3xl"><Txt v={s?.title} w="9ch" /></h3>
+                  <p className="mt-2 text-cream/70">{s ? s.body : <SkLines lines={2} />}</p>
                 </div>
               ))}
             </div>
             <ol className="flex flex-col items-center gap-3" aria-label="Sequence progress">
               {STEPS.map((s, i) => (
-                <li key={s.title} className="flex items-center gap-3">
-                  <span className={`label-tech hidden transition-opacity md:inline ${step === i ? 'text-cream opacity-100' : 'opacity-0'}`}>{s.title}</span>
+                <li key={i} className="flex items-center gap-3">
+                  <span className={`label-tech hidden transition-opacity md:inline ${step === i ? 'text-cream opacity-100' : 'opacity-0'}`}>{s?.title}</span>
                   <BeanDot className={`transition-all duration-500 ${step === i ? 'h-5 w-4 opacity-100' : step > i ? 'opacity-70' : 'opacity-25'}`} />
                 </li>
               ))}
@@ -96,20 +95,20 @@ export default function BeanJourney() {
   );
 }
 
-function ReducedJourney() {
+function ReducedJourney({ c, STEPS }) {
   return (
     <section className="bg-deep py-24" aria-labelledby="journey-title">
       <div className="container-x">
-        <SectionLabel index="02">Coffee in motion</SectionLabel>
+        <SectionLabel index="02"><Txt v={c?.label} w="12ch" /></SectionLabel>
         <h2 id="journey-title" className="heading-md mt-4 max-w-[16ch] text-cream">
-          From the bean <span className="text-red">to the experience.</span>
+          <Txt v={c?.headingLine1} w="8ch" /> <span className="text-red"><Txt v={c?.headingAccent} w="10ch" /></span>
         </h2>
         <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="rounded-3xl border border-cream/10 p-6">
+            <li key={i} className="rounded-3xl border border-cream/10 p-6">
               <p className="font-display text-5xl font-bold text-outline-cream">{pad2(i + 1)}</p>
-              <h3 className="mt-3 font-display text-xl font-bold uppercase text-cream">{s.title}</h3>
-              <p className="mt-2 text-cream/70">{s.body}</p>
+              <h3 className="mt-3 font-display text-xl font-bold uppercase text-cream"><Txt v={s?.title} w="9ch" /></h3>
+              <p className="mt-2 text-cream/70">{s ? s.body : <SkLines lines={2} />}</p>
             </li>
           ))}
         </ol>

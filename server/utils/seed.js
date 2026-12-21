@@ -4,7 +4,8 @@ import Product from '../models/Product.js';
 import GalleryItem from '../models/GalleryItem.js';
 import SiteContent from '../models/SiteContent.js';
 import { slugify } from './slugify.js';
-import { defaultContent, demoGallery, demoProducts } from './seedData.js';
+import { demoGallery, demoProducts } from './seedData.js';
+import { CONTENT_DEFAULTS, normalizeContent, schemaFor } from './contentSchema.js';
 
 // Seeds demonstration content without touching data an admin already created.
 // Pass --reset to remove existing demo items first.
@@ -23,15 +24,29 @@ async function seed() {
     const res = await Product.updateOne({ slug }, { $setOnInsert: { ...p, slug } }, { upsert: true });
     created += res.upsertedCount;
   }
+  // Earlier versions seeded 3D renders; swap those demo items for the photo placeholders.
+  await GalleryItem.deleteMany({ isDemo: true, image: /^\/media\/gallery\// });
   for (const item of demoGallery) {
     // eslint-disable-next-line no-await-in-loop
     const res = await GalleryItem.updateOne({ image: item.image }, { $setOnInsert: item }, { upsert: true });
     created += res.upsertedCount;
   }
-  for (const [key, value] of Object.entries(defaultContent)) {
+  // Content: create missing blocks and add any new fields to existing ones,
+  // without overwriting text an admin has already edited.
+  for (const [key, defaults] of Object.entries(CONTENT_DEFAULTS)) {
     // eslint-disable-next-line no-await-in-loop
-    const res = await SiteContent.updateOne({ key }, { $setOnInsert: { key, ...value } }, { upsert: true });
-    created += res.upsertedCount;
+    const doc = await SiteContent.findOne({ key });
+    if (!doc) {
+      // eslint-disable-next-line no-await-in-loop
+      await SiteContent.create({ key, label: schemaFor(key).label, data: defaults });
+      created += 1;
+    } else {
+      const merged = normalizeContent(key, { ...defaults, ...doc.data });
+      doc.data = merged;
+      doc.markModified('data');
+      // eslint-disable-next-line no-await-in-loop
+      await doc.save();
+    }
   }
   console.log(`Seed complete. ${created} new documents.`);
   await mongoose.connection.close();

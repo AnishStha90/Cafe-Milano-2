@@ -69,52 +69,16 @@ export const demoProducts = [
   },
 ];
 
-const g = (n) => `/media/gallery/gallery-${String(n).padStart(2, '0')}.webp`;
+// Stock photos (Unsplash License) used as placeholders until Cafe Milano has
+// its own photography. Credits: client/public/media/photos/CREDITS.md
+const ph = (name) => `/media/photos/${name}.webp`;
 export const demoGallery = [
-  { title: 'Roasted beans in light', category: 'Coffee', layout: 'tall', image: g(1), alt: 'Rendered close-up of dark roasted coffee beans under warm light' },
-  { title: 'The perfect pour', category: 'Brewing', layout: 'wide', image: g(2), alt: 'Rendered espresso cup with warm crema on a dark surface' },
-  { title: 'Bean study', category: 'Coffee', layout: 'square', image: g(3), alt: 'Rendered single coffee bean floating in a dark space' },
-  { title: 'Packaging concept', category: 'Products', layout: 'tall', image: g(4), alt: 'Rendered coffee bag concept with red accent' },
-  { title: 'Brand colours', category: 'Brand', layout: 'square', image: g(5), alt: 'Abstract composition in Cafe Milano red, green and coffee brown' },
-  { title: 'Experience Center mood', category: 'Experience Center', layout: 'wide', image: g(6), alt: 'Concept render of a warm coffee tasting space, not the final interior' },
-  { title: 'Crema and steam', category: 'Brewing', layout: 'square', image: g(7), alt: 'Rendered cup of coffee with soft light' },
-  { title: 'Beans in motion', category: 'Coffee', layout: 'wide', image: g(8), alt: 'Rendered coffee beans scattered in motion' },
-].map((item, i) => ({ ...item, caption: 'Demonstration render. Replace with approved photography.', isDemo: true, order: i + 1 }));
-
-export const defaultContent = {
-  contact: {
-    label: 'Contact details',
-    data: {
-      email: '',
-      phone: '',
-      address: 'Nepal',
-      hours: '',
-      instagram: '',
-      facebook: '',
-      note: 'Add confirmed contact details in the admin dashboard.',
-    },
-  },
-  story: {
-    label: 'Brand story',
-    data: {
-      intro:
-        'Cafe Milano brings coffee to Nepal with care, from the bean to the cup. We import, supply and share coffee with the people and businesses who love it as much as we do.',
-      chapters: [
-        { title: 'The bean', body: 'Every cup starts with a choice. We look for coffee with character and handle it with respect.' },
-        { title: 'The craft', body: 'Roast, grind and brew. Each step shapes the flavour, so each step deserves attention.' },
-        { title: 'The connection', body: 'Coffee brings people together. We work with cafés, retailers and hospitality partners across Nepal.' },
-        { title: 'The experience', body: 'Our upcoming Coffee Experience Center will be a place to taste, learn and discover coffee culture.' },
-      ],
-    },
-  },
-  'experience-center': {
-    label: 'Experience Center',
-    data: {
-      status: 'Coming soon',
-      intro:
-        'A space dedicated to coffee culture is on its way. The Cafe Milano Coffee Experience Center is being planned as a place to taste, learn and explore coffee.',
-      categories: ['Coffee tasting', 'Brewing demonstrations', 'Coffee education', 'Equipment demonstrations', 'Coffee culture'],
-      disclaimer: 'Experiences shown are planned concepts and subject to confirmation. No opening date has been announced.',
-    },
-  },
-};
+  { title: 'Freshly roasted beans', category: 'Coffee', layout: 'tall', image: ph('beans-scattered'), alt: 'Dark roasted coffee beans scattered on a table' },
+  { title: 'Pour-over brewing', category: 'Brewing', layout: 'wide', image: ph('pour-over'), alt: 'A barista pouring hot water over a pour-over coffee filter' },
+  { title: 'Morning cappuccino', category: 'Coffee', layout: 'square', image: ph('cappuccino-blue'), alt: 'A cappuccino in a blue cup on a saucer' },
+  { title: 'Espresso preparation', category: 'Brewing', layout: 'tall', image: ph('portafilters'), alt: 'Portafilters holding whole beans, ground coffee and a latte' },
+  { title: 'Coffee to share', category: 'Coffee', layout: 'square', image: ph('sharing-coffee'), alt: 'Hands raising cups of latte and iced coffee together' },
+  { title: 'A place to gather', category: 'Experience Center', layout: 'wide', image: ph('cafe-seating'), alt: 'A café interior with plants and seating (mood image, not the final space)' },
+  { title: 'Iced coffee', category: 'Brewing', layout: 'square', image: ph('iced-coffee'), alt: 'Milk swirling into a glass of iced coffee' },
+  { title: 'Beans up close', category: 'Coffee', layout: 'wide', image: ph('beans-bowl'), alt: 'A white bowl filled with roasted coffee beans' },
+].map((item, i) => ({ ...item, caption: 'Stock photo placeholder. Replace with Cafe Milano photography.', isDemo: true, order: i + 1 }));
