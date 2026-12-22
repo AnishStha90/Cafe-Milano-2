@@ -43,9 +43,3 @@ export function ThemeProvider({ children }) {
 export function useTheme() {
   return useContext(ThemeContext);
 }
-
-/** Fixed theme for trees outside the router, such as the dev-only render studio. */
-export function StaticTheme({ theme, children }) {
-  const value = useMemo(() => ({ pref: theme, theme, setPref: () => {} }), [theme]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}

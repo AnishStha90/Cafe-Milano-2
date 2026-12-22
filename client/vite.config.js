@@ -40,7 +40,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (/three|@react-three/.test(id)) return 'three';
             if (/gsap|lenis/.test(id)) return 'motion-gsap';
             if (/motion|framer/.test(id)) return 'motion';
             if (/react-router|react-dom|scheduler|\/react\//.test(id)) return 'react';

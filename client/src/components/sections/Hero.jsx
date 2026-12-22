@@ -1,10 +1,9 @@
-import { lazy, useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { gsap, ScrollTrigger, useGSAP } from '../../animations/gsap';
+import { gsap, useGSAP } from '../../animations/gsap';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
-import SceneCanvas from '../three/SceneCanvas';
-import SceneFallback from '../three/SceneFallback';
+import Photo from '../ui/Photo';
 import { BeanDot } from '../ui/SectionLabel';
 import { useIntro } from '../../context/IntroContext';
 import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
@@ -12,12 +11,9 @@ import { useLenis } from '../../animations/SmoothScroll';
 import { useContent } from '../../context/ContentContext';
 import { Sk, SkLines, Txt } from '../ui/Skeleton';
 
-const HeroScene = lazy(() => import('../three/scenes/HeroScene'));
-
 export default function Hero() {
   const root = useRef(null);
-  const progress = useRef(0);
-  const { done, doneRef } = useIntro();
+  const { done } = useIntro();
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
   const lenis = useLenis();
@@ -26,26 +22,19 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      const st = ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          progress.current = self.progress;
-        },
+      if (reduced) return;
+      const scrub = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.fromTo('[data-hero-photo]', { yPercent: 0 }, { yPercent: 8, ease: 'none', scrollTrigger: scrub });
+      if (mobile) return;
+      gsap.fromTo('[data-hero-inset]', { y: 0 }, { y: -90, ease: 'none', scrollTrigger: scrub });
+      gsap.to('[data-hero-content]', {
+        yPercent: -18,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: '80% top', scrub: true },
       });
-      if (!reduced) {
-        gsap.to('[data-hero-content]', {
-          yPercent: -18,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: '80% top', scrub: true },
-        });
-      }
-      return () => st.kill();
     },
-    { scope: root, dependencies: [reduced] }
+    { scope: root, dependencies: [reduced, mobile] }
   );
 
   useGSAP(
@@ -59,6 +48,15 @@ export default function Hero() {
     { scope: root, dependencies: [done, reduced, ready] }
   );
 
+  // Photos open like a shutter once the preloader is gone.
+  useGSAP(
+    () => {
+      if (!done || reduced) return;
+      gsap.fromTo('[data-hero-frame]', { clipPath: 'inset(100% 0% 0% 0% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.5, stagger: 0.25, ease: 'expo.inOut' });
+    },
+    { scope: root, dependencies: [done, reduced] }
+  );
+
   const scrollToUniverse = (e) => {
     e.preventDefault();
     const target = document.getElementById('universe');
@@ -67,31 +65,38 @@ export default function Hero() {
   };
 
   return (
-    <section data-cm-block="home" ref={root} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-paper" aria-labelledby="hero-title">
-      <SceneCanvas
-        eager
-        className="absolute inset-0"
-        camera={{ position: [0, 0, 8.2], fov: 35 }}
-        shadows={!mobile}
-        label="A ceramic coffee cup floating among roasted coffee beans"
-        fallback={<SceneFallback image="/media/fallback/hero-still.webp" />}
-        poster={<SceneFallback image="/media/fallback/hero-still.webp" eager />}
-      >
-        <HeroScene progressRef={progress} startedRef={doneRef} mobile={mobile} reduced={reduced} />
-      </SceneCanvas>
+    <section data-cm-block="home" ref={root} className="relative w-full overflow-hidden bg-paper pt-[var(--nav-h)] md:h-[100svh] md:min-h-[700px]" aria-labelledby="hero-title">
+      <div className="relative mx-[var(--gutter)] h-[40svh] min-h-[240px] md:absolute md:bottom-8 md:right-[var(--gutter)] md:top-[calc(var(--nav-h)+0.5rem)] md:mx-0 md:h-auto md:w-[45vw]">
+        <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[2rem]">
+          <div data-hero-photo className="absolute inset-x-0 -top-[8%] bottom-0">
+            <div className="photo-drift absolute inset-0">
+              <Photo src={c ? c.heroImage : undefined} alt={c?.heroImageAlt} eager sizes="(min-width: 768px) 60vw, 100vw" className="object-[72%_50%]" />
+            </div>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-deep/70 to-transparent md:block" />
+          <div data-hero-meta className="pointer-events-none absolute inset-x-8 bottom-6 hidden items-end justify-end gap-6 text-milk opacity-0 md:flex">
+            <span className="label-tech hidden lg:block">{c?.verticalLabel}</span>
+            <span className="relative h-12 w-px overflow-hidden bg-milk/30" aria-hidden="true">
+              <span className="absolute inset-x-0 top-0 h-1/2 animate-[float-y_1.8s_ease-in-out_infinite] bg-milk" />
+            </span>
+          </div>
+        </div>
+        {(!c || c.heroInsetImage) && (
+          <div data-hero-inset className="absolute -left-16 bottom-10 hidden aspect-[4/5] w-[30%] lg:block">
+            <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[1.5rem] border-[6px] border-paper bg-paper">
+              <Photo src={c ? c.heroInsetImage : undefined} alt={c?.heroInsetImageAlt} eager sizes="16vw" />
+            </div>
+          </div>
+        )}
+      </div>
 
-      {/* Atmosphere layers */}
-      <div className="vignette pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-transparent" />
-      <div className="grain pointer-events-none absolute inset-0" />
-
-      <div data-hero-content className="container-x relative z-10 flex h-full flex-col justify-end pb-[max(6rem,12vh)] pt-[calc(var(--nav-h)+2rem)] md:justify-center md:pb-0">
+      <div data-hero-content className="container-x relative z-10 pb-14 pt-8 md:pointer-events-none md:flex md:h-full md:flex-col md:justify-center md:py-0 md:[&_a]:pointer-events-auto">
         <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 text-gold ${ready ? 'opacity-0' : ''}`}>
           <BeanDot /> <Txt v={c?.eyebrow} w="14ch" />
-          <span className="hidden h-px w-12 bg-gold/40 sm:block" />
-          <span className="hidden text-espresso/50 sm:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
+          <span className="hidden h-px w-12 bg-gold/40 sm:block md:hidden xl:block" />
+          <span className="hidden text-espresso/50 sm:inline md:hidden xl:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
         </p>
-        <h1 id="hero-title" className="heading-xl max-w-[14ch] text-espresso">
+        <h1 id="hero-title" className="max-w-[11ch] font-display text-[clamp(2.6rem,12vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-espresso md:text-[clamp(2.8rem,min(5.7vw,11vh),7.5rem)]">
           {c ? (
             <SplitReveal
               trigger="none"
@@ -112,7 +117,7 @@ export default function Hero() {
             </span>
           )}
         </h1>
-        <p data-hero-fade className={`mt-6 max-w-md text-base leading-relaxed text-espresso/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
+        <p data-hero-fade className={`mt-6 max-w-md text-base md:max-w-[34vw] lg:max-w-[26vw] leading-relaxed text-espresso/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
           {c ? (
             <>
               {c.supporting}{' '}
@@ -122,7 +127,7 @@ export default function Hero() {
             <SkLines lines={2} />
           )}
         </p>
-        <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4 md:mt-10">
+        <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4 md:max-w-[40vw] md:mt-10 lg:max-w-[42vw]">
           <div data-hero-cta className={ready ? 'opacity-0' : ''}>
             <MagneticButton href="#universe" onClick={scrollToUniverse} icon={ArrowDownRight} className="w-full xs:w-auto">
               <Txt v={c?.primaryCta} w="12ch" />
@@ -136,16 +141,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Vertical label + scroll cue */}
-      <p data-hero-meta className="label-tech absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 rotate-90 origin-right text-espresso/40 opacity-0 xl:block">
-        {c?.verticalLabel}
-      </p>
-      <div data-hero-meta className="absolute bottom-6 right-[var(--gutter)] z-10 hidden items-center gap-3 text-espresso/50 opacity-0 md:flex">
-        <span className="label-tech">Scroll</span>
-        <span className="relative h-12 w-px overflow-hidden bg-espresso/15">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[float-y_1.8s_ease-in-out_infinite] bg-red" />
-        </span>
-      </div>
     </section>
   );
 }

@@ -58,7 +58,11 @@ export const CONTENT_SCHEMA = [
       t('supportingAccent', 'Supporting text highlight', 'Cafe Milano.'),
       t('primaryCta', 'Primary button', 'Explore our world'),
       t('secondaryCta', 'Secondary button', 'Discover Cafe Milano'),
-      t('verticalLabel', 'Vertical side label', 'The world of coffee, reimagined'),
+      t('verticalLabel', 'Caption on the main photo', 'The world of coffee, reimagined'),
+      img('heroImage', 'Main photo', '/media/photos/latte-pour.webp'),
+      t('heroImageAlt', 'Main photo description (alt text)', 'A barista pouring latte art into a white cup'),
+      img('heroInsetImage', 'Small overlapping photo', '/media/photos/roaster-scoop.webp'),
+      t('heroInsetImageAlt', 'Small photo description (alt text)', 'Freshly roasted beans pouring into a cooling tray'),
     ],
   },
   {
@@ -88,19 +92,19 @@ export const CONTENT_SCHEMA = [
   },
   {
     key: 'universe',
-    label: 'Home: coffee universe (3D)',
+    label: 'Home: coffee universe',
     group: 'Home page',
-    hint: 'The five chapters match the five 3D objects in order: beans, grinder, aromatic cup, espresso machine, bag and cup.',
+    hint: 'Five chapters, each with its own full-width photo.',
     fields: [
       ...heading('The coffee universe', 'Explore the', 'world of coffee'),
-      ta('intro', 'Intro', 'Five moments shape every cup. Select an object in the scene, or use the chapters below, to travel through them.'),
-      t('tip', 'Tip text', 'Tip: click an object in the scene'),
-      items('chapters', 'Chapters', [t('title', 'Title', ''), t('kicker', 'Kicker', ''), ta('body', 'Text', '')], [
-        { title: 'Selection', kicker: 'It begins with the bean', body: 'Character, care and handling decide what reaches your cup. Every Cafe Milano coffee starts with a careful choice.' },
-        { title: 'Preparation', kicker: 'Grinding unlocks flavour', body: 'Grind size and consistency shape every extraction. The right preparation lets the coffee speak.' },
-        { title: 'Aroma', kicker: 'The first impression', body: 'Before the first sip, aroma tells the story: warm, sweet and roasted, rising from the cup.' },
-        { title: 'Brewing', kicker: 'Water, time and pressure', body: 'Brewing turns ground coffee into something alive. Espresso, filter or something in between.' },
-        { title: 'Experience', kicker: 'The moment that matters', body: 'Then comes the part we care about most: the cup in your hands, and the people you share it with.' },
+      ta('intro', 'Intro', 'Five moments shape every cup. Pick a chapter below to travel through them.'),
+      t('tip', 'Tip text', 'Use the arrows to move through the chapters'),
+      items('chapters', 'Chapters', [t('title', 'Title', ''), t('kicker', 'Kicker', ''), ta('body', 'Text', ''), img('image', 'Photo', ''), t('imageAlt', 'Photo description (alt text)', '')], [
+        { title: 'Selection', kicker: 'It begins with the bean', body: 'Character, care and handling decide what reaches your cup. Every Cafe Milano coffee starts with a careful choice.', image: '/media/photos/beans-hand.webp', imageAlt: 'A hand lifting roasted coffee beans from a pan' },
+        { title: 'Preparation', kicker: 'Grinding unlocks flavour', body: 'Grind size and consistency shape every extraction. The right preparation lets the coffee speak.', image: '/media/photos/hand-grinder.webp', imageAlt: 'Coffee beans in a vintage hand grinder' },
+        { title: 'Aroma', kicker: 'The first impression', body: 'Before the first sip, aroma tells the story: warm, sweet and roasted, rising from the cup.', image: '/media/photos/steaming-cup.webp', imageAlt: 'Steam rising from a white cup surrounded by coffee beans' },
+        { title: 'Brewing', kicker: 'Water, time and pressure', body: 'Brewing turns ground coffee into something alive. Espresso, filter or something in between.', image: '/media/photos/chemex-pour.webp', imageAlt: 'Fresh coffee being poured into a glass cup by a window' },
+        { title: 'Experience', kicker: 'The moment that matters', body: 'Then comes the part we care about most: the cup in your hands, and the people you share it with.', image: '/media/photos/coffee-together.webp', imageAlt: 'Friends sharing coffee around a wooden table' },
       ], { maxItems: 5, minItems: 5 }),
     ],
   },
@@ -108,16 +112,16 @@ export const CONTENT_SCHEMA = [
     key: 'journey',
     label: 'Home: bean to cup (scroll story)',
     group: 'Home page',
-    hint: 'Six steps, in the order of the 3D sequence.',
+    hint: 'Six steps. Each photo slides over the last one as visitors scroll.',
     fields: [
       ...heading('Coffee in motion', 'From the bean', 'to the experience.'),
-      items('steps', 'Steps', [t('title', 'Title', ''), ta('body', 'Text', '')], [
-        { title: 'One bean', body: 'Everything starts with a single roasted coffee bean, full of potential.' },
-        { title: 'Many beans', body: 'Selected with care and brought together, ready to become something more.' },
-        { title: 'The grind', body: 'Grinding opens up the bean and releases its aroma and flavour.' },
-        { title: 'Extraction', body: 'Hot water under pressure draws out a rich, golden espresso.' },
-        { title: 'The cup', body: 'Espresso meets ceramic. Warm, layered and ready to enjoy.' },
-        { title: 'Cafe Milano', body: 'From the bean to the experience. This is coffee, the Cafe Milano way.' },
+      items('steps', 'Steps', [t('title', 'Title', ''), ta('body', 'Text', ''), img('image', 'Photo', ''), t('imageAlt', 'Photo description (alt text)', '')], [
+        { title: 'One bean', body: 'Everything starts with a single roasted coffee bean, full of potential.', image: '/media/photos/bean-macro.webp', imageAlt: 'Close-up of a roasted coffee bean' },
+        { title: 'Many beans', body: 'Selected with care and brought together, ready to become something more.', image: '/media/photos/beans-cup-bowl.webp', imageAlt: 'A white bowl overflowing with roasted beans' },
+        { title: 'The grind', body: 'Grinding opens up the bean and releases its aroma and flavour.', image: '/media/photos/ground-coffee.webp', imageAlt: 'Ground coffee beside whole beans and an espresso' },
+        { title: 'Extraction', body: 'Hot water under pressure draws out a rich, golden espresso.', image: '/media/photos/espresso-machine.webp', imageAlt: 'Espresso pouring from a machine into two cups' },
+        { title: 'The cup', body: 'Espresso meets ceramic. Warm, layered and ready to enjoy.', image: '/media/photos/espresso-cup.webp', imageAlt: 'A cup of espresso with golden crema' },
+        { title: 'Cafe Milano', body: 'From the bean to the experience. This is coffee, the Cafe Milano way.', image: '/media/photos/barista-latte.webp', imageAlt: 'A barista holding a finished latte' },
       ], { maxItems: 6, minItems: 6 }),
     ],
   },
@@ -130,7 +134,6 @@ export const CONTENT_SCHEMA = [
       t('viewAll', 'Link: view all', 'View all coffee'),
       t('exploreCta', 'Button: explore', 'Explore product'),
       t('enquiryCta', 'Button: enquiry', 'Business enquiry'),
-      t('dragHint', 'Drag hint', 'Drag to rotate'),
       t('emptyText', 'Text when there are no products', 'Products will appear here soon.'),
     ],
   },
@@ -167,8 +170,10 @@ export const CONTENT_SCHEMA = [
       ta('intro', 'Intro', 'A space dedicated to coffee culture is on its way: a place to taste, learn and explore. Be among the first to hear when the doors open.'),
       t('cta', 'Button', 'Be the first to know'),
       t('overlayWord', 'Large overlay word', 'Soon'),
-      t('note', 'Small note', 'Concept visualisation only. Final design and opening date to be announced.'),
-      items('images', 'Images below the 3D scene', [img('image', 'Image', ''), t('alt', 'Description (alt text)', '')], [
+      t('note', 'Small note', 'Mood photo only. Final design and opening date to be announced.'),
+      img('photo', 'Large photo (mood, not the final space)', '/media/photos/bright-cafe.webp'),
+      t('photoAlt', 'Large photo description (alt text)', 'A bright café with a long wooden counter and plants'),
+      items('images', 'Images below the large photo', [img('image', 'Image', ''), t('alt', 'Description (alt text)', '')], [
         { image: '/media/photos/cafe-interior.webp', alt: 'A bright café interior with wooden tables' },
         { image: '/media/photos/tasting-cups.webp', alt: 'Cups of coffee arranged for a tasting' },
         { image: '/media/photos/crema-cup.webp', alt: 'A cup of black coffee with crema' },
@@ -250,7 +255,7 @@ export const CONTENT_SCHEMA = [
       t('heroAccent', 'Hero title highlight', 'favourite coffee.'),
       t('heroOutline', 'Background outline word', 'Coffee'),
       img('heroImage', 'Hero background image', '/media/photos/beans-texture.webp'),
-      ta('heroIntro', 'Hero intro', 'Explore our coffee in 3D. Rotate the packaging, compare roast levels and tasting notes, and get in touch for wholesale supply.'),
+      ta('heroIntro', 'Hero intro', 'Explore our coffee. Compare roast levels and tasting notes, and get in touch for wholesale supply.'),
       t('listHeading', 'List heading', 'All coffee'),
       ta('ecommerceNote', 'Note on product pages', 'Online ordering is coming in the future. For now, contact us for supply and availability.'),
       t('relatedHeading', 'Related products heading', 'More coffee'),
@@ -270,7 +275,9 @@ export const CONTENT_SCHEMA = [
       t('heroTitle', 'Hero title', 'The next chapter of coffee'),
       t('heroAccent', 'Hero title highlight', 'begins here.'),
       t('status', 'Status label', 'Coming soon'),
-      t('heroNote', 'Hero note', 'Concept visualisation · Opening date to be announced'),
+      t('heroNote', 'Hero note', 'Mood photo · Opening date to be announced'),
+      img('heroImage', 'Hero photo (mood, not the final space)', '/media/photos/wood-cafe.webp'),
+      t('heroImageAlt', 'Hero photo description (alt text)', 'A café wall of warm wood beside an espresso bar'),
       list('marquee', 'Scrolling words', ['Taste', 'Learn', 'Brew', 'Discover', 'Coming soon'], { maxItems: 8 }),
       t('visionLabel', 'Vision label', 'The vision'),
       t('visionHeading', 'Vision heading', 'A home for'),
@@ -376,8 +383,26 @@ export function sanitizeContent(key, input) {
   return Object.keys(errors).length ? { errors } : { data };
 }
 
+// Default texts from when the site used 3D scenes. If one was never edited, the
+// current default replaces it; anything an admin wrote is left alone.
+const RETIRED_DEFAULTS = {
+  universe: {
+    intro: 'Five moments shape every cup. Select an object in the scene, or use the chapters below, to travel through them.',
+    tip: 'Tip: click an object in the scene',
+  },
+  'experience-teaser': { note: 'Concept visualisation only. Final design and opening date to be announced.' },
+  'coffee-page': { heroIntro: 'Explore our coffee in 3D. Rotate the packaging, compare roast levels and tasting notes, and get in touch for wholesale supply.' },
+  'experience-center': { heroNote: 'Concept visualisation · Opening date to be announced' },
+};
+
 /** Same cleaning for data read from the database (never fails). */
-export const normalizeContent = (key, input) => cleanContent(key, input).data;
+export function normalizeContent(key, input) {
+  const { data } = cleanContent(key, input);
+  for (const [field, old] of Object.entries(RETIRED_DEFAULTS[key] || {})) {
+    if (data[field] === old) data[field] = CONTENT_DEFAULTS[key][field];
+  }
+  return data;
+}
 
 function cleanContent(key, input) {
   const block = schemaFor(key);

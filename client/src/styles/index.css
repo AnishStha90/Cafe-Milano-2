@@ -57,7 +57,7 @@
     --th-gold: #9b6230; /* darker toasted gold, readable on light */
     --th-roast: #3b261b; /* small dark accents: buttons, chips, badges */
     --th-card: #ffffff; /* cards and forms */
-    --th-stage: #f1e4d3; /* 3D product stages */
+    --th-stage: #f1e4d3; /* behind product photos */
     --th-outline: rgba(113, 58, 32, 0.22);
   }
   /* Dark theme: warm roasted browns. */
@@ -182,6 +182,11 @@
 }
 .animate-marquee { animation: marquee var(--marquee-duration, 30s) linear infinite; }
 .animate-spin-slow { animation: spin-slow 18s linear infinite; }
+.photo-drift { animation: photo-drift 24s ease-in-out infinite alternate; }
+@keyframes photo-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
 .animate-float { animation: float-y 5s ease-in-out infinite; }
 .animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 .skeleton {

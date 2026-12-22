@@ -34,8 +34,8 @@ function ProductForm({ value, onChange, errors }) {
       <Field label="Packaging information" error={errors.packaging} className="sm:col-span-2"><input className={inputCls} value={value.packaging} onChange={set('packaging')} /></Field>
       <Field label="Tagline" error={errors.tagline} className="sm:col-span-2"><input className={inputCls} value={value.tagline} onChange={set('tagline')} /></Field>
       <Field label="Description" error={errors.description} className="sm:col-span-2"><textarea rows={4} className={inputCls} value={value.description} onChange={set('description')} /></Field>
-      <Field label="Image" error={errors.image} className="sm:col-span-2"><ImageUpload value={value.image} onChange={(image) => onChange({ ...value, image })} /></Field>
-      <Field label="Packaging colour (3D model)" error={errors.accentColor}>
+      <Field label="Photo (your real packaging works best)" error={errors.image} className="sm:col-span-2"><ImageUpload value={value.image} onChange={(image) => onChange({ ...value, image })} /></Field>
+      <Field label="Accent colour (dot in the product list)" error={errors.accentColor}>
         <div className="flex gap-2">
           <input type="color" className="h-10 w-12 rounded-lg border border-espresso/15" value={value.accentColor} onChange={set('accentColor')} aria-label="Pick colour" />
           <input className={inputCls} value={value.accentColor} onChange={set('accentColor')} />
@@ -103,7 +103,7 @@ export default function Products() {
 
   return (
     <>
-      <PageTitle title="Products" subtitle="Everything shown in Our Coffee and the 3D product experience." actions={<Btn onClick={() => open(null)}><Plus className="h-4 w-4" /> New product</Btn>} />
+      <PageTitle title="Products" subtitle="Everything shown in Our Coffee and on the product pages." actions={<Btn onClick={() => open(null)}><Plus className="h-4 w-4" /> New product</Btn>} />
       <Notice>{error?.message || (!editing && msg)}</Notice>
       <Card className="mt-4 overflow-x-auto p-0 md:p-0">
         <table className="w-full min-w-[720px] text-left text-sm">

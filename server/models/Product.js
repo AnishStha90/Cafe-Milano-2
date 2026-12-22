@@ -14,7 +14,7 @@ const productSchema = new mongoose.Schema(
     tagline: { type: String, trim: true, maxlength: 160 },
     description: { type: String, trim: true, maxlength: 4000 },
     image: { type: String, trim: true },
-    // Colour used for the 3D packaging model and product theming.
+    // Colour used for product theming.
     accentColor: { type: String, default: '#E71917', match: /^#([0-9a-fA-F]{3}){1,2}$/ },
     // Prepared for future e-commerce.
     price: { type: Number, min: 0 },

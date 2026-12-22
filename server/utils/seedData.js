@@ -2,6 +2,10 @@
 // isDemo: true and must be replaced with real, confirmed information through
 // the admin dashboard before launch.
 
+// Stock photos (free licences) used as placeholders until Cafe Milano has its own
+// photography. Credits: client/public/media/photos/CREDITS.md
+const ph = (name) => `/media/photos/${name}.webp`;
+
 export const demoProducts = [
   {
     name: 'Signature Espresso Blend',
@@ -15,6 +19,7 @@ export const demoProducts = [
     description:
       'Placeholder description for a bold espresso-focused coffee. Use the admin dashboard to add the real product name, origin details, tasting notes and packaging information.',
     accentColor: '#E71917',
+    image: ph('crema-dark'),
     isDemo: true,
     isFeatured: true,
     order: 1,
@@ -31,6 +36,7 @@ export const demoProducts = [
     description:
       'Placeholder description for a brighter filter coffee profile. Edit or delete this product from the admin dashboard.',
     accentColor: '#159C32',
+    image: ph('glass-coffee'),
     isDemo: true,
     isFeatured: true,
     order: 2,
@@ -47,6 +53,7 @@ export const demoProducts = [
     description:
       'Placeholder description for an everyday balanced coffee. All product data is editable in the admin dashboard.',
     accentColor: '#B87943',
+    image: ph('beans-white'),
     isDemo: true,
     isFeatured: true,
     order: 3,
@@ -63,15 +70,13 @@ export const demoProducts = [
     description:
       'Placeholder for a wholesale-oriented product. Replace with confirmed details before publishing.',
     accentColor: '#713A20',
+    image: ph('roaster'),
     isDemo: true,
     isFeatured: false,
     order: 4,
   },
 ];
 
-// Stock photos (Unsplash License) used as placeholders until Cafe Milano has
-// its own photography. Credits: client/public/media/photos/CREDITS.md
-const ph = (name) => `/media/photos/${name}.webp`;
 export const demoGallery = [
   { title: 'Freshly roasted beans', category: 'Coffee', layout: 'tall', image: ph('beans-scattered'), alt: 'Dark roasted coffee beans scattered on a table' },
   { title: 'Pour-over brewing', category: 'Brewing', layout: 'wide', image: ph('pour-over'), alt: 'A barista pouring hot water over a pour-over coffee filter' },

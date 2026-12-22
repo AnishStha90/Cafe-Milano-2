@@ -1,9 +1,8 @@
-import { lazy, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check, Coffee, FlaskConical, GraduationCap, Settings2, Users } from 'lucide-react';
-import { gsap, ScrollTrigger, useGSAP } from '../animations/gsap';
+import { gsap, useGSAP } from '../animations/gsap';
 import Seo from '../components/layout/Seo';
-import SceneCanvas from '../components/three/SceneCanvas';
-import SceneFallback from '../components/three/SceneFallback';
+import Photo from '../components/ui/Photo';
 import SectionLabel from '../components/ui/SectionLabel';
 import SplitReveal from '../animations/SplitReveal';
 import MaskImage from '../animations/MaskImage';
@@ -12,13 +11,12 @@ import Marquee from '../components/ui/Marquee';
 import Honeypot from '../components/ui/Honeypot';
 import Spinner from '../components/ui/Spinner';
 import { useContent } from '../context/ContentContext';
-import { useIsMobile, useReducedMotion } from '../hooks/useMediaQuery';
+import { useReducedMotion } from '../hooks/useMediaQuery';
 import { useSubmit, isEmail } from '../hooks/useSubmit';
 import { publicService } from '../services/publicService';
 import { Sk, SkBlock, SkLines, Txt } from '../components/ui/Skeleton';
 import { pad2 } from '../utils/format';
 
-const ExperienceScene = lazy(() => import('../components/three/scenes/ExperienceScene'));
 const ICONS = [FlaskConical, Coffee, GraduationCap, Settings2, Users];
 
 function LaunchForm({ categories, ec }) {
@@ -92,26 +90,15 @@ function LaunchForm({ categories, ec }) {
 export default function ExperienceCenter() {
   const ec = useContent('experience-center');
   const root = useRef(null);
-  const progress = useRef(0);
-  const mobile = useIsMobile();
   const reduced = useReducedMotion();
   const experiences = ec ? ec.categories || [] : [null, null, null, null, null];
   const categories = experiences.filter(Boolean).map((x) => x.title).filter(Boolean);
 
   useGSAP(
     () => {
-      const st = ScrollTrigger.create({
-        trigger: '[data-ec-hero]',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (s) => (progress.current = 0.25 + s.progress * 0.6),
-      });
       if (!reduced) {
-        gsap.fromTo('[data-soon] span', { yPercent: 120, rotate: 8 }, { yPercent: 0, rotate: 0, stagger: 0.05, duration: 1.4, ease: 'expo.out', delay: 0.6 });
-        gsap.to('[data-soon]', { xPercent: -12, ease: 'none', scrollTrigger: { trigger: '[data-ec-hero]', start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.fromTo('[data-ec-photo]', { yPercent: 0 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '[data-ec-hero]', start: 'top top', end: 'bottom top', scrub: true } });
       }
-      return () => st.kill();
     },
     { scope: root, dependencies: [reduced, Boolean(ec)] }
   );
@@ -120,32 +107,26 @@ export default function ExperienceCenter() {
     <div ref={root}>
       <Seo title={ec?.seoTitle} description={ec?.seoDescription} />
       <section data-cm-block="experience-center" data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-paper text-espresso" aria-labelledby="ec-page-title">
-        <SceneCanvas
-          eager
-          className="absolute inset-0"
-          camera={{ position: [0, 1.75, 6.6], fov: 45 }}
-          label="Concept visualisation of the Experience Center interior"
-          fallback={<SceneFallback image="/media/experience/ec-01.webp" />}
-          poster={<SceneFallback image="/media/experience/ec-01.webp" eager />}
-        >
-          <ExperienceScene progressRef={progress} mobile={mobile} />
-        </SceneCanvas>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-paper/60" />
-        <div className="container-x relative z-10 flex h-full flex-col justify-end pb-10 pt-[calc(var(--nav-h)+2rem)] md:pb-16">
-          <SectionLabel index="03"><Txt v={ec?.label} w="22ch" /></SectionLabel>
-          <h1 id="ec-page-title" className="heading-lg mt-5 max-w-[15ch]">
-            <SplitReveal trigger="none" delay={0.5} text={[ec?.heroTitle, { text: ec?.heroAccent, className: 'text-red' }]} />
+        <div className="absolute inset-x-4 bottom-4 top-[calc(var(--nav-h)+0.5rem)] overflow-hidden rounded-[2rem] md:inset-x-[var(--gutter)] md:bottom-8">
+          <div data-ec-photo className="absolute inset-x-0 -top-[8%] bottom-0">
+            <div className="photo-drift absolute inset-0">
+              <Photo src={ec ? ec.heroImage : undefined} alt={ec?.heroImageAlt} eager />
+            </div>
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/45 to-deep/5" />
+        </div>
+        <div className="container-x relative z-10 pointer-events-none flex h-full flex-col justify-end px-[calc(var(--gutter)+1rem)] pb-14 pt-[calc(var(--nav-h)+2rem)] md:pb-20 md:px-[calc(var(--gutter)+3rem)]">
+          <SectionLabel index="03" tone="photo"><Txt v={ec?.label} w="22ch" /></SectionLabel>
+          <h1 id="ec-page-title" className="heading-lg mt-5 max-w-[15ch] text-milk">
+            <SplitReveal trigger="none" delay={0.5} text={[ec?.heroTitle, { text: ec?.heroAccent, className: 'text-[#e5b878]' }]} />
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-red px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-white">
               <span className="h-2 w-2 animate-pulse-dot rounded-full bg-card" aria-hidden="true" /> <Txt v={ec?.status} w="8ch" />
             </span>
-            <span className="label-tech text-espresso/60"><Txt v={ec?.heroNote} w="20rem" /></span>
+            <span className="label-tech text-milk/85"><Txt v={ec?.heroNote} w="20rem" /></span>
           </div>
         </div>
-        <p data-soon aria-hidden="true" className="pointer-events-none absolute -bottom-[3vw] left-0 z-0 flex whitespace-nowrap font-display text-[24vw] font-bold uppercase leading-none tracking-tighter text-espresso/[0.06]">
-          {(ec?.status || '').split('').map((c, i) => <span key={i} className="inline-block">{c === ' ' ? '\u00A0' : c}</span>)}
-        </p>
       </section>
 
       <Marquee

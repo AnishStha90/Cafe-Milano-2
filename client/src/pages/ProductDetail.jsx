@@ -1,8 +1,8 @@
-import { lazy, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Briefcase } from 'lucide-react';
 import Seo from '../components/layout/Seo';
-import SceneCanvas from '../components/three/SceneCanvas';
+import Photo from '../components/ui/Photo';
+import ProductPhoto from '../components/ui/ProductPhoto';
 import SectionLabel from '../components/ui/SectionLabel';
 import MagneticButton from '../components/ui/MagneticButton';
 import RoastMeter from '../components/ui/RoastMeter';
@@ -10,22 +10,16 @@ import DemoBadge from '../components/ui/DemoBadge';
 import Reveal from '../animations/Reveal';
 import SplitReveal from '../animations/SplitReveal';
 import { useApi } from '../hooks/useApi';
-import { useIsMobile } from '../hooks/useMediaQuery';
 import { publicService } from '../services/publicService';
+import { assetUrl } from '../services/api';
 import { SITE_URL } from '../config/site';
 import { useContent } from '../context/ContentContext';
 import { SkBlock, Txt } from '../components/ui/Skeleton';
-
-const ProductScene = lazy(() => import('../components/three/scenes/ProductScene'));
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const { data, loading, error } = useApi(() => publicService.product(slug), [slug], { retryMs: 15000 });
   const coffeePage = useContent('coffee-page');
-  const productsSection = useContent('products-section');
-  const mobile = useIsMobile();
-  const drag = useRef(0);
-  const dragState = useRef(null);
 
   // Loading, or the API/database is unavailable (anything but a real 404): skeleton only.
   if (loading || (error && error.status !== 404)) {
@@ -60,6 +54,7 @@ export default function ProductDetail() {
     name: p.name,
     brand: { '@type': 'Brand', name: p.brand || 'Cafe Milano' },
     description: p.description,
+    ...(p.image && !p.isDemo ? { image: new URL(assetUrl(p.image), SITE_URL).href } : {}),
     url: `${SITE_URL}/coffee/${p.slug}`,
   };
 
@@ -74,20 +69,9 @@ export default function ProductDetail() {
           </Link>
         </div>
         <div className="container-x grid grid-cols-1 gap-10 pb-20 pt-6 lg:grid-cols-12 lg:pb-28">
-          <div
-            className="relative h-[58svh] min-h-[420px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-stage lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]"
-            onPointerDown={(e) => (dragState.current = { x: e.clientX, start: drag.current })}
-            onPointerMove={(e) => dragState.current && (drag.current = dragState.current.start + (e.clientX - dragState.current.x) * 0.012)}
-            onPointerUp={() => (dragState.current = null)}
-            onPointerLeave={() => (dragState.current = null)}
-            data-cursor-label="Drag"
-          >
-            <SceneCanvas eager className="absolute inset-0" camera={{ position: [0, 0.2, 6], fov: 35 }} label={`3D packaging for ${p.name}`}>
-              <ProductScene product={p} mobile={mobile} dragRef={drag} />
-            </SceneCanvas>
-            <div className="grain pointer-events-none absolute inset-0" />
-            <div className="absolute left-6 top-6 flex gap-2">{p.isDemo && <DemoBadge />}</div>
-            <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-espresso/40">{productsSection?.dragHint}</p>
+          <div className="relative h-[58svh] min-h-[420px] overflow-hidden rounded-[2rem] bg-stage lg:sticky lg:top-[calc(var(--nav-h)+1rem)] lg:col-span-7 lg:h-[calc(100svh-var(--nav-h)-2rem)]">
+            <ProductPhoto product={p} eager />
+            <div className="absolute left-6 top-6 flex gap-2">{p.isDemo && <DemoBadge className="bg-paper/90" />}</div>
           </div>
 
           <div className="lg:col-span-5 lg:pt-10">
@@ -138,11 +122,16 @@ export default function ProductDetail() {
               {related.map((r, i) => (
                 <Reveal key={r._id} delay={i * 0.08}>
                   <Link to={`/coffee/${r.slug}`} className="group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-roast p-8 text-milk" data-cursor-label="Explore">
-                    <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full opacity-40 blur-2xl transition-transform duration-700 group-hover:scale-150" style={{ backgroundColor: r.accentColor }} aria-hidden="true" />
-                    <span className="label-tech relative text-espresso/50">{r.roastLevel} roast</span>
+                    {r.image && (
+                      <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" aria-hidden="true">
+                        <Photo src={r.image} sizes="(min-width: 768px) 33vw, 100vw" />
+                        <span className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/45 to-deep/65" />
+                      </span>
+                    )}
+                    <span className="label-tech relative text-milk/80">{r.roastLevel} roast</span>
                     <span className="relative">
                       <span className="block font-display text-3xl font-bold uppercase leading-tight">{r.name}</span>
-                      <span className="label-tech mt-4 inline-flex items-center gap-2 text-gold">Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" /></span>
+                      <span className="label-tech mt-4 inline-flex items-center gap-2 text-[#e5b878]">Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" /></span>
                     </span>
                   </Link>
                 </Reveal>

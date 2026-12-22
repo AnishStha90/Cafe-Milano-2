@@ -1,44 +1,35 @@
-import { lazy, useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { gsap, ScrollTrigger, useGSAP } from '../../animations/gsap';
-import SceneCanvas from '../three/SceneCanvas';
-import SceneFallback from '../three/SceneFallback';
+import { gsap, useGSAP } from '../../animations/gsap';
+import Photo from '../ui/Photo';
 import SectionLabel from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
 import Marquee from '../ui/Marquee';
 import MaskImage from '../../animations/MaskImage';
-import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../hooks/useMediaQuery';
 import { useContent } from '../../context/ContentContext';
 import { SkLines, Txt } from '../ui/Skeleton';
 
-const ExperienceScene = lazy(() => import('../three/scenes/ExperienceScene'));
-
 export default function ExperienceTeaser() {
   const root = useRef(null);
-  const progress = useRef(0.5);
-  const mobile = useIsMobile();
   const reduced = useReducedMotion();
   const c = useContent('experience-teaser');
 
   useGSAP(
     () => {
-      const st = ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top bottom',
-        end: 'bottom top',
-        onUpdate: (s) => {
-          progress.current = s.progress;
-        },
-      });
       if (!reduced) {
         gsap.fromTo('[data-ec-frame]', { clipPath: 'inset(12% 10% 12% 10% round 2rem)' }, {
           clipPath: 'inset(0% 0% 0% 0% round 0rem)',
           ease: 'none',
           scrollTrigger: { trigger: '[data-ec-frame]', start: 'top 90%', end: 'top 15%', scrub: true },
         });
+        gsap.fromTo('[data-ec-photo]', { yPercent: -7 }, {
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: { trigger: '[data-ec-frame]', start: 'top bottom', end: 'bottom top', scrub: true },
+        });
       }
-      return () => st.kill();
     },
     { scope: root, dependencies: [reduced] }
   );
@@ -72,19 +63,13 @@ export default function ExperienceTeaser() {
       </div>
 
       <div data-ec-frame className="relative mt-14 h-[70svh] min-h-[420px] overflow-hidden md:mt-20 md:h-[92vh]">
-        <SceneCanvas
-          className="absolute inset-0"
-          camera={{ position: [0, 1.75, 6.6], fov: 45 }}
-          label="Concept visualisation of the upcoming Experience Center interior"
-          fallback={<SceneFallback image="/media/experience/ec-01.webp" />}
-          poster={<SceneFallback image="/media/experience/ec-01.webp" />}
-        >
-          <ExperienceScene progressRef={progress} mobile={mobile} />
-        </SceneCanvas>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-transparent to-paper/40" />
+        <div data-ec-photo className="absolute inset-x-0 -inset-y-[8%]">
+          <Photo src={c ? c.photo : undefined} alt={c?.photoAlt} />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/20 via-45% to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-12">
-          <p className="font-display text-[16vw] font-bold uppercase leading-[0.8] tracking-tighter text-espresso/90 mix-blend-overlay md:text-[11vw]">{c?.overlayWord}</p>
-          <p className="label-tech max-w-[14rem] text-right text-espresso/60">{c ? c.note : <SkLines lines={2} />}</p>
+          <p className="font-display text-[16vw] font-bold uppercase leading-[0.8] tracking-tighter text-milk md:text-[11vw]">{c?.overlayWord}</p>
+          <p className="label-tech max-w-[14rem] text-right text-milk/85">{c ? c.note : <SkLines lines={2} />}</p>
         </div>
       </div>
 
