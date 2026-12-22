@@ -8,7 +8,7 @@ export const beanSrc = (i) => `/media/cutouts/bean-${(i % 6) + 1}.webp`;
  * Real roasted beans (cut out of a photo) drifting in front of or behind a section.
  * Each bean: { x, y } position in %, `s` size in px, `d` depth (bigger is closer:
  * moves more with the mouse and scroll), `r` start angle, optional `blur` in px,
- * `m: false` to hide it on phones. Mouse movement needs usePointerParallax on the section.
+ * `m: false` to hide it on phones, `m: 'wide'` to show it on wide screens only. Mouse movement needs usePointerParallax on the section.
  * With `play`, the beans drop in from above once it turns true.
  */
 export default function FloatingBeans({ beans, play, className = '' }) {
@@ -54,7 +54,7 @@ export default function FloatingBeans({ beans, play, className = '' }) {
   return (
     <div ref={root} aria-hidden="true" className={`pointer-events-none absolute inset-0 ${className}`}>
       {beans.map((b, i) => (
-        <span key={i} data-depth={b.d} className={`absolute ${b.m === false ? 'hidden md:block' : ''}`} style={{ left: `${b.x}%`, top: `${b.y}%`, width: `clamp(${Math.round(b.s * 0.55)}px, ${(b.s / 14.4).toFixed(2)}vw, ${Math.round(b.s * 1.3)}px)` }}>
+        <span key={i} data-depth={b.d} className={`absolute ${b.m === false ? 'hidden md:block' : b.m === 'wide' ? 'hidden md:landscape:block' : ''}`} style={{ left: `${b.x}%`, top: `${b.y}%`, width: `clamp(${Math.round(b.s * 0.55)}px, ${(b.s / 14.4).toFixed(2)}vw, ${Math.round(b.s * 1.3)}px)` }}>
           <span data-bean-scroll className="block">
             <span data-bean-drop className="block">
               <img

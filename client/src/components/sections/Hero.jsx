@@ -10,6 +10,7 @@ import { BeanDot } from '../ui/SectionLabel';
 import { useIntro } from '../../context/IntroContext';
 import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
 import { useLenis } from '../../animations/SmoothScroll';
+import { heroOverPhoto, isFullHero } from '../../utils/hero';
 import { useContent } from '../../context/ContentContext';
 import { Sk, SkLines, Txt } from '../ui/Skeleton';
 
@@ -27,6 +28,21 @@ const BEANS = [
   { x: 90, y: 32, s: 46, d: 24, r: 12 },
 ];
 
+// Full-screen photo: the beans stay around the edges, clear of the cup and the text.
+const BEANS_FULL = [
+  { x: 88, y: 15, s: 78, d: 40, r: 30 },
+  { x: 43, y: 17, s: 44, d: 16, r: -50, m: 'wide' },
+  { x: 92, y: 40, s: 58, d: 30, r: 75 },
+  { x: 47, y: 84, s: 88, d: 42, r: 15, m: 'wide' },
+  { x: 90, y: 74, s: 124, d: 62, r: -30, m: 'wide' },
+  { x: 3, y: 17, s: 58, d: 26, r: 100 },
+  { x: 72, y: 13, s: 38, d: 14, r: -10, m: 'wide' },
+  { x: 29, y: 15, s: 34, d: 10, r: 45, blur: 1.5, m: 'wide' },
+  { x: 36, y: 90, s: 46, d: 20, r: -80, m: 'wide' },
+  { x: 1, y: 88, s: 100, d: 54, r: 20, blur: 2, m: 'wide' },
+  { x: 82, y: 88, s: 44, d: 22, r: 12, m: 'wide' },
+];
+
 export default function Hero() {
   const root = useRef(null);
   const { done } = useIntro();
@@ -35,6 +51,8 @@ export default function Hero() {
   const lenis = useLenis();
   const c = useContent('home');
   const ready = Boolean(c);
+  const full = isFullHero(c); // photo layout, chosen in admin
+  const over = heroOverPhoto(c); // text sits on the photo
 
   useGSAP(
     () => {
@@ -42,7 +60,7 @@ export default function Hero() {
       const scrub = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
       gsap.fromTo('[data-hero-photo]', { yPercent: 0 }, { yPercent: 8, ease: 'none', scrollTrigger: scrub });
       if (mobile) return;
-      gsap.fromTo('[data-hero-inset]', { y: 0 }, { y: -90, ease: 'none', scrollTrigger: scrub });
+      if (!full) gsap.fromTo('[data-hero-inset]', { y: 0 }, { y: -90, ease: 'none', scrollTrigger: scrub });
       gsap.to('[data-hero-content]', {
         yPercent: -18,
         opacity: 0,
@@ -50,7 +68,7 @@ export default function Hero() {
         scrollTrigger: { trigger: root.current, start: 'top top', end: '80% top', scrub: true },
       });
     },
-    { scope: root, dependencies: [reduced, mobile] }
+    { scope: root, dependencies: [reduced, mobile, full], revertOnUpdate: true }
   );
 
   useGSAP(
@@ -68,12 +86,13 @@ export default function Hero() {
   useGSAP(
     () => {
       if (!done || reduced) return;
-      gsap.fromTo('[data-hero-frame]', { clipPath: 'inset(100% 0% 0% 0% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.5, stagger: 0.25, ease: 'expo.inOut' });
+      const round = full ? '0rem' : '2rem';
+      gsap.fromTo('[data-hero-frame]', { clipPath: `inset(100% 0% 0% 0% round ${round})` }, { clipPath: `inset(0% 0% 0% 0% round ${round})`, duration: 1.5, stagger: 0.25, ease: 'expo.inOut' });
     },
-    { scope: root, dependencies: [done, reduced] }
+    { scope: root, dependencies: [done, reduced, full], revertOnUpdate: true }
   );
 
-  usePointerParallax(root);
+  usePointerParallax(root, [full]);
 
   const scrollToUniverse = (e) => {
     e.preventDefault();
@@ -82,41 +101,82 @@ export default function Hero() {
     else target?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   };
 
+  const photo = (sizes, className) => (
+    <div data-hero-photo className="absolute inset-x-0 -top-[8%] bottom-0">
+      <div data-depth="16" className="absolute -inset-5">
+        <div className="photo-drift absolute inset-0">
+          <Photo src={c ? c.heroImage : undefined} alt={c?.heroImageAlt} eager sizes={sizes} className={className} />
+        </div>
+      </div>
+    </div>
+  );
+  const caption = (
+    <>
+      <span className="label-tech hidden lg:block">{c?.verticalLabel}</span>
+      <span className="relative h-12 w-px overflow-hidden bg-milk/30" aria-hidden="true">
+        <span className="absolute inset-x-0 top-0 h-1/2 animate-[float-y_1.8s_ease-in-out_infinite] bg-milk" />
+      </span>
+    </>
+  );
+
   return (
-    <section data-cm-block="home" ref={root} className="relative w-full overflow-hidden bg-paper pt-[var(--nav-h)] md:h-[100svh] md:min-h-[700px]" aria-labelledby="hero-title">
-      <div data-tilt="4" className="relative mx-[var(--gutter)] h-[40svh] min-h-[240px] md:absolute md:bottom-8 md:right-[var(--gutter)] md:top-[calc(var(--nav-h)+0.5rem)] md:mx-0 md:h-auto md:w-[45vw]">
-        <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[2rem]">
-          <div data-hero-photo className="absolute inset-x-0 -top-[8%] bottom-0">
-            <div data-depth="16" className="absolute -inset-5">
-              <div className="photo-drift absolute inset-0">
-                <Photo src={c ? c.heroImage : undefined} alt={c?.heroImageAlt} eager sizes="(min-width: 768px) 60vw, 100vw" className="object-[72%_50%]" />
+    <section
+      data-cm-block="home"
+      ref={root}
+      className={`relative w-full overflow-hidden pt-[var(--nav-h)] md:h-[100svh] md:min-h-[700px] ${full ? 'flex min-h-[max(100svh,46rem)] flex-col justify-end' : ''} ${over ? 'dark bg-deep' : 'bg-paper'}`}
+      aria-labelledby="hero-title"
+    >
+      {full ? (
+        <div data-hero-frame className="absolute inset-0 overflow-hidden">
+          {/* Upright screens: photo at the top, melting into the text below. Wide screens: the
+              photo runs past the right edge, which moves its subject clear of the headline. */}
+          <div className="absolute inset-x-0 -top-[6%] h-[78%] overflow-hidden md:landscape:-right-[14%] md:landscape:top-0 md:landscape:h-full">
+            {photo('(orientation: portrait) 130vh, 115vw', 'object-[64%_50%] md:landscape:object-[50%_60%]')}
+            {over && <div className="pointer-events-none absolute inset-x-0 -bottom-px h-[68%] bg-gradient-to-t from-deep via-deep/80 to-transparent md:landscape:hidden" />}
+          </div>
+          {over && (
+            <>
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-deep/80 via-deep/55 to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-deep/75 via-deep/45 to-transparent md:landscape:block" />
+              <div data-hero-meta className="pointer-events-none absolute bottom-8 right-[var(--gutter)] hidden items-end gap-6 text-milk opacity-0 md:landscape:flex">
+                {caption}
+              </div>
+            </>
+          )}
+        </div>
+      ) : (
+        <div data-tilt="4" className="relative mx-[var(--gutter)] h-[40svh] min-h-[240px] md:absolute md:bottom-8 md:right-[var(--gutter)] md:top-[calc(var(--nav-h)+0.5rem)] md:mx-0 md:h-auto md:w-[45vw]">
+          <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[2rem]">
+            {photo('(min-width: 768px) 60vw, 100vw', 'object-[72%_50%]')}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-deep/70 to-transparent md:block" />
+            <div data-hero-meta className="pointer-events-none absolute inset-x-8 bottom-6 hidden items-end justify-end gap-6 text-milk opacity-0 md:flex">
+              {caption}
+            </div>
+          </div>
+          {(!c || c.heroInsetImage) && (
+            <div data-hero-inset className="absolute -left-16 bottom-10 hidden aspect-[4/5] w-[30%] lg:block">
+              <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[1.5rem] border-[6px] border-paper bg-paper">
+                <Photo src={c ? c.heroInsetImage : undefined} alt={c?.heroInsetImageAlt} eager sizes="16vw" />
               </div>
             </div>
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-deep/70 to-transparent md:block" />
-          <div data-hero-meta className="pointer-events-none absolute inset-x-8 bottom-6 hidden items-end justify-end gap-6 text-milk opacity-0 md:flex">
-            <span className="label-tech hidden lg:block">{c?.verticalLabel}</span>
-            <span className="relative h-12 w-px overflow-hidden bg-milk/30" aria-hidden="true">
-              <span className="absolute inset-x-0 top-0 h-1/2 animate-[float-y_1.8s_ease-in-out_infinite] bg-milk" />
-            </span>
-          </div>
+          )}
         </div>
-        {(!c || c.heroInsetImage) && (
-          <div data-hero-inset className="absolute -left-16 bottom-10 hidden aspect-[4/5] w-[30%] lg:block">
-            <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[1.5rem] border-[6px] border-paper bg-paper">
-              <Photo src={c ? c.heroInsetImage : undefined} alt={c?.heroInsetImageAlt} eager sizes="16vw" />
-            </div>
-          </div>
-        )}
-      </div>
+      )}
 
-      <FloatingBeans beans={BEANS} play={done} className="h-[calc(46svh+var(--nav-h))] md:h-auto" />
+      <FloatingBeans key={full ? 'full' : 'side'} beans={full ? BEANS_FULL : BEANS} play={done} className={full ? '' : 'h-[calc(46svh+var(--nav-h))] md:h-auto'} />
 
-      <div data-hero-content className="container-x relative z-10 pb-14 pt-8 md:pointer-events-none md:flex md:h-full md:flex-col md:justify-center md:py-0 md:[&_a]:pointer-events-auto">
-        <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 text-gold ${ready ? 'opacity-0' : ''}`}>
+      <div
+        data-hero-content
+        className={`container-x relative z-10 w-full pt-8 md:pointer-events-none md:[&_a]:pointer-events-auto ${
+          full
+            ? 'pb-10 md:pb-16 md:landscape:flex md:landscape:h-full md:landscape:flex-col md:landscape:justify-center md:landscape:py-0'
+            : 'pb-14 md:flex md:h-full md:flex-col md:justify-center md:py-0'
+        }`}
+      >
+        <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 ${over ? 'text-milk' : 'text-gold'} ${ready ? 'opacity-0' : ''}`}>
           <BeanDot /> <Txt v={c?.eyebrow} w="14ch" />
           <span className="hidden h-px w-12 bg-gold/40 sm:block md:hidden xl:block" />
-          <span className="hidden text-espresso/50 sm:inline md:hidden xl:inline"><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
+          <span className={`hidden ${over ? 'text-milk/80' : 'text-espresso/50'} sm:inline md:hidden xl:inline`}><Txt v={c?.eyebrowSecondary} w="22ch" /></span>
         </p>
         <h1 id="hero-title" className="max-w-[11ch] font-display text-[clamp(2.6rem,12vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-espresso md:text-[clamp(2.8rem,min(5.7vw,11vh),7.5rem)]">
           {c ? (
@@ -139,7 +199,7 @@ export default function Hero() {
             </span>
           )}
         </h1>
-        <p data-hero-fade className={`mt-6 max-w-md text-base md:max-w-[34vw] lg:max-w-[26vw] leading-relaxed text-espresso/75 md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
+        <p data-hero-fade className={`mt-6 max-w-md text-base md:max-w-[34vw] lg:max-w-[26vw] leading-relaxed ${over ? 'text-milk/90' : 'text-espresso/75'} md:mt-8 md:text-lg ${ready ? 'opacity-0' : ''}`}>
           {c ? (
             <>
               {c.supporting}{' '}

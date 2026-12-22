@@ -7,6 +7,7 @@ import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
 import { NAV_LINKS } from '../../config/site';
 import { useLenis } from '../../animations/SmoothScroll';
+import { heroOverPhoto } from '../../utils/hero';
 import { useContent } from '../../context/ContentContext';
 import { Txt } from '../ui/Skeleton';
 
@@ -17,6 +18,9 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const lenis = useLenis();
   const site = useContent('site');
+  const home = useContent('home');
+  // At the top of a full-screen hero photo the header switches to its light-on-dark colours.
+  const onPhoto = pathname === '/' && heroOverPhoto(home) && !scrolled && !open;
 
   // The header stays pinned; scrolling only gives it a solid background.
   useEffect(() => {
@@ -37,12 +41,12 @@ export default function Navbar() {
   return (
     <>
       <header data-cm-block="site"
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ease-out-expo ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ease-out-expo ${onPhoto ? 'dark' : ''} ${
           scrolled && !open ? 'border-b border-espresso/10 bg-paper/95 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
       >
         <nav aria-label="Main" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="relative z-[60] shrink-0" aria-label="Cafe Milano home">
-            <Logo eager animated className="h-16 md:h-20" />
+            <Logo eager animated tone={onPhoto ? 'dark' : 'auto'} className="h-16 md:h-20" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex" onPointerLeave={() => setHovered(null)}>
@@ -54,13 +58,13 @@ export default function Navbar() {
                   onFocus={() => setHovered(l.to)}
                   className={({ isActive }) =>
                     `relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] transition-colors min-[1400px]:px-4 ${
-                      isActive ? 'text-espresso' : 'text-espresso/65 hover:text-espresso'
+                      isActive ? 'text-espresso' : `${onPhoto ? 'text-espresso/90' : 'text-espresso/65'} hover:text-espresso`
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <span className="text-[0.6rem] text-red">{l.index}</span>
+                      <span className={`text-[0.6rem] ${onPhoto ? 'text-gold' : 'text-red'}`}>{l.index}</span>
                       <Txt v={site?.[l.key]} w="6ch" />
                       {isActive && (
                         <motion.span layoutId="nav-active" className="absolute inset-x-4 -bottom-0.5 h-px bg-red" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
