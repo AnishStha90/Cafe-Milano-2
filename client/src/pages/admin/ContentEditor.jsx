@@ -37,7 +37,14 @@ function RowTools({ i, count, onMove, onRemove, canRemove, label }) {
   );
 }
 
-function TextInput({ type, value, onChange, id }) {
+function TextInput({ type, value, onChange, id, options }) {
+  if (type === 'select') {
+    return (
+      <select id={id} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={inputCls}>
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+    );
+  }
   if (type === 'image') return <ImageUpload value={value} onChange={onChange} />;
   return type === 'textarea' ? (
     <textarea id={id} rows={3} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={`${inputCls} resize-y`} />
@@ -126,7 +133,7 @@ function BlockForm({ block, item, draft, setDraft, onSaved, focus }) {
       el.classList.remove('cm-flash');
       void el.offsetWidth; // restart the animation
       el.classList.add('cm-flash');
-      el.querySelector('input:not([type=file]), textarea')?.focus({ preventScroll: true });
+      el.querySelector('input:not([type=file]), textarea, select')?.focus({ preventScroll: true });
     }, 60);
     return () => clearTimeout(t);
   }, [focus, block.key]);
@@ -163,7 +170,7 @@ function BlockForm({ block, item, draft, setDraft, onSaved, focus }) {
           return (
             <div key={f.name} id={fieldId(f.name)} className="rounded-xl">
               <Field label={f.label} error={error} as={f.type === 'image' ? 'div' : undefined}>
-                <TextInput type={f.type} value={draft[f.name]} onChange={set(f.name)} />
+                <TextInput type={f.type} options={f.options} value={draft[f.name]} onChange={set(f.name)} />
               </Field>
             </div>
           );
@@ -179,7 +186,8 @@ function BlockForm({ block, item, draft, setDraft, onSaved, focus }) {
   );
 }
 
-const DEVICES = { computer: { width: 1280, label: 'Computer', icon: Monitor }, phone: { width: 390, label: 'Phone', icon: Smartphone } };
+// maxHeight keeps the computer preview wider than tall, like a real screen.
+const DEVICES = { computer: { width: 1280, maxHeight: 960, label: 'Computer', icon: Monitor }, phone: { width: 390, label: 'Phone', icon: Smartphone } };
 
 /** The public site in an iframe, scaled to fit. Clicking inside it selects the field to edit. */
 function LivePreview({ path, frameRef, onLoad, onScale }) {
@@ -231,7 +239,7 @@ function LivePreview({ path, frameRef, onLoad, onScale }) {
             src={src}
             onLoad={onLoad}
             className="absolute left-1/2 top-0 origin-top border-0 bg-white"
-            style={{ width, height: size.h / scale, transform: `translateX(-50%) scale(${scale})` }}
+            style={{ width, height: Math.min(size.h / scale, DEVICES[device].maxHeight || Infinity), transform: `translateX(-50%) scale(${scale})` }}
           />
         )}
       </div>

@@ -107,7 +107,7 @@ The API keeps running and answers `503` while MongoDB is down, and reconnects au
 
 ## Photos, motion and performance
 
-- Every visual is a real photograph; there are no 3D or generated images. Photos are set in **Admin › Website content** and **Admin › Products**, so they can be swapped for Cafe Milano's own photography without code changes.
+- Every visual is a real photograph; there are no 3D or generated images. Photos are set in **Admin › Website content** and **Admin › Products**, so they can be swapped for Cafe Milano's own photography without code changes. **Home: hero › Main photo layout** switches the hero photo between full screen and the right-side panel.
 - The motion is made from photographs too: `components/ui/FloatingBeans.jsx` (real beans that react to mouse and scroll), `components/ui/PhotoStage.jsx` (photo transitions) and `components/sections/BeanJourney.jsx` (the bean-to-cup scroll sequence). Cut-outs are in `public/media/cutouts/`.
 - Bundled photos are served in two sizes (`name.webp` and `name-sm.webp`), and photos below the fold load lazily.
 - `prefers-reduced-motion` disables smooth scrolling, the scroll-pinned sequence (replaced by a static list), parallax and heavy transitions.

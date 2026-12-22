@@ -3,11 +3,13 @@
 // - Saves are validated and sanitised against it.
 // - `default` values seed the database the first time (npm run seed).
 // Field types: text (one line), textarea (paragraph), list (list of short
-// strings), items (list of objects with their own sub-fields).
+// strings), items (list of objects with their own sub-fields), select (one of
+// `options`, a list of { value, label }).
 
 const t = (name, label, def, extra = {}) => ({ name, label, type: 'text', default: def, ...extra });
 const ta = (name, label, def, extra = {}) => ({ name, label, type: 'textarea', default: def, ...extra });
 const img = (name, label, def, extra = {}) => ({ name, label, type: 'image', default: def, ...extra });
+const select = (name, label, options, def, extra = {}) => ({ name, label, type: 'select', options, default: def, ...extra });
 const list = (name, label, def, extra = {}) => ({ name, label, type: 'list', default: def, ...extra });
 const items = (name, label, fields, def, extra = {}) => ({ name, label, type: 'items', fields, default: def, ...extra });
 const seo = (title, description) => [t('seoTitle', 'SEO page title', title), ta('seoDescription', 'SEO meta description', description, { max: 300 })];
@@ -59,9 +61,13 @@ export const CONTENT_SCHEMA = [
       t('primaryCta', 'Primary button', 'Explore our world'),
       t('secondaryCta', 'Secondary button', 'Discover Cafe Milano'),
       t('verticalLabel', 'Caption on the main photo', 'The world of coffee, reimagined'),
+      select('heroLayout', 'Main photo layout', [
+        { value: 'full-screen', label: 'Full screen, behind the text' },
+        { value: 'right-side', label: 'On the right side, next to the text' },
+      ], 'full-screen'),
       img('heroImage', 'Main photo', '/media/photos/latte-pour.webp'),
       t('heroImageAlt', 'Main photo description (alt text)', 'A barista pouring latte art into a white cup'),
-      img('heroInsetImage', 'Small overlapping photo', '/media/photos/roaster-scoop.webp'),
+      img('heroInsetImage', 'Small overlapping photo (right side layout only)', '/media/photos/roaster-scoop.webp'),
       t('heroInsetImageAlt', 'Small photo description (alt text)', 'Freshly roasted beans pouring into a cooling tray'),
     ],
   },
@@ -413,6 +419,8 @@ function cleanContent(key, input) {
     const v = input?.[f.name];
     if (f.type === 'image') {
       data[f.name] = cleanImage(v);
+    } else if (f.type === 'select') {
+      data[f.name] = f.options.some((o) => o.value === v) ? v : f.default;
     } else if (f.type === 'text' || f.type === 'textarea') {
       data[f.name] = str(v, f.max || LIMITS[f.type]).trim();
     } else if (f.type === 'list') {
