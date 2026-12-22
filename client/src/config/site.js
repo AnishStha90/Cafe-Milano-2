@@ -11,7 +11,7 @@ export const BRAND = {
   logoDark: '/brand/logo-600-dark.webp',
   logoDarkPng: '/brand/logo-600-dark.png',
   logoDarkLarge: '/brand/logo-1200-dark.webp',
-  // The logo split into its parts (same canvas size) for the header hover animation.
+  // The logo split into its parts (same canvas size) for the header animation.
   logoLayers: ['c', 'mountains', 'bean', 'word'],
   logoRatio: 1127 / 701,
   mark: '/brand/mark-512.webp',
