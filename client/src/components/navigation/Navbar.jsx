@@ -42,7 +42,7 @@ export default function Navbar() {
       >
         <nav aria-label="Main" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="relative z-[60] shrink-0" aria-label="Cafe Milano home">
-            <Logo eager animated className="h-12 md:h-14" />
+            <Logo eager animated className="h-16 md:h-20" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex" onPointerLeave={() => setHovered(null)}>
@@ -53,7 +53,7 @@ export default function Navbar() {
                   onPointerEnter={() => setHovered(l.to)}
                   onFocus={() => setHovered(l.to)}
                   className={({ isActive }) =>
-                    `relative z-10 flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] transition-colors ${
+                    `relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] transition-colors min-[1400px]:px-4 ${
                       isActive ? 'text-espresso' : 'text-espresso/65 hover:text-espresso'
                     }`
                   }
@@ -90,7 +90,7 @@ export default function Navbar() {
             </span>
             <Link
               to="/contact"
-              className="group hidden items-center gap-2 rounded-full bg-red px-5 py-2.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep md:inline-flex"
+              className="group hidden items-center gap-2 whitespace-nowrap rounded-full bg-red px-5 py-2.5 font-display text-[0.72rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-deep md:inline-flex lg:hidden xl:inline-flex"
             >
               <Txt v={site?.navCta} w="10ch" />
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />

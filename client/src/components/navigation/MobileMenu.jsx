@@ -56,16 +56,16 @@ export default function MobileMenu({ open, onClose }) {
           aria-modal="true"
           aria-label="Site menu"
           className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-paper lg:hidden"
-          initial={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.25rem)' }}
-          animate={{ clipPath: 'circle(150% at calc(100% - 2.5rem) 2.25rem)' }}
-          exit={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.25rem)' }}
+          initial={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.5rem)' }}
+          animate={{ clipPath: 'circle(150% at calc(100% - 2.5rem) 2.5rem)' }}
+          exit={{ clipPath: 'circle(0% at calc(100% - 2.5rem) 2.5rem)' }}
           transition={{ duration: 0.8, ease }}
         >
           <div className="grain pointer-events-none absolute inset-0" />
           {/* Own top bar so the close button is always visible and inside the focus trap. */}
           <div className="container-x relative z-10 flex h-[var(--nav-h)] w-full shrink-0 items-center justify-between">
             <Link to="/" onClick={onClose} aria-label="Cafe Milano home">
-              <Logo eager className="h-12 md:h-14" />
+              <Logo eager className="h-16 md:h-20" />
             </Link>
             <button
               type="button"
