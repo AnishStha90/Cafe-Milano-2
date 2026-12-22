@@ -1,49 +1,30 @@
-import { lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Briefcase } from 'lucide-react';
-import SceneCanvas from '../three/SceneCanvas';
+import ProductPhoto from '../ui/ProductPhoto';
 import SectionLabel from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
 import DemoBadge from '../ui/DemoBadge';
 import RoastMeter from '../ui/RoastMeter';
 import { useApi } from '../../hooks/useApi';
-import { useIsMobile } from '../../hooks/useMediaQuery';
 import { publicService } from '../../services/publicService';
 import { pad2 } from '../../utils/format';
 import { useContent } from '../../context/ContentContext';
 import { Txt } from '../ui/Skeleton';
 import ProductSkeleton from '../ui/ProductSkeleton';
 
-const ProductScene = lazy(() => import('../three/scenes/ProductScene'));
-
 export default function ProductShowcase({ headline = true, limit }) {
   const { data: products, loading, error } = useApi(() => publicService.products(), [], { retryMs: 15000 });
   const c = useContent('products-section');
   const [index, setIndex] = useState(0);
-  const mobile = useIsMobile();
-  const drag = useRef(0);
   const list = (products || []).slice(0, limit || undefined);
   const product = list[index];
 
   useEffect(() => {
     if (index >= list.length && list.length) setIndex(0);
   }, [list.length, index]);
-
-  // Drag-to-rotate on the 3D stage (pointer + touch).
-  const dragState = useRef(null);
-  const onDown = (e) => {
-    dragState.current = { x: e.clientX, start: drag.current };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-  };
-  const onMove = (e) => {
-    if (!dragState.current) return;
-    drag.current = dragState.current.start + (e.clientX - dragState.current.x) * 0.012;
-  };
-  const onUp = () => {
-    dragState.current = null;
-  };
 
   return (
     <section data-cm-block="products-section" className="relative overflow-hidden bg-cream py-20 text-espresso md:py-32" aria-labelledby="products-title">
@@ -70,42 +51,12 @@ export default function ProductShowcase({ headline = true, limit }) {
 
         {product && (
           <div data-cm-source="products" className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-            {/* 3D stage */}
-            <div
-              className="relative h-[440px] touch-pan-y select-none overflow-hidden rounded-[2rem] bg-stage sm:h-[520px] lg:col-span-7 lg:h-[640px]"
-              onPointerDown={onDown}
-              onPointerMove={onMove}
-              onPointerUp={onUp}
-              onPointerCancel={onUp}
-              data-cursor-label="Drag"
-            >
-              <SceneCanvas
-                className="absolute inset-0"
-                camera={{ position: [0, 0.2, 6.2], fov: 35 }}
-                label={`3D packaging for ${product.name}`}
-                fallback={<div className="flex h-full items-center justify-center text-espresso/60">{product.name}</div>}
-              >
-                <ProductScene product={product} mobile={mobile} dragRef={drag} />
-              </SceneCanvas>
-              <div className="grain pointer-events-none absolute inset-0" />
+            <div className="relative h-[440px] overflow-hidden rounded-[2rem] bg-stage sm:h-[520px] lg:col-span-7 lg:h-[640px]">
+              <ProductPhoto product={product} />
               <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-3">
-                <span className="label-tech text-espresso/50">{pad2(index + 1)} / {pad2(list.length)}</span>
-                {product.isDemo && <DemoBadge />}
+                <span className="label-tech rounded-full bg-paper/90 px-3 py-1.5 text-espresso">{pad2(index + 1)} / {pad2(list.length)}</span>
+                {product.isDemo && <DemoBadge className="bg-paper/90" />}
               </div>
-              <p className="label-tech pointer-events-none absolute bottom-6 left-6 text-espresso/40">{c?.dragHint}</p>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={product._id}
-                  className="pointer-events-none absolute -bottom-4 right-4 font-display text-[22vw] font-bold uppercase leading-none text-espresso/[0.04] lg:text-[11vw]"
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -40 }}
-                  transition={{ duration: 0.6 }}
-                  aria-hidden="true"
-                >
-                  {(product.roastLevel || 'Roast').split('-')[0]}
-                </motion.p>
-              </AnimatePresence>
             </div>
 
             {/* Info panel */}

@@ -23,6 +23,9 @@ async function seed() {
     // eslint-disable-next-line no-await-in-loop
     const res = await Product.updateOne({ slug }, { $setOnInsert: { ...p, slug } }, { upsert: true });
     created += res.upsertedCount;
+    // Demo products seeded before they had photos.
+    // eslint-disable-next-line no-await-in-loop
+    await Product.updateOne({ slug, isDemo: true, image: { $in: [null, ''] } }, { $set: { image: p.image } });
   }
   // Earlier versions seeded 3D renders; swap those demo items for the photo placeholders.
   await GalleryItem.deleteMany({ isDemo: true, image: /^\/media\/gallery\// });

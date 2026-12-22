@@ -1,8 +1,8 @@
-# Cafe Milano — Immersive 3D Coffee Brand Experience
+# Cafe Milano — Coffee Brand Experience
 
-A full MERN website for **Cafe Milano (100% Nepalese Coffee)**: an immersive, 3D, scroll-animated public site plus a secure admin dashboard.
+A full MERN website for **Cafe Milano (100% Nepalese Coffee)**: a photo-led, scroll-animated public site plus a secure admin dashboard.
 
-- **Frontend:** React 19 + Vite, JavaScript, Tailwind CSS v4, React Router, Axios, Three.js, React Three Fiber, Drei, GSAP + ScrollTrigger, Motion for React, Lenis, Lucide React
+- **Frontend:** React 19 + Vite, JavaScript, Tailwind CSS v4, React Router, Axios, GSAP + ScrollTrigger, Motion for React, Lenis, Lucide React
 - **Backend:** Node.js, Express 5 (REST), MongoDB + Mongoose, JWT (httpOnly cookie) + bcrypt, express-validator, helmet, CORS, rate limiting, multer uploads
 
 ## Quick start
@@ -16,7 +16,7 @@ npm run install:all    # server + client dependencies
 cp server/.env.example server/.env   # then set MONGODB_URI and a long random JWT_SECRET
 cp client/.env.example client/.env   # optional: set VITE_SITE_URL to the real domain
 
-npm run seed           # demo products, gallery renders and editable copy (safe to re-run)
+npm run seed           # demo products, gallery photos and editable copy (safe to re-run)
 ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='ChooseAStrongPass1' npm run create-admin
 
 npm run dev            # API on :5000, site on http://localhost:5173 (Vite proxies /api)
@@ -38,15 +38,13 @@ Set `CLIENT_ORIGIN` (comma-separated) if the frontend is served from a different
 ```
 client/
   public/brand/        Cafe Milano logo (transparent-background version of the original) + favicons + OG image
-  public/media/        Pre-rendered stills of the 3D scenes (WebGL fallbacks, gallery + story demo images)
-  render.html          Dev-only render studio used to regenerate those stills (not part of the build)
+  public/media/photos/ Stock photos (full size + `-sm`), sources in CREDITS.md
   src/
     animations/        GSAP setup, Lenis smooth scroll, split-text reveal, image mask reveal
     components/
       navigation/      Navbar (animated indicators), mobile menu (focus-trapped), footer
       layout/          Layout + page transitions, preloader, custom cursor, SEO, page hero
       sections/        Homepage sections (Hero, Manifesto, Coffee Universe, Bean Journey, Products, Story, Experience, Why, Gallery, Enquiry)
-      three/           Procedural 3D objects (bean, cup, bag, grinder, espresso station), scenes and the shared lazy Canvas
       admin/           Dashboard layout and UI kit
       ui/              Buttons (magnetic), forms, lightbox, marquee, labels…
     context/ hooks/ services/ config/ utils/ pages/
@@ -94,7 +92,7 @@ All website copy (navigation, footer, every home section, page heroes, SEO title
 
 - `server/utils/contentSchema.js` describes every block and field. The admin editor is generated from it, saves are validated against it, and its defaults seed the database (`npm run seed` adds new blocks and fields without overwriting edits).
 - To add a new editable field: add it to the schema, read it with `useContent('<block>')` in the component, then run `npm run seed`.
-- Kept in code on purpose: routes, images and icons, 3D scenes, and small form microcopy (field labels, validation messages).
+- Kept in code on purpose: routes, icons, and small form microcopy (field labels, validation messages).
 
 ### When the database is unavailable
 
@@ -105,12 +103,12 @@ The API keeps running and answers `503` while MongoDB is down, and reconnects au
 - **Demo content is clearly marked.** All seeded products and gallery images have `isDemo: true` and show a "Demo" badge. Replace them in the admin dashboard with confirmed products and approved photography, then untick "Demonstration content".
 - No founding dates, partnerships, certifications, origins or opening dates are invented. Product origins are seeded as "to be confirmed".
 - Contact details are empty until filled in under **Admin › Website content**; empty fields are hidden on the site.
-- The Experience Center visuals are labelled as a concept visualisation, with no opening date.
+- The Experience Center visuals are labelled as mood photos, with no opening date.
 
-## 3D, motion and performance
+## Photos, motion and performance
 
-- All 3D objects are procedural (no model downloads) and share cached geometry/materials. Scenes are code-split, mount only when near the viewport, pause rendering offscreen, adapt pixel ratio to the device and measured FPS, and reduce particle/bean counts on mobile.
-- If WebGL is unavailable, each scene shows a pre-rendered still of itself.
+- Every visual is a real photograph; there are no 3D or generated images. Photos are set in **Admin › Website content** and **Admin › Products**, so they can be swapped for Cafe Milano's own photography without code changes.
+- Bundled photos are served in two sizes (`name.webp` and `name-sm.webp`), and photos below the fold load lazily.
 - `prefers-reduced-motion` disables smooth scrolling, the scroll-pinned sequence (replaced by a static list), parallax and heavy transitions.
 - Custom cursor and magnetic buttons only run on fine-pointer devices.
 

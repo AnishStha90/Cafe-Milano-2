@@ -1,6 +1,6 @@
 # Photo credits
 
-Stock photos from Unsplash, used under the Unsplash License (free for commercial use, no attribution required). They are placeholders until Cafe Milano has its own photography; replace them in Admin.
+Real stock photographs from Unsplash and Pexels, used under the Unsplash License and the Pexels License (both free for commercial use, no attribution required). They are placeholders until Cafe Milano has its own photography; replace them in Admin.
 
 - `beans-sack.webp`: https://images.unsplash.com/photo-1524350876685-274059332603
 - `latte-art-top.webp`: https://images.unsplash.com/photo-1497636577773-f1231844b336
@@ -23,3 +23,23 @@ Stock photos from Unsplash, used under the Unsplash License (free for commercial
 - `cappuccino-blue.webp`: https://images.unsplash.com/photo-1485808191679-5f86510681a2
 - `coffee-on-saucer.webp`: https://images.unsplash.com/photo-1504630083234-14187a9df0f5
 - `beans-bowl.webp`: https://images.unsplash.com/photo-1587734195503-904fca47e0e9
+- `beans-hand.webp`: https://images.unsplash.com/photo-1525088553748-01d6e210e00b
+- `steaming-cup.webp`: https://images.unsplash.com/photo-1497515114629-f71d768fd07c
+- `bean-macro.webp`: https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6
+- `ground-coffee.webp`: https://images.unsplash.com/photo-1509785307050-d4066910ec1e
+- `beans-white.webp`: https://images.unsplash.com/photo-1587049016823-69ef9d68bd44
+- `beans-cup-bowl.webp`: https://images.unsplash.com/photo-1550681560-af9bc1cb339e
+- `roaster-scoop.webp`: https://images.unsplash.com/photo-1607681034540-2c46cc71896d
+- `glass-coffee.webp`: https://images.unsplash.com/photo-1521302080334-4bebac2763a6
+- `roaster.webp`: https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb
+- `crema-dark.webp`: https://images.unsplash.com/photo-1510707577719-ae7c14805e3a
+- `latte-pour.webp`: https://www.pexels.com/photo/302899/
+- `hand-grinder.webp`: https://www.pexels.com/photo/1309778/
+- `chemex-pour.webp`: https://www.pexels.com/photo/374885/
+- `coffee-together.webp`: https://www.pexels.com/photo/2074130/
+- `espresso-machine.webp`: https://www.pexels.com/photo/324028/
+- `espresso-cup.webp`: https://www.pexels.com/photo/685527/
+- `barista-latte.webp`: https://www.pexels.com/photo/373639/
+- `bright-cafe.webp`: https://www.pexels.com/photo/1002740/
+- `wood-cafe.webp`: https://www.pexels.com/photo/683039/
+- `bean-single.webp`: one bean cut out of `beans-white.webp`
