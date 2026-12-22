@@ -187,6 +187,25 @@
   from { transform: scale(1); }
   to { transform: scale(1.08); }
 }
+.bean-float { animation: bean-float 9s ease-in-out infinite alternate; }
+@keyframes bean-float {
+  from { transform: translateY(-9%) rotate(calc(var(--r, 0deg) - 14deg)); }
+  to { transform: translateY(9%) rotate(calc(var(--r, 0deg) + 22deg)); }
+}
+.photo-open { animation: photo-open 1.3s cubic-bezier(0.65, 0, 0.2, 1) both; }
+@keyframes photo-open {
+  from { clip-path: circle(0% at 66% 55%); }
+  to { clip-path: circle(125% at 66% 55%); }
+}
+.photo-zoom { animation: photo-zoom 9s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+@keyframes photo-zoom {
+  from { transform: scale(1.28); }
+  to { transform: scale(1.04); }
+}
+@keyframes fill-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .animate-float { animation: float-y 5s ease-in-out infinite; }
 .animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 .skeleton {

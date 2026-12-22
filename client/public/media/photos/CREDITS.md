@@ -43,3 +43,5 @@ Real stock photographs from Unsplash and Pexels, used under the Unsplash License
 - `bright-cafe.webp`: https://www.pexels.com/photo/1002740/
 - `wood-cafe.webp`: https://www.pexels.com/photo/683039/
 - `bean-single.webp`: one bean cut out of `beans-white.webp`
+
+Cut-outs in `../cutouts/` are taken from the same photos: the beans from `beans-white.webp` and `cup-top.webp` from `black-coffee-cup.webp`.

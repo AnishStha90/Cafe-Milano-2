@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, useGSAP } from '../../animations/gsap';
-import Photo from '../ui/Photo';
+import PhotoStage from '../ui/PhotoStage';
+import { usePointerParallax } from '../../animations/usePointerParallax';
+import { useAutoAdvance } from '../../hooks/useAutoAdvance';
 import SectionLabel from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
@@ -13,21 +15,25 @@ import { SkLines, Txt } from '../ui/Skeleton';
 
 export default function ExperienceTeaser() {
   const root = useRef(null);
+  const frame = useRef(null);
   const reduced = useReducedMotion();
   const c = useContent('experience-teaser');
+  const photos = c ? [{ image: c.photo, alt: c.photoAlt }, ...(c.images || [])].filter((p) => p.image) : [{}];
+  const { active } = useAutoAdvance(frame, photos.length, { interval: 4500 });
+  usePointerParallax(root);
 
   useGSAP(
     () => {
       if (!reduced) {
-        gsap.fromTo('[data-ec-frame]', { clipPath: 'inset(12% 10% 12% 10% round 2rem)' }, {
+        gsap.fromTo('[data-ec-frame]', { clipPath: 'inset(16% 22% 16% 22% round 2.5rem)' }, {
           clipPath: 'inset(0% 0% 0% 0% round 0rem)',
           ease: 'none',
           scrollTrigger: { trigger: '[data-ec-frame]', start: 'top 90%', end: 'top 15%', scrub: true },
         });
-        gsap.fromTo('[data-ec-photo]', { yPercent: -7 }, {
-          yPercent: 7,
+        gsap.fromTo('[data-ec-photo]', { scale: 1.35 }, {
+          scale: 1,
           ease: 'none',
-          scrollTrigger: { trigger: '[data-ec-frame]', start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: '[data-ec-frame]', start: 'top 90%', end: 'center center', scrub: true },
         });
       }
     },
@@ -62,12 +68,12 @@ export default function ExperienceTeaser() {
         </div>
       </div>
 
-      <div data-ec-frame className="relative mt-14 h-[70svh] min-h-[420px] overflow-hidden md:mt-20 md:h-[92vh]">
-        <div data-ec-photo className="absolute inset-x-0 -inset-y-[8%]">
-          <Photo src={c ? c.photo : undefined} alt={c?.photoAlt} />
+      <div data-ec-frame ref={frame} className="relative mt-14 h-[70svh] min-h-[420px] overflow-hidden md:mt-20 md:h-[92vh]">
+        <div data-ec-photo className="absolute inset-0">
+          <PhotoStage photos={photos} active={Math.min(active, photos.length - 1)} />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/20 via-45% to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-12">
+        <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-deep/90 via-deep/20 via-45% to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] flex items-end justify-between p-6 md:p-12">
           <p className="font-display text-[16vw] font-bold uppercase leading-[0.8] tracking-tighter text-milk md:text-[11vw]">{c?.overlayWord}</p>
           <p className="label-tech max-w-[14rem] text-right text-milk/85">{c ? c.note : <SkLines lines={2} />}</p>
         </div>

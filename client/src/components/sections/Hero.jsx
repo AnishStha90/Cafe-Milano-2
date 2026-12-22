@@ -4,12 +4,28 @@ import { gsap, useGSAP } from '../../animations/gsap';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
 import Photo from '../ui/Photo';
+import FloatingBeans from '../ui/FloatingBeans';
+import { usePointerParallax } from '../../animations/usePointerParallax';
 import { BeanDot } from '../ui/SectionLabel';
 import { useIntro } from '../../context/IntroContext';
 import { useIsMobile, useReducedMotion } from '../../hooks/useMediaQuery';
 import { useLenis } from '../../animations/SmoothScroll';
 import { useContent } from '../../context/ContentContext';
 import { Sk, SkLines, Txt } from '../ui/Skeleton';
+
+const BEANS = [
+  { x: 48, y: 9, s: 62, d: 26, r: 30 },
+  { x: 43, y: 30, s: 44, d: 14, r: -50, m: false },
+  { x: 46.5, y: 52, s: 84, d: 40, r: 75, m: false },
+  { x: 62, y: 86, s: 74, d: 34, r: 15, m: false },
+  { x: 91, y: 78, s: 118, d: 60, r: -30 },
+  { x: 95, y: 12, s: 92, d: 46, r: 100 },
+  { x: 70, y: 6, s: 40, d: 16, r: -10, m: false },
+  { x: 36, y: 12, s: 34, d: 10, r: 45, blur: 1.5, m: false },
+  { x: 40, y: 88, s: 50, d: 20, r: -80, m: false },
+  { x: 2, y: 91, s: 96, d: 52, r: 20, blur: 2, m: false },
+  { x: 90, y: 32, s: 46, d: 24, r: 12 },
+];
 
 export default function Hero() {
   const root = useRef(null);
@@ -57,6 +73,8 @@ export default function Hero() {
     { scope: root, dependencies: [done, reduced] }
   );
 
+  usePointerParallax(root);
+
   const scrollToUniverse = (e) => {
     e.preventDefault();
     const target = document.getElementById('universe');
@@ -66,11 +84,13 @@ export default function Hero() {
 
   return (
     <section data-cm-block="home" ref={root} className="relative w-full overflow-hidden bg-paper pt-[var(--nav-h)] md:h-[100svh] md:min-h-[700px]" aria-labelledby="hero-title">
-      <div className="relative mx-[var(--gutter)] h-[40svh] min-h-[240px] md:absolute md:bottom-8 md:right-[var(--gutter)] md:top-[calc(var(--nav-h)+0.5rem)] md:mx-0 md:h-auto md:w-[45vw]">
+      <div data-tilt="4" className="relative mx-[var(--gutter)] h-[40svh] min-h-[240px] md:absolute md:bottom-8 md:right-[var(--gutter)] md:top-[calc(var(--nav-h)+0.5rem)] md:mx-0 md:h-auto md:w-[45vw]">
         <div data-hero-frame className="absolute inset-0 overflow-hidden rounded-[2rem]">
           <div data-hero-photo className="absolute inset-x-0 -top-[8%] bottom-0">
-            <div className="photo-drift absolute inset-0">
-              <Photo src={c ? c.heroImage : undefined} alt={c?.heroImageAlt} eager sizes="(min-width: 768px) 60vw, 100vw" className="object-[72%_50%]" />
+            <div data-depth="16" className="absolute -inset-5">
+              <div className="photo-drift absolute inset-0">
+                <Photo src={c ? c.heroImage : undefined} alt={c?.heroImageAlt} eager sizes="(min-width: 768px) 60vw, 100vw" className="object-[72%_50%]" />
+              </div>
             </div>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-deep/70 to-transparent md:block" />
@@ -89,6 +109,8 @@ export default function Hero() {
           </div>
         )}
       </div>
+
+      <FloatingBeans beans={BEANS} play={done} className="h-[calc(46svh+var(--nav-h))] md:h-auto" />
 
       <div data-hero-content className="container-x relative z-10 pb-14 pt-8 md:pointer-events-none md:flex md:h-full md:flex-col md:justify-center md:py-0 md:[&_a]:pointer-events-auto">
         <p data-hero-fade className={`label-tech mb-6 flex items-center gap-3 text-gold ${ready ? 'opacity-0' : ''}`}>

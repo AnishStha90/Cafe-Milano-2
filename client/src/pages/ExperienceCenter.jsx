@@ -2,7 +2,10 @@ import { useRef, useState } from 'react';
 import { Check, Coffee, FlaskConical, GraduationCap, Settings2, Users } from 'lucide-react';
 import { gsap, useGSAP } from '../animations/gsap';
 import Seo from '../components/layout/Seo';
-import Photo from '../components/ui/Photo';
+import PhotoStage from '../components/ui/PhotoStage';
+import FloatingBeans from '../components/ui/FloatingBeans';
+import { usePointerParallax } from '../animations/usePointerParallax';
+import { useAutoAdvance } from '../hooks/useAutoAdvance';
 import SectionLabel from '../components/ui/SectionLabel';
 import SplitReveal from '../animations/SplitReveal';
 import MaskImage from '../animations/MaskImage';
@@ -11,12 +14,20 @@ import Marquee from '../components/ui/Marquee';
 import Honeypot from '../components/ui/Honeypot';
 import Spinner from '../components/ui/Spinner';
 import { useContent } from '../context/ContentContext';
+import { useIntro } from '../context/IntroContext';
 import { useReducedMotion } from '../hooks/useMediaQuery';
 import { useSubmit, isEmail } from '../hooks/useSubmit';
 import { publicService } from '../services/publicService';
 import { Sk, SkBlock, SkLines, Txt } from '../components/ui/Skeleton';
 import { pad2 } from '../utils/format';
 
+const BEANS = [
+  { x: 72, y: 16, s: 64, d: 30, r: 20 },
+  { x: 90, y: 40, s: 110, d: 58, r: -40 },
+  { x: 80, y: 74, s: 76, d: 40, r: 80, m: false },
+  { x: 58, y: 12, s: 40, d: 16, r: 10, m: false },
+  { x: 0.5, y: 34, s: 88, d: 48, r: 60, blur: 1.5, m: false },
+];
 const ICONS = [FlaskConical, Coffee, GraduationCap, Settings2, Users];
 
 function LaunchForm({ categories, ec }) {
@@ -89,8 +100,13 @@ function LaunchForm({ categories, ec }) {
 
 export default function ExperienceCenter() {
   const ec = useContent('experience-center');
+  const { done } = useIntro();
   const root = useRef(null);
+  const hero = useRef(null);
   const reduced = useReducedMotion();
+  const photos = ec ? [{ image: ec.heroImage, alt: ec.heroImageAlt }, ...(ec.visionImages || [])].filter((p) => p.image) : [{}];
+  const { active } = useAutoAdvance(hero, photos.length, { interval: 5000 });
+  usePointerParallax(hero);
   const experiences = ec ? ec.categories || [] : [null, null, null, null, null];
   const categories = experiences.filter(Boolean).map((x) => x.title).filter(Boolean);
 
@@ -106,15 +122,14 @@ export default function ExperienceCenter() {
   return (
     <div ref={root}>
       <Seo title={ec?.seoTitle} description={ec?.seoDescription} />
-      <section data-cm-block="experience-center" data-ec-hero className="relative h-[100svh] min-h-[620px] overflow-hidden bg-paper text-espresso" aria-labelledby="ec-page-title">
+      <section data-cm-block="experience-center" data-ec-hero ref={hero} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-paper text-espresso" aria-labelledby="ec-page-title">
         <div className="absolute inset-x-4 bottom-4 top-[calc(var(--nav-h)+0.5rem)] overflow-hidden rounded-[2rem] md:inset-x-[var(--gutter)] md:bottom-8">
           <div data-ec-photo className="absolute inset-x-0 -top-[8%] bottom-0">
-            <div className="photo-drift absolute inset-0">
-              <Photo src={ec ? ec.heroImage : undefined} alt={ec?.heroImageAlt} eager />
-            </div>
+            <PhotoStage photos={photos} active={Math.min(active, photos.length - 1)} eager />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/45 to-deep/5" />
+          <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-deep/90 via-deep/45 to-deep/5" />
         </div>
+        <FloatingBeans beans={BEANS} play={done} />
         <div className="container-x relative z-10 pointer-events-none flex h-full flex-col justify-end px-[calc(var(--gutter)+1rem)] pb-14 pt-[calc(var(--nav-h)+2rem)] md:pb-20 md:px-[calc(var(--gutter)+3rem)]">
           <SectionLabel index="03" tone="photo"><Txt v={ec?.label} w="22ch" /></SectionLabel>
           <h1 id="ec-page-title" className="heading-lg mt-5 max-w-[15ch] text-milk">

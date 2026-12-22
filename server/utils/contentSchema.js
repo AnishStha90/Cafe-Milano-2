@@ -112,7 +112,7 @@ export const CONTENT_SCHEMA = [
     key: 'journey',
     label: 'Home: bean to cup (scroll story)',
     group: 'Home page',
-    hint: 'Six steps. Each photo slides over the last one as visitors scroll.',
+    hint: 'Six steps, animated as visitors scroll. Steps 1, 2 and 5 are drawn with cut-out beans and a cup; the photos of steps 3, 4 and 6 fill the frame. Visitors who turn animations off see all six photos.',
     fields: [
       ...heading('Coffee in motion', 'From the bean', 'to the experience.'),
       items('steps', 'Steps', [t('title', 'Title', ''), ta('body', 'Text', ''), img('image', 'Photo', ''), t('imageAlt', 'Photo description (alt text)', '')], [
