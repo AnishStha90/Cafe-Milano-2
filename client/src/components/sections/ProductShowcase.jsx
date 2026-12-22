@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Briefcase } from 'lucide-react';
 import ProductPhoto from '../ui/ProductPhoto';
+import FloatingBeans from '../ui/FloatingBeans';
+import { usePointerParallax } from '../../animations/usePointerParallax';
 import SectionLabel from '../ui/SectionLabel';
 import SplitReveal from '../../animations/SplitReveal';
 import MagneticButton from '../ui/MagneticButton';
@@ -15,19 +17,32 @@ import { useContent } from '../../context/ContentContext';
 import { Txt } from '../ui/Skeleton';
 import ProductSkeleton from '../ui/ProductSkeleton';
 
+const BEANS = [
+  { x: 60, y: 8, s: 66, d: 30, r: 20 },
+  { x: 95, y: 5, s: 104, d: 54, r: -40 },
+  { x: 54, y: 30, s: 78, d: 44, r: 80, m: false },
+  { x: 1, y: 88, s: 98, d: 56, r: 10, m: false },
+  { x: 57, y: 90, s: 50, d: 22, r: -60, m: false },
+];
+const SWIPE = 60; // px dragged before the product changes
+
 export default function ProductShowcase({ headline = true, limit }) {
   const { data: products, loading, error } = useApi(() => publicService.products(), [], { retryMs: 15000 });
   const c = useContent('products-section');
   const [index, setIndex] = useState(0);
   const list = (products || []).slice(0, limit || undefined);
   const product = list[index];
+  const root = useRef(null);
+  usePointerParallax(root, [Boolean(product)]);
+  const step = (d) => setIndex((i) => (i + d + list.length) % list.length);
 
   useEffect(() => {
     if (index >= list.length && list.length) setIndex(0);
   }, [list.length, index]);
 
   return (
-    <section data-cm-block="products-section" className="relative overflow-hidden bg-cream py-20 text-espresso md:py-32" aria-labelledby="products-title">
+    <section data-cm-block="products-section" ref={root} className="relative overflow-hidden bg-cream py-20 text-espresso md:py-32" aria-labelledby="products-title">
+      <FloatingBeans beans={BEANS} className="z-[1]" />
       <div className="container-x">
         {headline && (
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -51,8 +66,16 @@ export default function ProductShowcase({ headline = true, limit }) {
 
         {product && (
           <div data-cm-source="products" className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-            <div className="relative h-[440px] overflow-hidden rounded-[2rem] bg-stage sm:h-[520px] lg:col-span-7 lg:h-[640px]">
-              <ProductPhoto product={product} />
+            <div data-tilt="5" className="relative h-[440px] overflow-hidden rounded-[2rem] bg-stage sm:h-[520px] lg:col-span-7 lg:h-[640px]" data-cursor-label={list.length > 1 ? 'Drag' : undefined}>
+              <motion.div
+                className="absolute inset-0 touch-pan-y cursor-grab active:cursor-grabbing"
+                drag={list.length > 1 ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.35}
+                onDragEnd={(_, info) => Math.abs(info.offset.x) > SWIPE && step(info.offset.x < 0 ? 1 : -1)}
+              >
+                <ProductPhoto product={product} />
+              </motion.div>
               <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-3">
                 <span className="label-tech rounded-full bg-paper/90 px-3 py-1.5 text-espresso">{pad2(index + 1)} / {pad2(list.length)}</span>
                 {product.isDemo && <DemoBadge className="bg-paper/90" />}
