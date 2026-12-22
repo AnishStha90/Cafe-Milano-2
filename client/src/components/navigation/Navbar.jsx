@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -12,46 +12,15 @@ import { Txt } from '../ui/Skeleton';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const anchorY = useRef(0);
-  const hiddenRef = useRef(false);
   const { pathname } = useLocation();
   const lenis = useLenis();
   const site = useContent('site');
 
-  // Hide on scroll down, show on scroll up. Only flip after a clear move (HIDE_AFTER px)
-  // from the last turning point: smooth scrolling produces many tiny per-frame steps,
-  // and comparing each frame to the previous one made the header blink.
+  // The header stays pinned; scrolling only gives it a solid background.
   useEffect(() => {
-    const HIDE_AFTER = 28;
-    const setHide = (v) => {
-      if (hiddenRef.current !== v) {
-        hiddenRef.current = v;
-        setHidden(v);
-      }
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      if (y < 300) {
-        setHide(false);
-        anchorY.current = y;
-        return;
-      }
-      if (hiddenRef.current) {
-        if (y > anchorY.current) anchorY.current = y; // still going down
-        else if (anchorY.current - y > HIDE_AFTER) {
-          setHide(false);
-          anchorY.current = y;
-        }
-      } else if (y < anchorY.current) anchorY.current = y; // still going up
-      else if (y - anchorY.current > HIDE_AFTER) {
-        setHide(true);
-        anchorY.current = y;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -68,9 +37,8 @@ export default function Navbar() {
   return (
     <>
       <header data-cm-block="site"
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter,border-color] duration-500 ease-out-expo ${
-          hidden && !open ? '-translate-y-full' : 'translate-y-0'
-        } ${scrolled && !open ? 'border-b border-espresso/10 bg-paper/75 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ease-out-expo ${
+          scrolled && !open ? 'border-b border-espresso/10 bg-paper/95 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
       >
         <nav aria-label="Main" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Link to="/" className="relative z-[60] shrink-0" aria-label="Cafe Milano home">
